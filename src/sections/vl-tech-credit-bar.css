@@ -1,0 +1,60 @@
+/* Assinatura pós-footer VL Tech — posicionada estritamente após o encerramento do conteúdo principal. */
+.vl-tech-credit-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 20px;
+  background: var(--noite-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(230, 237, 245, 0.72);
+}
+
+.vl-tech-credit-bar__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s var(--curva), opacity 0.3s var(--curva);
+}
+
+.vl-tech-credit-bar__label {
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.vl-tech-credit-bar__sig {
+  width: 96px;
+  height: 28px;
+  display: block;
+}
+
+.vl-tech-credit-bar__vl {
+  stroke: currentColor;
+  transition: stroke 0.3s var(--curva);
+}
+
+.vl-tech-credit-bar__tech {
+  stroke: currentColor;
+}
+
+@media (hover: hover) {
+  .vl-tech-credit-bar__link:hover {
+    color: #ffffff;
+  }
+  .vl-tech-credit-bar__link:hover .vl-tech-credit-bar__vl {
+    stroke: #ff2a2a;
+  }
+}
+
+.vl-tech-credit-bar__link:focus-visible {
+  outline: 2px solid var(--acento-no-escuro);
+  outline-offset: 6px;
+}

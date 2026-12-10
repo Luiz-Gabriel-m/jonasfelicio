@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+*.zip
+arquivos/
+assets/
+antes e depois/
+Nova pasta/
+AGENTS.md
+CLAUDE.md
+PROMPT.md
+COMECE-AQUI.md
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+.agents/
+.git/
+arquivos/
+assets/
+antes e depois/
+scripts/
+padrao-criacao/
+*.zip
+AGENTS.md
+CLAUDE.md
+PROMPT.md
+COMECE-AQUI.md
+README.md
+package.json
+package-lock.json
+node_modules/
