@@ -39,64 +39,29 @@
   max-width: 780px;
 }
 
-.app-sec__marca {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 22px 10px 12px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(56, 212, 255, 0.28);
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-}
-
-.app-sec__anel {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+.app-sec__logo-oficial {
   display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 35%, rgba(26, 163, 232, 0.28), rgba(8, 9, 11, 0.96));
-  border: 1.5px solid var(--acento-no-escuro);
-  box-shadow: 0 0 18px rgba(56, 212, 255, 0.28);
-  flex: none;
+  justify-items: center;
+  gap: 12px;
 }
 
-.app-sec__anel svg {
-  width: 26px;
-  height: 26px;
-  fill: var(--papel-claro);
+.app-sec__logo-oficial img {
+  width: clamp(190px, calc(260 * var(--u)), 280px);
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(9, 133, 192, 0.28));
+}
+
+.app-sec__logo-tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acento-no-escuro);
 }
 
 .app-sec__ponto {
   fill: var(--acento-no-escuro);
-}
-
-.app-sec__marca-txt {
-  display: grid;
-  text-align: left;
-  gap: 2px;
-}
-
-.app-sec__marca-nome {
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  color: var(--papel-claro);
-}
-
-.app-sec__marca-nome b {
-  color: var(--acento-no-escuro);
-  font-weight: 900;
-}
-
-.app-sec__marca-sub {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--giz-2);
 }
 
 .app-sec__titulo {

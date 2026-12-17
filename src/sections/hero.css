@@ -178,42 +178,73 @@
   margin: 0 4px;
 }
 
-/* coluna direita: retrato recortado de Jonas sem halo + assinatura elétrica */
+/* coluna direita: retrato real do Jonas em moldura chanfrada escura + assinatura elétrica */
 .hero-direta__retrato {
   position: relative;
   display: grid;
   justify-items: center;
-  align-items: end;
-  min-height: calc(640 * var(--u));
+  align-items: center;
+  padding-bottom: calc(44 * var(--u));
   transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
 }
 
 .hero-direta__halo {
   position: absolute;
-  inset: 8% 8% 0;
+  inset: -4% 2% 4%;
   pointer-events: none;
-  background: radial-gradient(56% 52% at 50% 42%, rgba(26, 163, 232, 0.28), transparent 72%);
+  background: radial-gradient(56% 52% at 50% 48%, rgba(26, 163, 232, 0.28), transparent 72%);
+}
+
+.hero-direta__quadro {
+  position: relative;
+  z-index: 1;
+  width: min(100%, calc(440 * var(--u)));
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  background: #10141c;
+  border: 1px solid rgba(56, 212, 255, 0.34);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 0 42px rgba(9, 133, 192, 0.18);
+}
+
+.hero-direta__quadro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0) 54%, rgba(8, 9, 11, 0.86) 100%);
 }
 
 .hero-direta__busto {
-  position: relative;
-  z-index: 1;
-  width: min(100%, calc(490 * var(--u)));
-  height: auto;
-  max-height: 84svh;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.78));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.hero-direta__quadro-selo {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: max(9.5px, calc(10 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--papel-claro);
 }
 
 .hero-direta__rubrica {
   position: absolute;
-  right: calc(8 * var(--u));
-  bottom: calc(36 * var(--u));
-  z-index: 2;
-  width: calc(168 * var(--u));
+  right: calc(-8 * var(--u));
+  bottom: calc(20 * var(--u));
+  z-index: 3;
+  width: calc(154 * var(--u));
   height: auto;
   color: var(--acento-no-escuro);
-  filter: drop-shadow(0 0 14px rgba(56, 212, 255, 0.42));
+  filter: drop-shadow(0 0 14px rgba(56, 212, 255, 0.45));
   pointer-events: none;
 }
