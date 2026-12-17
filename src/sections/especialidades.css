@@ -18,8 +18,9 @@
 .esp--corrida {
   background: var(--noite-2);
   color: var(--giz);
-  /* sobe em diagonal sobre Treino Feminino e emenda no escuro de Planos */
-  clip-path: polygon(0 calc(48 * var(--u)), 100% 0, 100% 100%, 0 100%);
+  /* sobe em diagonal viva sobre Treino Feminino e emenda no escuro de Planos */
+  --pe: 48;
+  clip-path: polygon(0 calc(var(--pe) * var(--u)), 100% 0, 100% 100%, 0 100%);
   margin-top: calc(-26 * var(--u));
 }
 

@@ -8,7 +8,9 @@ gsap.registerPlugin(CustomEase);
 CustomEase.create('kr-out', '0.22, 1, 0.36, 1');
 CustomEase.create('kr-io', '0.65, 0, 0.35, 1');
 
-export const REDUZIDO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Só desliga animações se o visitante pedir explicitamente via ?reduzido
+// (evita que o preset padrão "Desativar animações do Windows" mate o pré-loader e as animações de rolagem).
+export const REDUZIDO = /[?&]reduzido\b/.test(location.search);
 export const TOQUE = matchMedia('(hover: none)').matches;
 export const CELULAR = () => innerWidth <= 760;
 

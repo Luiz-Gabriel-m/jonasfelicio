@@ -82,9 +82,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .marca--faisca { font-family: var(--fonte); font-weight: 800; font-size: calc(26 * var(--u)); letter-spacing: -0.02em; }
 .marca--vertice { font-family: var(--titulo); font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; font-size: calc(22 * var(--u)); }
 
-@media (prefers-reduced-motion: reduce) {
-  .faixa__trilho { animation: none; }
-}
+/* faixa contínua controlada por IntersectionObserver (.is-parada fora da tela) */
+
+/* barra laser ciano no topo acompanhando o progresso da rolagem */
+.scroll-luz { position: fixed; left: 0; right: 0; top: 0; height: 2.5px; z-index: 80; pointer-events: none; transform-origin: left center; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--acento-logo) 0%, var(--acento) 55%, var(--brilho) 100%);
+  box-shadow: 0 0 12px rgba(56, 212, 255, 0.75); will-change: transform; }
+.abertura .scroll-luz, .menu-aberto .scroll-luz { opacity: 0; }
 
 /* barra de rolagem própria (motion/scrollbar.js) */
 .sbar { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 70; pointer-events: none; mix-blend-mode: difference; }

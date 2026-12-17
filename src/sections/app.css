@@ -5,7 +5,8 @@
   background: var(--noite);
   color: var(--giz);
   overflow: hidden;
-  clip-path: polygon(0 calc(40 * var(--u)), 100% 0, 100% 100%, 0 100%);
+  --pe: 40;
+  clip-path: polygon(0 calc(var(--pe) * var(--u)), 100% 0, 100% 100%, 0 100%);
   margin-top: calc(-22 * var(--u));
 }
 
@@ -167,6 +168,7 @@
   display: grid;
   place-items: center;
   padding: 10px;
+  perspective: 1200px;
 }
 
 .app-sec__halo {

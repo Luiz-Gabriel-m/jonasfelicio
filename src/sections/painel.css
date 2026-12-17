@@ -5,7 +5,8 @@
   background: #0c0f14;
   color: var(--giz);
   overflow: hidden;
-  clip-path: polygon(0 calc(40 * var(--u)), 100% 0, 100% 100%, 0 100%);
+  --pe: 40;
+  clip-path: polygon(0 calc(var(--pe) * var(--u)), 100% 0, 100% 100%, 0 100%);
   margin-top: calc(-22 * var(--u));
 }
 
@@ -58,7 +59,16 @@
   font-weight: 900;
   font-size: clamp(36px, calc(66 * var(--u)), 74px);
   line-height: 0.94;
-  color: var(--papel-claro);
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    var(--papel-claro) 0%,
+    var(--papel-claro) var(--mx, 100%),
+    rgba(238, 242, 246, 0.22) calc(var(--mx, 100%) + 6%),
+    rgba(238, 242, 246, 0.22) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .manifesto__sub {
