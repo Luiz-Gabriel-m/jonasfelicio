@@ -113,8 +113,26 @@
   .projeto__texto { min-width: 0; max-width: none; }
   .projeto__botao { justify-self: start; margin-top: 6px; }
 
+  /* APLICATIVO EXCLUSIVO NO CELULAR */
+  .app-sec { clip-path: polygon(0 26px, 100% 0, 100% 100%, 0 100%); margin-top: -12px; }
+  .app-sec__dentro { padding: 80px var(--m) 72px; gap: 32px; }
+  .app-sec__marca { padding: 8px 16px 8px 10px; gap: 10px; }
+  .app-sec__anel { width: 38px; height: 38px; }
+  .app-sec__anel svg { width: 22px; height: 22px; }
+  .app-sec__marca-nome { font-size: 17px; }
+  .app-sec__marca-sub { font-size: 8.5px; letter-spacing: 0.1em; }
+  .app-sec__titulo { font-size: clamp(44px, 13vw, 56px); }
+  .app-sec__palco { grid-template-columns: 1fr; gap: 24px; }
+  .app-sec__mockup-wrap { order: -1; padding: 0; }
+  .app-phone { width: min(100%, 326px); padding: 10px; border-radius: 34px; }
+  .app-phone__tela { border-radius: 26px; padding: 12px 12px 14px; }
+  .app-sec__col { gap: 14px; }
+  .app-card { padding: 20px 18px; }
+  .app-sec__acoes { width: 100%; }
+  .app-sec__cta { width: 100%; max-width: 360px; height: 52px; padding: 0 20px; font-size: 13px; }
+
   /* PLANOS NO CELULAR */
-  .planos { clip-path: polygon(0 26px, 100% 0, 100% 100%, 0 100%); margin: -12px 0 -1px; }
+  .planos { margin: -1px 0 -1px; }
   .planos__dentro { padding: 84px var(--m) 82px; }
   .planos__titulo { font-size: clamp(48px, 14vw, 58px); }
   .planos__abas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: 22px; }
@@ -171,6 +189,11 @@
   .plano__nome { font-size: clamp(40px, 5vw, 52px); }
   .projeto__pe { grid-template-columns: 1fr auto; gap: 14px 24px; }
   .projeto__nome { grid-column: 1 / -1; }
+  /* APLICATIVO NO TABLET (761px a 1080px): mockup central em cima e 4 cards em grade 2x2 abaixo */
+  .app-sec__dentro { padding: 92px var(--m) 84px; gap: 36px; }
+  .app-sec__titulo { font-size: clamp(56px, 8vw, 82px); }
+  .app-sec__palco { grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+  .app-sec__mockup-wrap { grid-column: 1 / -1; order: -1; }
 }
 
 /* CELULARES COMPACTOS (<= 380px) */
