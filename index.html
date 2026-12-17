@@ -6,7 +6,7 @@
   <title>Jonas Felicio · Personal Trainer — Treino Feminino, Corrida e Consultoria</title>
   <meta name="description" content="Jonas Felicio, Personal Trainer formado em Educação Física (Uninter), 5 anos de atuação e +10 anos de treino. Especialista em treino feminino, gestantes, corrida, biomecânica e consultoria online.">
   <link rel="canonical" href="https://jonasfeliciopersonal.com.br/">
-  <meta name="theme-color" content="#080a0d">
+  <meta name="theme-color" content="#08090b">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Jonas Felicio Personal Trainer">
@@ -42,27 +42,26 @@
   </script>
   <script src="./boot-flag.js?v=20261217"></script>
   <style>
-    html { background: #080a0d; }
-    html:not(.abertura) { background: #edf1f5; }
+    html, html:not(.abertura) { background: #08090b; color: #e2e7ee; }
     body { margin: 0; }
     html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
-    .abre { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; background: #080a0d; overflow: hidden; }
+    .abre { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; background: #08090b; overflow: hidden; }
     .abertura .abre { display: grid; }
     .abre__miolo { position: relative; z-index: 2; display: grid; justify-items: center; gap: 16px; }
     .abre__marca { position: relative; width: 88px; height: 88px; }
     .abre__marca svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .abre__vazia { fill: #25303d; }
-    .abre__cheia { fill: #f7f9fc; clip-path: inset(calc((1 - var(--carga, 0)) * 100%) 0 0 0); }
-    .abre__ponto { fill: #24b8ff; opacity: 0; }
-    .abre__rotulo { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.22em; text-transform: uppercase; color: #93a1b2; }
-    .abre__barra { position: relative; width: 168px; height: 2px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-    .abre__barra-fill { position: absolute; inset: 0; background: #38e0ff; transform-origin: 0 50%; transform: scaleX(var(--carga, 0)); }
-    .abre__num { font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.24em; color: #f7f9fc; }
+    .abre__vazia { fill: #202630; }
+    .abre__cheia { fill: #eef2f6; clip-path: inset(calc((1 - var(--carga, 0)) * 100%) 0 0 0); }
+    .abre__ponto { fill: #38d4ff; opacity: 0; }
+    .abre__rotulo { font: 600 11px/1 'Azeret Mono Variable', ui-monospace, Menlo, monospace; letter-spacing: 0.22em; text-transform: uppercase; color: #94a1b0; }
+    .abre__barra { position: relative; width: 168px; height: 2px; background: rgba(211, 212, 214, 0.14); overflow: hidden; }
+    .abre__barra-fill { position: absolute; inset: 0; background: #38d4ff; transform-origin: 0 50%; transform: scaleX(var(--carga, 0)); }
+    .abre__num { font: 700 12px/1 'Azeret Mono Variable', ui-monospace, Menlo, monospace; letter-spacing: 0.24em; color: #eef2f6; }
     .abertura main, .abertura .nav, .abertura .menu { visibility: hidden; }
     .abertura.abertura-viva main, .abertura.abertura-viva .nav { visibility: visible; }
   </style>
   <link rel="stylesheet" href="/src/styles/site.css">
-  <link rel="preload" as="image" href="./img/retrato.webp?v=20261217" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/perfil.webp?v=20261217c" fetchpriority="high">
   <link rel="preload" as="image" href="./img/obj-haltere.webp?v=20261217">
 </head>
 <body>

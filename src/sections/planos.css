@@ -101,8 +101,8 @@
 }
 
 .planos__aba--prata.is-ativa {
-  background: linear-gradient(135deg, #24b8ff, #0077cc);
-  color: #031521;
+  background: linear-gradient(135deg, #38d4ff, #0985c0);
+  color: #041320;
 }
 
 .planos__aba--ouro.is-ativa {
@@ -167,11 +167,11 @@
 }
 
 .plano--prata {
-  --metal: #38e0ff;
-  --metal-rgb: 56, 224, 255;
-  background: linear-gradient(165deg, rgba(0, 148, 232, 0.22) 0%, rgba(7, 26, 44, 0.98) 48%, rgba(6, 16, 28, 1) 100%);
-  border-color: rgba(56, 224, 255, 0.62);
-  box-shadow: 0 28px 70px rgba(0, 130, 214, 0.26);
+  --metal: #38d4ff;
+  --metal-rgb: 56, 212, 255;
+  background: linear-gradient(165deg, rgba(9, 133, 192, 0.24) 0%, rgba(7, 22, 38, 0.98) 48%, rgba(6, 13, 22, 1) 100%);
+  border-color: rgba(56, 212, 255, 0.62);
+  box-shadow: 0 28px 70px rgba(9, 133, 192, 0.28);
 }
 
 .plano--ouro {
@@ -317,20 +317,20 @@
 .plano__botao--bronze {
   --b-fundo: #e09652;
   --b-cor: #1b0f04;
-  --b-enche: #f7f9fc;
-  --b-cor-2: #0d1117;
+  --b-enche: var(--papel-claro);
+  --b-cor-2: #08090b;
 }
 
 .plano__botao--prata {
   --b-fundo: var(--brilho);
   --b-cor: var(--brilho-tinta);
-  --b-enche: #f7f9fc;
-  --b-cor-2: #0d1117;
+  --b-enche: var(--papel-claro);
+  --b-cor-2: #08090b;
 }
 
 .plano__botao--ouro {
   --b-fundo: #f4cb5c;
   --b-cor: #1c1403;
-  --b-enche: #f7f9fc;
-  --b-cor-2: #0d1117;
+  --b-enche: var(--papel-claro);
+  --b-cor-2: #08090b;
 }

@@ -1,22 +1,26 @@
-/* Jonas Felicio Personal Trainer — paleta derivada da logo oficial (azul elétrico, prata cromado e grafite). */
+/* Jonas Felicio Personal Trainer — tema All-Black de alto contraste derivado da logo oficial (assets/logo.jpeg):
+   Preto fosco profundo (#08090b / #0c0e12 / #151618), prata cromado (#d3d4d6 / #eef2f6) e azul elétrico metálico (#0985c0 / #1aa3e8 / #38d4ff). */
 :root {
-  --papel: #edf1f5;
-  --papel-letra: #dfe6ee;
-  --papel-claro: #f7f9fc;
-  --tinta: #0d1117;
-  --tinta-2: #4b5666;
-  --acento: #0082d6;
-  --acento-tinta: #f5fbff;
-  --acento-no-escuro: #24b8ff;
-  --noite: #080a0d;
-  --noite-2: #061829;
-  --noite-3: #101924;
-  --titulo-a: #1aa3f0;
-  --titulo-b: #062845;
-  --giz: #e6edf5;
-  --giz-2: #93a1b2;
-  --brilho: #38e0ff;
-  --brilho-tinta: #031521;
+  --noite: #08090b;
+  --noite-2: #051322;
+  --noite-3: #121720;
+  --papel: #0c0e12;
+  --papel-letra: #151a22;
+  --papel-claro: #eef2f6;
+  --prata: #d3d4d6;
+  --tinta: #e2e7ee;
+  --tinta-2: #94a1b0;
+  --acento-logo: #0985c0;
+  --acento: #1aa3e8;
+  --acento-tinta: #041320;
+  --acento-no-escuro: #38d4ff;
+  --titulo-a: #38d4ff;
+  --titulo-b: #072947;
+  --giz: #e2e7ee;
+  --giz-2: #94a1b0;
+  --brilho: #38d4ff;
+  --brilho-tinta: #041320;
+  --borda-sutil: rgba(211, 212, 214, 0.14);
 
   --fonte: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --titulo: 'Big Shoulders Display Variable', 'Arial Narrow', 'Haettenschweiler', Impact, sans-serif;
@@ -32,15 +36,16 @@
 }
 
 .tema-ciano {
-  --acento: #0082d6;
-  --acento-tinta: #f5fbff;
-  --acento-no-escuro: #24b8ff;
-  --noite: #080a0d;
-  --noite-2: #061829;
-  --noite-3: #101924;
-  --titulo-a: #1aa3f0;
-  --titulo-b: #062845;
-  --brilho: #38e0ff;
+  --acento-logo: #0985c0;
+  --acento: #1aa3e8;
+  --acento-tinta: #041320;
+  --acento-no-escuro: #38d4ff;
+  --noite: #08090b;
+  --noite-2: #051322;
+  --noite-3: #121720;
+  --titulo-a: #38d4ff;
+  --titulo-b: #072947;
+  --brilho: #38d4ff;
 }
 .tema-verde {
   --acento: #007a3d;

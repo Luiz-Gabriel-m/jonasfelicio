@@ -6,9 +6,9 @@
 @import '../sections/vl-tech-credit-bar.css';
 
 .aval-body {
-  --metal: #38e0ff;
-  --metal-rgb: 56, 224, 255;
-  --metal-tinta: #031521;
+  --metal: #38d4ff;
+  --metal-rgb: 56, 212, 255;
+  --metal-tinta: #041320;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -314,8 +314,8 @@
 }
 
 .aval-plano-op--prata input:checked + .aval-plano-op__box {
-  border-color: #38e0ff;
-  background: rgba(56, 224, 255, 0.18);
+  border-color: #38d4ff;
+  background: rgba(56, 212, 255, 0.18);
 }
 
 .aval-plano-op--ouro input:checked + .aval-plano-op__box {
@@ -420,8 +420,8 @@
 .aval-enviar {
   --b-fundo: var(--metal);
   --b-cor: var(--metal-tinta);
-  --b-enche: #f7f9fc;
-  --b-cor-2: #0d1117;
+  --b-enche: var(--papel-claro);
+  --b-cor-2: #08090b;
   width: 100%;
   height: 58px;
   font-size: 15px;

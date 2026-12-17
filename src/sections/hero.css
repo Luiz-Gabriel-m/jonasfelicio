@@ -2,10 +2,12 @@
 .palco { position: relative; height: calc(var(--palco-telas, 6.7) * 100svh); background: var(--noite); }
 .palco__preso { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
-.hero { position: absolute; inset: 0; overflow: hidden; background: var(--papel); color: var(--tinta); }
+.hero { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(54% 58% at 50% 48%, rgba(9, 133, 192, 0.2), rgba(8, 9, 11, 0) 70%), var(--noite);
+  color: var(--tinta); }
 /* o nome gigante tom sobre tom, em duas linhas desencontradas; anda um pouco contra o cursor */
 .hero__letras { position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; font-weight: 900; font-size: calc(500 * var(--u)); line-height: 0.8; letter-spacing: 0.01em; white-space: nowrap; color: var(--papel-letra);
-  transform: translate(-50%, -52%) translate3d(var(--lx, 0px), var(--ly, 0px), 0) scale(var(--ls, 1)); text-shadow: 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.35); }
+  transform: translate(-50%, -52%) translate3d(var(--lx, 0px), var(--ly, 0px), 0) scale(var(--ls, 1)); text-shadow: 0 calc(1 * var(--u)) 0 rgba(211, 212, 214, 0.05); }
 .hero__letras span:first-child { transform: translateX(-19%); }
 .hero__letras span:last-child { transform: translateX(21%); }
 
@@ -35,11 +37,11 @@
 
 .hero__legenda, .hero__texto { font-size: max(13px, calc(15.5 * var(--u))); line-height: 1.27; letter-spacing: -0.004em; color: var(--tinta); }
 .hero__legenda { position: absolute; left: var(--m); top: calc(586 * var(--u)); width: calc(215 * var(--u)); min-width: 170px; display: grid; gap: calc(10 * var(--u)); }
-.hero__tag { display: inline-flex; align-items: center; gap: calc(7 * var(--u)); font-family: var(--mono); font-size: max(10px, calc(10.5 * var(--u))); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
-.hero__tag::before { content: ''; width: calc(7 * var(--u)); height: calc(7 * var(--u)); min-width: 6px; min-height: 6px; background: var(--acento); transform: skewX(-20deg); flex: none; }
-.hero__legenda-txt { margin: 0; }
+.hero__tag { display: inline-flex; align-items: center; gap: calc(7 * var(--u)); font-family: var(--mono); font-size: max(10px, calc(10.5 * var(--u))); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento-no-escuro); }
+.hero__tag::before { content: ''; width: calc(7 * var(--u)); height: calc(7 * var(--u)); min-width: 6px; min-height: 6px; background: var(--acento-no-escuro); transform: skewX(-20deg); flex: none; }
+.hero__legenda-txt { margin: 0; color: var(--tinta); }
 .hero__direita { position: absolute; right: var(--m); top: calc(368 * var(--u)); width: calc(215 * var(--u)); min-width: 175px; }
-.hero__rubrica { display: block; width: calc(184 * var(--u)); height: auto; color: var(--acento); }
+.hero__rubrica { display: block; width: calc(184 * var(--u)); height: auto; color: var(--acento-no-escuro); filter: drop-shadow(0 0 12px rgba(56, 212, 255, 0.35)); }
 .hero__texto { margin-top: calc(22 * var(--u)); margin-left: calc(4 * var(--u)); width: calc(196 * var(--u)); min-width: 160px; }
 .hero__cta { margin-top: calc(20 * var(--u)); margin-left: calc(4 * var(--u)); }
 /* o parágrafo da direita entra palavra por palavra (o JS separa as palavras) */
@@ -61,7 +63,7 @@
 /* peça 3D/recorte no canto esquerdo do hero (haltere cromado flutuando) */
 .copia--objeto { --larg: calc(250 * var(--u)); --vx: calc(var(--m) - 50vw + 166 * var(--u)); --vy: calc(266 * var(--u)); --vk: 0.88; }
 .copia__objeto-wrap { position: relative; display: block; transform: rotate(var(--giro, -8deg)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.copia__objeto-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 calc(20 * var(--u)) calc(26 * var(--u)) rgba(8, 20, 36, 0.32)); }
+.copia__objeto-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 calc(22 * var(--u)) calc(32 * var(--u)) rgba(0, 0, 0, 0.85)) drop-shadow(0 0 calc(16 * var(--u)) rgba(26, 163, 232, 0.22)); }
 .copia__verso--objeto { position: absolute; inset: 0; display: block; background: transparent; box-shadow: none; transform: rotate(var(--giro, -8deg)) rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .copia--voa.is-costas .copia__objeto-wrap { visibility: hidden; }
 /* no meio da volta troca a face à vista: a frente some e o verso aparece (classe posta pelo motion/palco.js) */
@@ -71,7 +73,7 @@
 
 /* a pilha de bastidores: fotos instantâneas que sobem de baixo e pousam tortas no meio da tela */
 .pilha { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-.insta { position: absolute; left: 50%; top: 50%; width: calc(330 * var(--u)); margin: 0; padding: calc(15 * var(--u)) calc(15 * var(--u)) calc(64 * var(--u)); background: var(--papel-claro);
-  box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, 0.35), 0 calc(30 * var(--u)) calc(70 * var(--u)) rgba(0, 0, 0, 0.45);
+.insta { position: absolute; left: 50%; top: 50%; width: calc(330 * var(--u)); margin: 0; padding: calc(15 * var(--u)) calc(15 * var(--u)) calc(64 * var(--u)); background: #141820; border: 1px solid rgba(211, 212, 214, 0.16);
+  box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, 0.55), 0 calc(30 * var(--u)) calc(70 * var(--u)) rgba(0, 0, 0, 0.65);
   transform: translate(-50%, -50%) translate3d(calc(var(--dx, 0) * var(--u)), var(--iy, 120svh), 0) rotate(var(--ir, var(--giro, 0deg))); will-change: transform; }
 .insta img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #1b1818; }

@@ -20,7 +20,7 @@
 .peca--gente img { height: 79svh; width: auto; }
 /* as duas capas: folhas de papel sobrepostas, cada uma torta para um lado */
 .peca--dupla { width: calc(560 * var(--u)); height: calc(470 * var(--u)); }
-.peca__folha { position: absolute; top: 0; width: calc(330 * var(--u)); height: auto; padding: calc(10 * var(--u)); background: var(--papel-claro); box-shadow: 0 calc(20 * var(--u)) calc(50 * var(--u)) rgba(0, 0, 0, 0.5); }
+.peca__folha { position: absolute; top: 0; width: calc(330 * var(--u)); height: auto; padding: calc(10 * var(--u)); background: #141820; border: 1px solid rgba(56, 212, 255, 0.24); box-shadow: 0 calc(20 * var(--u)) calc(50 * var(--u)) rgba(0, 0, 0, 0.65); }
 .peca__folha:nth-child(1) { left: 0; transform: rotate(-4deg); z-index: 1; }
 .peca__folha:nth-child(2) { right: 0; top: calc(34 * var(--u)); transform: rotate(3.5deg); }
 
@@ -28,7 +28,7 @@
 /* a barrinha de passos: o passo atual é um traço, os outros são pontos */
 .passos { display: grid; align-content: start; gap: calc(5 * var(--u)); padding-top: calc(4 * var(--u)); }
 .passos li { width: calc(7 * var(--u)); min-width: 6px; height: calc(7 * var(--u)); min-height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.26); transition: height 0.6s var(--curva), background-color 0.6s var(--curva); }
-.passos li.is-ativo { height: calc(30 * var(--u)); background: var(--papel-claro); }
+.passos li.is-ativo { height: calc(30 * var(--u)); background: var(--acento-no-escuro); }
 .clientes { position: relative; width: calc(196 * var(--u)); min-width: 170px; height: calc(150 * var(--u)); min-height: 130px; }
 .cliente { position: absolute; left: 0; top: 0; width: 100%; visibility: hidden; }
 .cliente.is-ativo { visibility: visible; }

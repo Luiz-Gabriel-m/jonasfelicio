@@ -11,6 +11,10 @@
   color: var(--tinta);
 }
 
+.esp--feminino .esp__dentro {
+  border-top: 1px solid var(--borda-sutil);
+}
+
 .esp--corrida {
   background: var(--noite-2);
   color: var(--giz);
@@ -58,15 +62,16 @@
 .esp__quadro {
   position: relative;
   overflow: hidden;
-  background: #d6dfe8;
+  background: #12161d;
+  border: 1px solid var(--borda-sutil);
   clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
-  box-shadow: 0 calc(20 * var(--u)) calc(56 * var(--u)) rgba(8, 20, 36, 0.16);
+  box-shadow: 0 calc(24 * var(--u)) calc(62 * var(--u)) rgba(0, 0, 0, 0.62);
 }
 
 .esp__quadro--escuro {
   background: #0b1624;
-  border: 1px solid rgba(56, 224, 255, 0.28);
-  box-shadow: 0 calc(26 * var(--u)) calc(68 * var(--u)) rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(56, 212, 255, 0.28);
+  box-shadow: 0 calc(26 * var(--u)) calc(68 * var(--u)) rgba(0, 0, 0, 0.65);
 }
 
 .esp__foto {
@@ -110,7 +115,7 @@
 .esp__titulo {
   font-size: calc(124 * var(--u));
   line-height: 0.86;
-  color: var(--acento);
+  color: var(--papel-claro);
 }
 
 .esp__titulo--claro {
@@ -133,11 +138,11 @@
   width: 100%;
   display: grid;
   margin-top: calc(8 * var(--u));
-  border-top: 1px solid rgba(13, 17, 23, 0.16);
+  border-top: 1px solid var(--borda-sutil);
 }
 
 .esp__pilares--escuro {
-  border-top-color: rgba(255, 255, 255, 0.14);
+  border-top-color: var(--borda-sutil);
 }
 
 .esp__pilares li {
@@ -146,11 +151,11 @@
   gap: calc(16 * var(--u));
   align-items: baseline;
   padding: calc(18 * var(--u)) 0;
-  border-bottom: 1px solid rgba(13, 17, 23, 0.14);
+  border-bottom: 1px solid var(--borda-sutil);
 }
 
 .esp__pilares--escuro li {
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  border-bottom-color: var(--borda-sutil);
 }
 
 .esp__num {
@@ -158,7 +163,7 @@
   font-size: max(12px, calc(13 * var(--u)));
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--acento);
+  color: var(--acento-no-escuro);
 }
 
 .esp__pilares--escuro .esp__num {
@@ -169,7 +174,7 @@
   font-size: max(16px, calc(18 * var(--u)));
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--tinta);
+  color: var(--papel-claro);
 }
 
 .esp__pilares--escuro h3 {

@@ -1,6 +1,6 @@
 /* O painel escuro das fotos assinadas: sobe por cima do hero com a borda de cima inclinada (--ye e --yd são a altura
    da borda na esquerda e na direita, em px, postas pelo motion/palco.js). */
-.painel { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: var(--noite); color: var(--giz);
+.painel { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: #0c0f14; color: var(--giz);
   clip-path: polygon(0 var(--ye, 100%), 100% var(--yd, 100%), 100% 100%, 0 100%); }
 .painel__tinta { position: absolute; inset: 0; background: var(--noite-2); opacity: var(--tinta-op, 0); }
 

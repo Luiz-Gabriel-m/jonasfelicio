@@ -8,14 +8,14 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--acento);
+  color: var(--acento-no-escuro);
 }
 
 .secao-tag::before {
   content: '';
   width: 8px;
   height: 8px;
-  background: var(--acento);
+  background: var(--acento-no-escuro);
   transform: skewX(-20deg);
   flex: none;
 }
@@ -167,8 +167,9 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   padding: calc(9 * var(--u));
-  background: var(--papel-claro);
-  box-shadow: 0 calc(16 * var(--u)) calc(42 * var(--u)) rgba(0, 0, 0, 0.56);
+  background: #141820;
+  border: 1px solid rgba(56, 212, 255, 0.34);
+  box-shadow: 0 calc(18 * var(--u)) calc(46 * var(--u)) rgba(0, 0, 0, 0.72);
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
