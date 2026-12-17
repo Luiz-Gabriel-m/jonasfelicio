@@ -1,127 +1,138 @@
-<section class="palco" id="inicio" data-cena>
-  <div class="palco__preso">
+<!-- HERO DIRETA E IMEDIATA: all-black, paleta da logo, autoridade clara e foco nos planos -->
+<section class="hero-direta" id="inicio" data-cena>
+  <div class="hero-direta__luz" aria-hidden="true"></div>
+  <div class="hero-direta__letras titulo" aria-hidden="true"><span>Jonas</span><span>Felicio</span></div>
+  <div class="grao"></div>
 
-    <div class="hero">
-      <div class="hero__letras titulo" aria-hidden="true"><span>Jonas</span><span>Felicio</span></div>
-      <div class="grao"></div>
-      <h1 class="so-leitor">Jonas Felicio, Personal Trainer — Especialista em Treino Feminino, Corrida e Consultoria Online</h1>
-      <div class="hero__camera">
-        <img class="hero__busto" src="./img/perfil.webp?v=20261217c" width="597" height="1080" fetchpriority="high"
-          alt="Jonas Felicio Personal Trainer de regata preta com braços cruzados em retrato de estúdio">
+  <div class="hero-direta__dentro">
+    <div class="hero-direta__conteudo">
+      <span class="hero-direta__tag">Educação Física · Uninter · 5 anos como Personal</span>
+
+      <h1 class="hero-direta__titulo titulo">
+        Jonas Felicio
+        <span>Personal Trainer</span>
+      </h1>
+
+      <p class="hero-direta__lead">
+        Treino individualizado, correção técnica em cada exercício e acompanhamento de perto — presencial ou consultoria online.
+        <strong>0,1% melhor todo santo dia.</strong>
+      </p>
+
+      <dl class="hero-direta__stats" aria-label="Experiência e resultados de Jonas Felicio">
+        <div>
+          <dt class="titulo">+10 anos</dt>
+          <dd>Treinando na prática</dd>
+        </div>
+        <div>
+          <dt class="titulo">5 anos</dt>
+          <dd>Como Personal</dd>
+        </div>
+        <div>
+          <dt class="titulo">60→72<small>kg</small></dt>
+          <dd>Transformação real</dd>
+        </div>
+      </dl>
+
+      <div class="hero-direta__acoes">
+        <a class="botao botao--brilho hero-direta__cta" href="#planos">Ver planos</a>
+        <a class="botao hero-direta__cta-sec" href="./avaliacao.html?plano=prata">Agendar avaliação</a>
       </div>
-      <div class="hero__legenda">
-        <span class="hero__tag">Educação Física · Uninter · 5 anos</span>
-        <p class="hero__legenda-txt">Mais de 10 anos treinando na prática — saí dos 60 kg para 72 kg de massa muscular com método e constância.</p>
-      </div>
-      <div class="hero__direita">
-        <svg class="rubrica hero__rubrica" viewBox="0 0 200 170" role="img" aria-label="Assinatura de Jonas Felicio"><use href="#rubrica"/></svg>
-        <p class="hero__texto">Treino individualizado, correção de execução e acompanhamento de perto — presencial ou online. 0,1% melhor todo santo dia.</p>
-        <a class="botao botao--escuro hero__cta" href="#planos">Ver planos</a>
-      </div>
+
+      <p class="hero-direta__especialidades">
+        Treino Feminino <span>·</span> Corrida &amp; Força <span>·</span> Gestantes <span>·</span> Biomecânica &amp; Prevenção
+      </p>
     </div>
 
-    <div class="painel" id="assinadas">
-      <div class="painel__tinta"></div>
-      <div class="grao grao--escuro"></div>
-      <h2 class="painel__titulo titulo" data-justa="palavras">Resultados reais</h2>
-      <div class="regua" aria-hidden="true">
-        <span class="regua__ano">SEM 01</span><span class="regua__ano">SEM 04</span><span class="regua__ano">SEM 08</span><span class="regua__ano">SEM 12</span><span class="regua__ano">SEM 24</span>
-      </div>
+    <div class="hero-direta__retrato">
+      <div class="hero-direta__halo" aria-hidden="true"></div>
+      <img
+        class="hero-direta__busto"
+        src="./img/perfil.webp?v=20261217c"
+        width="597"
+        height="1080"
+        fetchpriority="high"
+        alt="Jonas Felicio, Personal Trainer de regata preta com braços cruzados em retrato de estúdio"
+      >
+      <svg class="rubrica hero-direta__rubrica" viewBox="0 0 200 170" role="img" aria-label="Assinatura de Jonas Felicio">
+        <use href="#rubrica"/>
+      </svg>
+    </div>
+  </div>
+</section>
 
-      <div class="carrossel-ad" aria-label="Comparador de antes e depois">
-        <button class="carrossel-ad__seta carrossel-ad__seta--esq" type="button" aria-label="Transformação anterior">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
+<!-- RESULTADOS REAIS: seção direta (sem trava de scroll, sem régua e sem bolinhas de paginação) -->
+<section class="resultados" id="assinadas" data-cena>
+  <div class="grao grao--escuro"></div>
+  <div class="resultados__dentro">
+    <div class="resultados__topo">
+      <span class="secao-tag">Evolução comprovada · Antes e Depois</span>
+      <h2 class="resultados__titulo titulo" data-justa="palavras">Resultados reais</h2>
+    </div>
 
-        <div class="carrossel-ad__palco">
-          <article class="carrossel-ad__item is-ativo" data-ad="0">
-            <div class="comparador" style="--pos: 50%">
-              <img class="comparador__img comparador__img--depois" src="./img/depois-1.webp?v=20261217" alt="Resultado depois do treino feminino focado em definição e recomposição corporal" width="700" height="900">
-              <div class="comparador__recorte">
-                <img class="comparador__img comparador__img--antes" src="./img/antes-1.webp?v=20261217" alt="Registro inicial antes do treino feminino personalizado" width="700" height="900">
-              </div>
-              <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
-              <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
-              <div class="comparador__linha" aria-hidden="true">
-                <span class="comparador__alca">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
-                </span>
-              </div>
-              <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 01: Treino Feminino">
+    <div class="carrossel-ad" aria-label="Comparador de antes e depois">
+      <button class="carrossel-ad__seta carrossel-ad__seta--esq" type="button" aria-label="Transformação anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="carrossel-ad__palco">
+        <article class="carrossel-ad__item is-ativo" data-ad="0">
+          <div class="comparador" style="--pos: 50%">
+            <img class="comparador__img comparador__img--depois" src="./img/depois-1.webp?v=20261217" alt="Resultado depois do treino feminino focado em definição e recomposição corporal" width="700" height="900">
+            <div class="comparador__recorte">
+              <img class="comparador__img comparador__img--antes" src="./img/antes-1.webp?v=20261217" alt="Registro inicial antes do treino feminino personalizado" width="700" height="900">
             </div>
-            <div class="carrossel-ad__info">
-              <span class="carrossel-ad__tag">01 / 02 · Treino Feminino</span>
-              <h3 class="carrossel-ad__nome">Definição &amp; Recomposição Corporal</h3>
-              <p class="carrossel-ad__desc">Arraste a barra central · Evolução real com periodização feminina, técnica limpa e constância.</p>
+            <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
+            <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
+            <div class="comparador__linha" aria-hidden="true">
+              <span class="comparador__alca">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+              </span>
             </div>
-          </article>
-
-          <article class="carrossel-ad__item" data-ad="1" hidden>
-            <div class="comparador" style="--pos: 50%">
-              <img class="comparador__img comparador__img--depois" src="./img/depois-2.webp?v=20261217" alt="Resultado depois da periodização de força, hipertrofia e corrida" width="700" height="900">
-              <div class="comparador__recorte">
-                <img class="comparador__img comparador__img--antes" src="./img/antes-2.webp?v=20261217" alt="Registro inicial antes do acompanhamento de força e condicionamento" width="700" height="900">
-              </div>
-              <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
-              <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
-              <div class="comparador__linha" aria-hidden="true">
-                <span class="comparador__alca">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
-                </span>
-              </div>
-              <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 02: Força e Corrida">
-            </div>
-            <div class="carrossel-ad__info">
-              <span class="carrossel-ad__tag">02 / 02 · Força &amp; Corrida</span>
-              <h3 class="carrossel-ad__nome">Hipertrofia &amp; Condicionamento</h3>
-              <p class="carrossel-ad__desc">Arraste a barra central · Musculação e corrida integradas para definição, resistência e evolução de carga.</p>
-            </div>
-          </article>
-        </div>
-
-        <button class="carrossel-ad__seta carrossel-ad__seta--dir" type="button" aria-label="Próxima transformação">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-
-        <div class="carrossel-ad__controles">
-          <button class="carrossel-ad__seta-mob carrossel-ad__seta--esq" type="button" aria-label="Transformação anterior">← Anterior</button>
-          <div class="carrossel-ad__pontos" role="tablist" aria-label="Escolher transformação">
-            <button class="carrossel-ad__ponto is-ativo" type="button" role="tab" aria-selected="true" aria-label="Ver transformação 01" data-ad="0"></button>
-            <button class="carrossel-ad__ponto" type="button" role="tab" aria-selected="false" aria-label="Ver transformação 02" data-ad="1"></button>
+            <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 01: Treino Feminino">
           </div>
-          <button class="carrossel-ad__seta-mob carrossel-ad__seta--dir" type="button" aria-label="Próxima transformação">Próximo →</button>
-        </div>
+          <div class="carrossel-ad__info">
+            <span class="carrossel-ad__tag">01 / 02 · Treino Feminino</span>
+            <h3 class="carrossel-ad__nome">Definição &amp; Recomposição Corporal</h3>
+            <p class="carrossel-ad__desc">Arraste a barra central · Evolução real com periodização feminina, técnica limpa e constância.</p>
+          </div>
+        </article>
+
+        <article class="carrossel-ad__item" data-ad="1" hidden>
+          <div class="comparador" style="--pos: 50%">
+            <img class="comparador__img comparador__img--depois" src="./img/depois-2.webp?v=20261217" alt="Resultado depois da periodização de força, hipertrofia e corrida" width="700" height="900">
+            <div class="comparador__recorte">
+              <img class="comparador__img comparador__img--antes" src="./img/antes-2.webp?v=20261217" alt="Registro inicial antes do acompanhamento de força e condicionamento" width="700" height="900">
+            </div>
+            <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
+            <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
+            <div class="comparador__linha" aria-hidden="true">
+              <span class="comparador__alca">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+            <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 02: Força e Corrida">
+          </div>
+          <div class="carrossel-ad__info">
+            <span class="carrossel-ad__tag">02 / 02 · Força &amp; Corrida</span>
+            <h3 class="carrossel-ad__nome">Hipertrofia &amp; Condicionamento</h3>
+            <p class="carrossel-ad__desc">Arraste a barra central · Musculação e corrida integradas para definição, resistência e evolução de carga.</p>
+          </div>
+        </article>
       </div>
 
-      <blockquote class="frase" id="manifesto">
-        <span class="frase__aspas titulo" aria-hidden="true">“”</span>
-        <div class="frase__bloco">
-          <canvas class="frase__pontos" aria-hidden="true"></canvas>
-          <p class="frase__linhas titulo">
-            <span class="frase__linha"><span class="frase__parte">Treino sério</span> <span class="frase__parte">não cabe</span></span>
-            <span class="frase__linha"><span class="frase__parte">em ficha</span> <span class="frase__parte">copiada</span></span>
-            <span class="frase__linha"><span class="frase__parte">da internet.</span></span>
-          </p>
-        </div>
-        <p class="frase__sub">Se você treina e não vê evolução, talvez o problema não seja esforço — seja falta de acompanhamento. <br>Vamos construir o seu resultado juntos, 0,1% melhor todo santo dia.</p>
-      </blockquote>
+      <button class="carrossel-ad__seta carrossel-ad__seta--dir" type="button" aria-label="Próxima transformação">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <div class="carrossel-ad__controles">
+        <button class="carrossel-ad__seta-mob carrossel-ad__seta--esq" type="button" aria-label="Transformação anterior">← Anterior</button>
+        <button class="carrossel-ad__seta-mob carrossel-ad__seta--dir" type="button" aria-label="Próxima transformação">Próximo →</button>
+      </div>
     </div>
 
-    <figure class="copia copia--voa copia--objeto" style="--giro:-8deg">
-      <span class="copia__faces">
-        <span class="copia__objeto-wrap">
-          <img class="copia__objeto-img" src="./img/obj-haltere.webp?v=20261217" alt="Haltere sextavado cromado com detalhes azul elétrico" width="967" height="591" fetchpriority="high">
-        </span>
-        <span class="copia__verso copia__verso--objeto" aria-hidden="true">
-          <img class="copia__objeto-img" src="./img/obj-haltere.webp?v=20261217" alt="" width="967" height="591" decoding="async">
-        </span>
-      </span>
-    </figure>
-
-    <div class="pilha">
-      <figure class="insta" style="--giro:-4deg; --dx:-14"><img src="./img/insta-1.webp" alt="Mãos com magnésio encaixando anilha calibrada na barra olímpica" width="640" height="640" decoding="async"></figure>
-      <figure class="insta" style="--giro:3deg; --dx:16"><img src="./img/insta-2.webp?v=20261217b" alt="Atleta em treino intenso com corda naval e pó de magnésio no ar em estúdio de concreto" width="640" height="640" decoding="async"></figure>
-      <figure class="insta" style="--giro:-1.5deg; --dx:-2"><img src="./img/insta-3.webp" alt="Detalhe de pegada firme na barra com pó de magnésio em luz direcional" width="640" height="640" decoding="async"></figure>
-    </div>
+    <blockquote class="manifesto" id="manifesto">
+      <p class="manifesto__frase titulo">“Treino sério não cabe em ficha copiada da internet.”</p>
+      <p class="manifesto__sub">Se você treina e não vê evolução, talvez o problema não seja esforço — seja falta de acompanhamento. Vamos construir o seu resultado juntos, <strong>0,1% melhor todo santo dia.</strong></p>
+    </blockquote>
   </div>
 </section>

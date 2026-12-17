@@ -1,8 +1,7 @@
-/* PROJETO: seção clara que sobe por cima da cena das campanhas. --pe é o atraso do canto esquerdo da borda de cima,
-   em px (motion/projeto.js): nasce reta, inclina no meio da subida e chega reta. */
-.projeto { position: relative; z-index: 2; margin-top: -100svh; min-height: 100svh; display: grid; align-content: center; background: var(--papel); color: var(--tinta);
-  clip-path: polygon(0 var(--pe, 0px), 100% 0, 100% 100%, 0 100%); }
-.projeto__dentro { position: relative; padding: calc(88 * var(--u)) var(--m) calc(56 * var(--u)); }
+/* PROJETO: seção Método em preto elevado com entrada diagonal limpa (sem margem negativa de cena presa). */
+.projeto { position: relative; z-index: 2; margin-top: calc(-24 * var(--u)); display: grid; align-content: center; background: var(--papel); color: var(--tinta);
+  clip-path: polygon(0 calc(40 * var(--u)), 100% 0, 100% 100%, 0 100%); }
+.projeto__dentro { position: relative; max-width: 1720px; width: 100%; margin-inline: auto; padding: calc(112 * var(--u)) var(--m) calc(84 * var(--u)); }
 .projeto__titulo { font-size: calc(118 * var(--u)); color: var(--papel-claro); white-space: nowrap; }
 
 /* a sanfona: cinco fotos lado a lado; a aberta cresce e fica em cor, as outras ficam estreitas em retícula escura */

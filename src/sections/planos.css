@@ -1,13 +1,12 @@
-/* PLANOS: vitrine escura de alto impacto com bordas diagonais, brilho metálico (Bronze, Prata, Ouro) e foco em conversão. */
+/* PLANOS: vitrine escura de alto impacto com borda diagonal no topo e emenda contínua para o Contato. */
 .planos {
   position: relative;
   z-index: 2;
-  background: linear-gradient(180deg, var(--noite-2) 0%, var(--noite) 18%);
+  background: linear-gradient(180deg, var(--noite) 0%, var(--noite) 82%, var(--noite-2) 100%);
   color: var(--giz);
   overflow: hidden;
-  /* emenda no escuro de Corrida em cima e sai em diagonal para o papel claro embaixo */
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44 * var(--u)), 0 100%);
-  margin: -1px 0 calc(-20 * var(--u));
+  clip-path: polygon(0 calc(42 * var(--u)), 100% 0, 100% 100%, 0 100%);
+  margin: calc(-24 * var(--u)) 0 -1px;
 }
 
 .planos__luz {

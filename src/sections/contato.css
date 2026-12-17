@@ -1,6 +1,7 @@
-/* CONTATO: a última tela (o fundo é a camada do fim da página, em fora.css). Painel de navegação com entalhe à esquerda, a
-   chamada no meio e o fotógrafo à direita. */
-.contato { position: relative; height: 100svh; min-height: 600px; overflow: hidden; color: var(--giz); }
+/* CONTATO: a última tela em azul-noite profundo da logo com brilho radial sutil. Painel de navegação à esquerda,
+   chamada no meio e retrato à direita. */
+.contato { position: relative; height: 100svh; min-height: 600px; overflow: hidden; color: var(--giz);
+  background: radial-gradient(60% 68% at 50% 48%, rgba(26, 163, 232, 0.14), transparent 70%), var(--noite-2); }
 
 /* o painel: mais estreito em cima, com um degrau inclinado no meio da altura */
 .rodape { position: absolute; z-index: 2; left: calc(14 * var(--u)); top: calc(14 * var(--u)); bottom: calc(14 * var(--u)); width: calc(310 * var(--u)); min-width: 250px; color: var(--papel-claro); }

@@ -1,27 +1,27 @@
-// Links internos (#secao). As seções de dentro das cenas presas não têm posição própria na página: o destino sai
-// do tempo da cena. Perto, a rolagem anda inteira; longe, salta para uma tela antes e anda o resto (atravessar
-// todas as cenas presas em 1 s seria um borrão).
+// Links internos (#secao) com rolagem direta e fluida para todas as seções da página.
 import { alturaTela, CELULAR } from './ease.js';
 
-export function ancoras({ lenis, palco }) {
+const ORDEM = ['assinadas', 'sobre', 'treino-feminino', 'corrida', 'projeto', 'planos', 'contato'];
+
+export function ancoras({ lenis }) {
   function destino(id) {
     if (!id || id === 'inicio') return 0;
     const alvo = document.getElementById(id);
     if (!alvo) return null;
-    if (palco?.ancora[id] != null) return palco.posicao(palco.ancora[id]);
     if (id === 'contato' && !CELULAR()) return document.documentElement.scrollHeight - innerHeight;
-    return alvo.getBoundingClientRect().top + scrollY + (id === 'campanhas' ? alturaTela() * 0.02 : 0);
+    return alvo.getBoundingClientRect().top + scrollY;
   }
-  /** o id da seção que está na tela agora (para acender o link no menu) */
+
   function ondeEstou() {
     const y = scrollY + 2;
     let atual = 'inicio';
-    for (const id of ['assinadas', 'manifesto', 'campanhas', 'projeto', 'sobre', 'treino-feminino', 'corrida', 'planos', 'fora', 'contato']) {
+    for (const id of ORDEM) {
       const d = destino(id);
-      if (d !== null && y >= d - alturaTela() * 0.5) atual = id;
+      if (d !== null && y >= d - alturaTela() * 0.45) atual = id;
     }
     return atual;
   }
+
   document.addEventListener('click', (e) => {
     if (!(e.target instanceof Element)) return;
     const a = e.target.closest('a[href^="#"]');
@@ -30,10 +30,12 @@ export function ancoras({ lenis, palco }) {
     const d = destino(id);
     if (d === null) return;
     e.preventDefault();
-    if (!lenis) { scrollTo({ top: d, behavior: 'smooth' }); return; }
-    const distancia = Math.abs(d - lenis.scroll);
-    if (distancia > innerHeight * 2.5) lenis.scrollTo(d - Math.sign(d - lenis.scroll) * innerHeight, { immediate: true, force: true });
-    lenis.scrollTo(d, { duration: 1.3, easing: (t) => 1 - Math.pow(1 - t, 3), force: true });
+    if (!lenis) {
+      scrollTo({ top: d, behavior: 'smooth' });
+      return;
+    }
+    lenis.scrollTo(d, { duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 3), force: true });
   });
+
   return { ondeEstou };
 }

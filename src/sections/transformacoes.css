@@ -20,26 +20,24 @@
   flex: none;
 }
 
-/* Carrossel central dentro de .painel (#assinadas — "Resultados reais") */
+/* Carrossel central dentro de .resultados (#assinadas — "Resultados reais"), fluxo direto sem posição absoluta */
 .carrossel-ad {
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  z-index: 4;
+  position: relative;
+  z-index: 2;
+  width: 100%;
   display: grid;
-  grid-template-columns: auto minmax(0, calc(410 * var(--u))) auto;
+  grid-template-columns: auto minmax(0, calc(430 * var(--u))) auto;
   align-items: center;
+  justify-content: center;
   justify-items: center;
   column-gap: calc(36 * var(--u));
-  row-gap: calc(14 * var(--u));
-  transform: translate(-50%, -50%) translate3d(0, var(--ad-y, 0px), 0);
-  will-change: transform, opacity;
+  row-gap: calc(16 * var(--u));
 }
 
 .carrossel-ad__palco {
   grid-column: 2;
   grid-row: 1;
-  width: calc(410 * var(--u));
+  width: min(100%, calc(430 * var(--u)));
 }
 
 .carrossel-ad__item {
