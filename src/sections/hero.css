@@ -51,7 +51,7 @@
 .copia--voa { --vx: calc(var(--m) - 50vw + 170 * var(--u)); --vy: calc(254 * var(--u)); --vk: 0.6;
   position: absolute; left: calc(50% - 170 * var(--u)); top: calc(118 * var(--u)); z-index: 5; margin: 0; transform-origin: 0 0;
   transform: translate3d(var(--vx, 0px), calc(var(--vy, 0px) + var(--sobe, 0px)), 0) scale(var(--vk, 1)); will-change: transform; }
-.copia--voa .copia__faces { position: relative; display: block; transform-style: preserve-3d; transform: rotateY(var(--volta, 0deg)); }
+.copia--voa .copia__faces { position: relative; display: block; transform-style: preserve-3d; transform: rotateY(var(--volta, 0deg)); opacity: calc(1 - var(--some, 0)); }
 .copia--voa .copia__papel { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .copia__verso { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: calc(14 * var(--u)); background: var(--papel); color: var(--tinta-2);
   transform: rotate(var(--giro, 0deg)) rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;

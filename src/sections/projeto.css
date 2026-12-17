@@ -22,4 +22,50 @@
 
 .projeto__pe { display: grid; grid-template-columns: calc(260 * var(--u)) 1fr auto; align-items: center; margin-top: calc(28 * var(--u)); }
 .projeto__nome { font-size: max(15px, calc(17.5 * var(--u))); font-weight: 800; letter-spacing: -0.01em; }
-.projeto__texto { max-width: calc(380 * var(--u)); min-width: 260px; font-size: max(13px, calc(14.2 * var(--u))); line-height: 1.5; color: var(--tinta-2); }
+.projeto__texto { max-width: calc(430 * var(--u)); min-width: 260px; font-size: max(13px, calc(14.2 * var(--u))); line-height: 1.5; color: var(--tinta-2); }
+
+/* grade de credibilidade técnica: Treino Feminino, Corrida, Biomecânica e Acompanhamento */
+.credibilidade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(20 * var(--u));
+  margin-top: calc(46 * var(--u));
+  padding-top: calc(36 * var(--u));
+  border-top: 1px solid rgba(13, 17, 23, 0.14);
+}
+
+.cred-card {
+  display: grid;
+  align-content: start;
+  gap: calc(10 * var(--u));
+  padding: calc(24 * var(--u)) calc(22 * var(--u));
+  background: var(--papel-claro);
+  border-top: 3px solid var(--acento);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  box-shadow: 0 8px 24px rgba(8, 20, 36, 0.06);
+}
+
+.cred-card__num {
+  font-family: var(--mono);
+  font-size: max(10px, calc(10.5 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.cred-card__titulo {
+  margin: 0;
+  font-size: max(16px, calc(17.5 * var(--u)));
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.cred-card__txt {
+  margin: 0;
+  font-size: max(13px, calc(13.8 * var(--u)));
+  line-height: 1.5;
+  color: var(--tinta-2);
+}

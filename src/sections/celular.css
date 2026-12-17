@@ -98,16 +98,31 @@
   .projeto__texto { min-width: 0; max-width: none; font-size: max(15px, calc(15.5 * var(--u))); }
   .projeto__botao { height: calc(50 * var(--u)); min-height: 48px; margin-top: calc(10 * var(--u)); font-size: max(13px, calc(13 * var(--u))); }
 
-  /* ANTES E DEPOIS INTERATIVO NO CELULAR */
-  .transformacoes__dentro { padding: calc(86 * var(--u)) var(--m) calc(48 * var(--u)); }
-  .transformacoes__titulo { font-size: calc(56 * var(--u)); }
-  .transformacoes__grade { grid-template-columns: 1fr; gap: calc(34 * var(--u)); margin-top: calc(26 * var(--u)); }
-  .comparador { padding: 8px; }
-  .comparador__img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
-  .comparador__linha { top: 8px; bottom: 8px; }
-  .comparador__selo { top: 18px; }
-  .comparador__selo--antes { left: 18px; }
-  .comparador__selo--depois { right: 18px; }
+  /* ANTES E DEPOIS CENTRALIZADO EM RESULTADOS REAIS NO CELULAR */
+  .carrossel-ad {
+    top: 56%;
+    left: var(--m);
+    right: var(--m);
+    width: auto;
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: calc(12 * var(--u));
+    transform: translate3d(0, calc(-50% + var(--ad-y, 0px)), 0);
+  }
+  .carrossel-ad__seta { display: none; }
+  .carrossel-ad__palco { grid-column: 1; width: min(100%, calc(290 * var(--u))); }
+  .carrossel-ad__item { gap: calc(10 * var(--u)); }
+  .carrossel-ad__info { max-width: 100%; }
+  .carrossel-ad__desc { display: none; }
+  .carrossel-ad__seta-mob { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; }
+  .comparador { padding: 7px; }
+  .comparador__img { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+  .comparador__linha { top: 7px; bottom: 7px; }
+  .comparador__selo { top: 14px; font-size: 9.5px; padding: 4px 8px; }
+  .comparador__selo--antes { left: 14px; }
+  .comparador__selo--depois { right: 14px; }
+  .credibilidade { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; padding-top: 24px; }
+  .cred-card { padding: 18px 18px; }
 
   /* PLANOS NO CELULAR: vitrine escura com barra de abas Bronze / Prata / Ouro */
   .planos { clip-path: polygon(0 calc(26 * var(--u)), 100% 0, 100% calc(100% - 26 * var(--u)), 0 100%); margin: calc(-10 * var(--u)) 0; }
