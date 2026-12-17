@@ -122,6 +122,16 @@
   .comparador__selo--antes { left: 14px; }
   .comparador__selo--depois { right: 14px; }
 
+  /* SOBRE MIM NO CELULAR */
+  .sobre__dentro { grid-template-columns: 1fr; gap: calc(32 * var(--u)); padding: calc(68 * var(--u)) var(--m) calc(72 * var(--u)); }
+  .sobre__perfil { position: static; gap: calc(18 * var(--u)); }
+  .sobre__quadro { max-width: 340px; width: 100%; margin-inline: auto; }
+  .sobre__numeros dt { font-size: clamp(24px, 7.6vw, 32px); }
+  .sobre__titulo { font-size: clamp(50px, 15vw, calc(66 * var(--u))); }
+  .sobre__lema { font-size: clamp(24px, 7.4vw, 32px); }
+  .sobre__cursos { grid-template-columns: 1fr; }
+  .sobre__cta { width: 100%; }
+
   /* SEÇÕES DEDICADAS: TREINO FEMININO E CORRIDA NO CELULAR */
   .esp--corrida { clip-path: polygon(0 calc(26 * var(--u)), 100% 0, 100% 100%, 0 100%); margin-top: calc(-12 * var(--u)); }
   .esp__dentro,
@@ -190,6 +200,10 @@
 
 /* TABLETS & NOTEBOOKS COMPACTOS (761px a 1080px): evita espremer 3 colunas de planos e dá respiro às especialidades */
 @media (min-width: 761px) and (max-width: 1080px) {
+  .sobre__dentro { gap: clamp(28px, 4vw, 48px); padding: 80px var(--m); }
+  .sobre__titulo { font-size: clamp(60px, 7.8vw, 90px); }
+  .sobre__cursos { grid-template-columns: 1fr; }
+  .sobre__numeros dt { font-size: clamp(24px, 3.2vw, 32px); }
   .esp__dentro,
   .esp__dentro--invertido {
     gap: clamp(28px, 4vw, 48px);

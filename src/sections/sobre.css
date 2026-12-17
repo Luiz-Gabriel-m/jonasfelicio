@@ -1,0 +1,224 @@
+/* SOBRE MIM: seção editorial clara (mesmo --papel do Método e de Treino Feminino, sem emenda de cor). */
+.sobre {
+  position: relative;
+  z-index: 2;
+  background: var(--papel);
+  color: var(--tinta);
+  overflow: hidden;
+}
+
+.sobre__dentro {
+  position: relative;
+  z-index: 1;
+  max-width: 1720px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: calc(68 * var(--u));
+  align-items: start;
+  padding: calc(96 * var(--u)) var(--m) calc(96 * var(--u));
+  border-top: 1px solid rgba(13, 17, 23, 0.14);
+}
+
+.sobre__perfil {
+  position: sticky;
+  top: calc(92 * var(--u));
+  display: grid;
+  gap: calc(20 * var(--u));
+}
+
+.sobre__quadro {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background:
+    radial-gradient(72% 62% at 50% 34%, rgba(0, 130, 214, 0.14), transparent 72%),
+    linear-gradient(180deg, #dde5ee 0%, #c8d4e2 100%);
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+  box-shadow: 0 calc(20 * var(--u)) calc(52 * var(--u)) rgba(8, 20, 36, 0.14);
+}
+
+.sobre__foto {
+  position: absolute;
+  inset: calc(18 * var(--u)) 0 0;
+  width: 100%;
+  height: calc(100% - 18 * var(--u));
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.sobre__curta {
+  display: grid;
+  gap: 8px;
+  padding-left: 16px;
+  border-left: 3px solid var(--acento);
+}
+
+.sobre__curta-titulo {
+  font-family: var(--mono);
+  font-size: max(11px, calc(11.5 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.sobre__curta-txt {
+  font-size: max(13.5px, calc(14.2 * var(--u)));
+  line-height: 1.54;
+  color: var(--tinta-2);
+}
+
+.sobre__curta-txt strong {
+  color: var(--tinta);
+  font-weight: 800;
+}
+
+.sobre__numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(14 * var(--u));
+  margin: 0;
+  padding: calc(18 * var(--u)) 0;
+  border-top: 1px solid rgba(13, 17, 23, 0.16);
+  border-bottom: 1px solid rgba(13, 17, 23, 0.16);
+}
+
+.sobre__numeros dt {
+  font-size: max(28px, calc(38 * var(--u)));
+  line-height: 0.92;
+  color: var(--acento);
+  white-space: nowrap;
+}
+
+.sobre__numeros dt small {
+  font-size: 0.62em;
+  margin-left: 2px;
+}
+
+.sobre__numeros dd {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: max(9.5px, calc(10 * var(--u)));
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.sobre__conteudo {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: calc(20 * var(--u));
+}
+
+.sobre__titulo {
+  font-size: calc(118 * var(--u));
+  line-height: 0.86;
+  color: var(--acento);
+}
+
+.sobre__historia {
+  display: grid;
+  gap: calc(15 * var(--u));
+  max-width: 64ch;
+  font-size: max(15px, calc(16.2 * var(--u)));
+  line-height: 1.62;
+  color: var(--tinta-2);
+}
+
+.sobre__lead {
+  font-size: max(17px, calc(19.5 * var(--u)));
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--tinta);
+}
+
+.sobre__lema {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: calc(4 * var(--u));
+  font-size: max(30px, calc(42 * var(--u)));
+  line-height: 0.95;
+  color: var(--tinta);
+}
+
+.sobre__lema::before {
+  content: '';
+  width: 14px;
+  height: 0.72em;
+  background: var(--acento);
+  transform: skewX(-16deg);
+  flex: none;
+}
+
+.sobre__formacao {
+  width: 100%;
+  margin-top: calc(8 * var(--u));
+  padding-top: calc(22 * var(--u));
+  border-top: 1px solid rgba(13, 17, 23, 0.18);
+  display: grid;
+  gap: calc(16 * var(--u));
+}
+
+.sobre__formacao-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.sobre__subtitulo {
+  font-size: max(16px, calc(18 * var(--u)));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.sobre__graduacao {
+  font-family: var(--mono);
+  font-size: max(10.5px, calc(11 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.sobre__cursos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 calc(26 * var(--u));
+  border-top: 1px solid rgba(13, 17, 23, 0.12);
+}
+
+.sobre__cursos li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(13, 17, 23, 0.12);
+  font-size: max(13.5px, calc(14.5 * var(--u)));
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--tinta);
+}
+
+.sobre__cursos li span {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--acento);
+  flex: none;
+}
+
+.sobre__cta {
+  margin-top: calc(8 * var(--u));
+  height: 52px;
+  padding: 0 32px;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+}
