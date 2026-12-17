@@ -1,60 +1,67 @@
-/* Assinatura pós-footer VL Tech — posicionada estritamente após o encerramento do conteúdo principal. */
+/* Assinatura oficial pós-footer VL Tech */
 .vl-tech-credit-bar {
   position: relative;
   z-index: 4;
+  width: 100%;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 18px 20px;
+  align-items: center;
+  padding: 20px 16px;
+  color: #f5f5f5;
   background: var(--noite-2);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(230, 237, 245, 0.72);
 }
 
-.vl-tech-credit-bar__link {
+.vl-tech-credit-bar--light {
+  color: #111111;
+}
+
+.vl-tech-credit-link {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   text-decoration: none;
   color: inherit;
-  transition: color 0.3s var(--curva), opacity 0.3s var(--curva);
+  opacity: 0.84;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.vl-tech-credit-bar__label {
-  font-family: var(--mono);
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.75;
+.vl-tech-credit-link:hover,
+.vl-tech-credit-link:focus-visible {
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
-.vl-tech-credit-bar__sig {
-  width: 96px;
-  height: 28px;
-  display: block;
-}
-
-.vl-tech-credit-bar__vl {
-  stroke: currentColor;
-  transition: stroke 0.3s var(--curva);
-}
-
-.vl-tech-credit-bar__tech {
-  stroke: currentColor;
-}
-
-@media (hover: hover) {
-  .vl-tech-credit-bar__link:hover {
-    color: #ffffff;
-  }
-  .vl-tech-credit-bar__link:hover .vl-tech-credit-bar__vl {
-    stroke: #ff2a2a;
-  }
-}
-
-.vl-tech-credit-bar__link:focus-visible {
+.vl-tech-credit-link:focus-visible {
   outline: 2px solid var(--acento-no-escuro);
   outline-offset: 6px;
+}
+
+.vl-tech-credit-label {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.vl-tech-credit-sig {
+  display: block;
+  width: 136px;
+  height: auto;
+  overflow: visible;
+}
+
+.vl-tech-credit-sig__vl,
+.vl-tech-credit-sig__tech,
+.vl-tech-credit-sig__swash {
+  transition: stroke 0.25s ease, filter 0.25s ease;
+}
+
+.vl-tech-credit-link:hover .vl-tech-credit-sig__vl,
+.vl-tech-credit-link:focus-visible .vl-tech-credit-sig__vl {
+  stroke: #ff2a2a;
+  filter: drop-shadow(0 0 8px rgba(255, 42, 42, 0.42));
 }
