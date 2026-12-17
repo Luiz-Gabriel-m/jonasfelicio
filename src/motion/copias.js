@@ -5,7 +5,8 @@ import { rolando } from './rolando.js';
 import { REDUZIDO } from './ease.js';
 
 export function copias() {
-  const todas = [...document.querySelectorAll('.copia')];
+  const todas = [...document.querySelectorAll('.copia')].filter((c) => c.querySelector('.copia__papel'));
+  if (!todas.length) return;
   const solta = (c) => {
     c.classList.remove('is-viva');
     c.style.removeProperty('--rx');

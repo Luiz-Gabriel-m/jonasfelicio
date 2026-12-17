@@ -9,8 +9,6 @@ export const FOTOS = [
   { src: './img/lente-2.webp', fx: 0.5, fy: 0.5 },
   { src: './img/lente-3.webp', fx: 0.5, fy: 0.5 },
   { src: './img/lente-4.webp', fx: 0.5, fy: 0.5 },
-  { src: './img/lente-5.webp', fx: 0.5, fy: 0.38 },
-  { src: './img/lente-6.webp', fx: 0.5, fy: 0.5 },
 ];
 
 const TOMADA = 1.9; // segundos de cada foto na lente

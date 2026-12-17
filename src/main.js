@@ -65,8 +65,21 @@ fonte.then(() => {
   const links = ancoras({ lenis, palco });
   menu({ lenis, ondeEstou: links.ondeEstou });
   abertura({ lenis, hero, rolo, palco });
+  // pausa faixas de marquee quando estiverem fora da tela (economiza GPU e bateria)
+  const faixas = [...document.querySelectorAll('.faixa')];
+  if (faixas.length && 'IntersectionObserver' in window) {
+    const ioFaixa = new IntersectionObserver((ents) => {
+      for (const e of ents) e.target.classList.toggle('is-parada', !e.isIntersecting);
+    }, { rootMargin: '120px 0px' });
+    faixas.forEach((f) => ioFaixa.observe(f));
+  }
   ScrollTrigger.refresh();
   lenis?.resize();
+  // deep-link em cenas presas (#assinadas, #manifesto)
+  if (location.hash.length > 1) {
+    const id = location.hash.slice(1);
+    if (palco?.ancora[id] != null) scrollTo(0, palco.posicao(palco.ancora[id]));
+  }
   barra?.atualiza();
   // movimento reduzido: sem abertura (index.html), e as entradas por marco viram troca seca; o que segue a rolagem
   // continua seguindo o gesto da pessoa

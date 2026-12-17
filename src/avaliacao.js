@@ -95,7 +95,8 @@ form?.addEventListener('submit', (e) => {
   if (agora - ultimoEnvio < 1200) return;
 
   const fd = new FormData(form);
-  const nome = String(fd.get('nome') || '').trim().slice(0, 80);
+  const limpa = (v, max) => String(v || '').replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, max);
+  const nome = limpa(fd.get('nome'), 80);
   if (nome.length < 2) {
     if (erroEl) erroEl.textContent = 'Informe seu nome para eu montar seu atendimento no WhatsApp.';
     document.getElementById('campo-nome')?.focus();
@@ -105,13 +106,13 @@ form?.addEventListener('submit', (e) => {
   ultimoEnvio = agora;
   const planoKey = String(fd.get('plano') || 'prata');
   const plano = PLANOS[planoKey] || PLANOS.prata;
-  const modalidade = String(fd.get('modalidade') || 'Consultoria Online');
-  const objetivo = String(fd.get('objetivo') || 'Hipertrofia');
-  const nivel = String(fd.get('nivel') || 'Intermediário');
-  const frequencia = String(fd.get('frequencia') || '4 dias por semana');
-  const idadeRaw = String(fd.get('idade') || '').trim();
-  const idade = idadeRaw ? `${idadeRaw} anos` : 'Não informada';
-  const obs = String(fd.get('obs') || '').trim().slice(0, 360) || 'Nenhuma observação adicional';
+  const modalidade = limpa(fd.get('modalidade') || 'Consultoria Online', 60);
+  const objetivo = limpa(fd.get('objetivo') || 'Hipertrofia', 80);
+  const nivel = limpa(fd.get('nivel') || 'Intermediário', 60);
+  const frequencia = limpa(fd.get('frequencia') || '4 dias por semana', 60);
+  const idadeNum = parseInt(String(fd.get('idade') || '').trim(), 10);
+  const idade = Number.isFinite(idadeNum) && idadeNum >= 14 && idadeNum <= 90 ? `${idadeNum} anos` : 'Não informada';
+  const obs = limpa(fd.get('obs'), 360) || 'Nenhuma observação adicional';
 
   const linhas = [
     'Olá, Jonas! Vim pelo seu site e quero fechar meu acompanhamento:',

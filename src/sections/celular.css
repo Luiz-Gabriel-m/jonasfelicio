@@ -187,3 +187,40 @@
   .rodape__creditos a, .menu__pe a { position: relative; }
   .rodape__creditos a::after, .menu__pe a::after { content: ''; position: absolute; left: -8px; right: -8px; top: -15px; bottom: -15px; }
 }
+
+/* TABLETS & NOTEBOOKS COMPACTOS (761px a 1080px): evita espremer 3 colunas de planos e dá respiro às especialidades */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .esp__dentro,
+  .esp__dentro--invertido {
+    gap: clamp(28px, 4vw, 48px);
+    padding: 84px var(--m);
+  }
+  .esp--corrida .esp__dentro { padding: 112px var(--m) 88px; }
+  .esp__titulo { font-size: clamp(64px, 8.2vw, 96px); }
+  .esp__tenis { left: -24px; bottom: 48px; width: clamp(140px, 19vw, 196px); }
+  .planos__dentro { padding: 96px var(--m) 104px; }
+  .planos__titulo { font-size: clamp(64px, 8.5vw, 96px); }
+  .planos__grade {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .plano { padding: 48px 22px 26px; }
+  .plano__nome { font-size: clamp(40px, 5vw, 52px); }
+  .projeto__pe { grid-template-columns: 1fr auto; gap: 14px 24px; }
+  .projeto__nome { grid-column: 1 / -1; }
+}
+
+/* CELULARES COMPACTOS (<= 380px) E TELAS BAIXAS (ex.: iPhone 390x660 com barras do Safari abertas) */
+@media (max-width: 380px) {
+  .planos__aba-nome { font-size: 17px; }
+  .planos__aba-ciclo { font-size: 8.5px; letter-spacing: 0.04em; }
+  .esp__titulo { font-size: clamp(48px, 15vw, 58px); }
+  .fora__titulo { font-size: clamp(42px, 12.6vw, 48px); }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+  .carrossel-ad { top: 55%; row-gap: 8px; }
+  .carrossel-ad__palco { width: min(74vw, 270px); }
+  .carrossel-ad__item { gap: 8px; }
+  .carrossel-ad__desc { font-size: 12px; }
+}

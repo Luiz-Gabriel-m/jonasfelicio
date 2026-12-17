@@ -1,7 +1,7 @@
 // Links internos (#secao). As seções de dentro das cenas presas não têm posição própria na página: o destino sai
 // do tempo da cena. Perto, a rolagem anda inteira; longe, salta para uma tela antes e anda o resto (atravessar
 // todas as cenas presas em 1 s seria um borrão).
-import { alturaTela } from './ease.js';
+import { alturaTela, CELULAR } from './ease.js';
 
 export function ancoras({ lenis, palco }) {
   function destino(id) {
@@ -9,7 +9,7 @@ export function ancoras({ lenis, palco }) {
     const alvo = document.getElementById(id);
     if (!alvo) return null;
     if (palco?.ancora[id] != null) return palco.posicao(palco.ancora[id]);
-    if (id === 'contato') return document.documentElement.scrollHeight - innerHeight;
+    if (id === 'contato' && !CELULAR()) return document.documentElement.scrollHeight - innerHeight;
     return alvo.getBoundingClientRect().top + scrollY + (id === 'campanhas' ? alturaTela() * 0.02 : 0);
   }
   /** o id da seção que está na tela agora (para acender o link no menu) */

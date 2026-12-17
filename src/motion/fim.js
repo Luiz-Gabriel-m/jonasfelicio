@@ -29,18 +29,19 @@ export function fim() {
     mede();
     fio.style.setProperty('--varal-x', `${x0}px`);
   }
-  // o balanço: cada cópia tem a própria mola, puxada pela velocidade da rolagem
+  // o balanço: cada cópia tem a própria mola, puxada pela velocidade da rolagem (e descansa quando estabiliza)
+  const varal = fora.querySelector('.varal') || fio;
   if (!REDUZIDO) {
     const molas = copias.map((el, i) => ({ el, a: 0, v: 0, peso: 0.8 + ((i * 37) % 5) * 0.09 }));
     let vista = false, yAntes = scrollY, xAntes = 0;
     new IntersectionObserver(([e]) => { vista = e.isIntersecting; }).observe(fora);
     gsap.ticker.add(() => {
-      if (!vista) { yAntes = scrollY; return; }
-      // a velocidade vem do que andou desde o último quadro: a página (desktop) ou o próprio varal (celular)
-      const anda = scrollY - yAntes + (fio.scrollLeft - xAntes);
-      yAntes = scrollY; xAntes = fio.scrollLeft;
+      if (!vista) { yAntes = scrollY; xAntes = varal.scrollLeft; return; }
+      const anda = scrollY - yAntes + (varal.scrollLeft - xAntes);
+      yAntes = scrollY; xAntes = varal.scrollLeft;
       const vel = clamp(anda * 0.16, -7, 7);
       for (const m of molas) {
+        if (Math.abs(vel) < 0.005 && Math.abs(m.a) < 0.01 && Math.abs(m.v) < 0.01) continue;
         m.v += ((vel * m.peso - m.a) * 0.06 - m.v * 0.13);
         m.a += m.v;
         m.el.style.setProperty('--balanco', `${m.a.toFixed(2)}deg`);

@@ -44,8 +44,8 @@ export function criarHero({ rolo }) {
   texto.replaceChildren(frag);
   const palavras = [...texto.querySelectorAll('.p')];
 
-  // paralaxe: o alvo segue o cursor; a posição persegue o alvo no relógio do GSAP
-  let ax = 0, ay = 0, x = 0, y = 0, ativa = false;
+  // paralaxe: o alvo segue o cursor; o relógio do GSAP só roda enquanto o hero está à vista
+  let ax = 0, ay = 0, x = 0, y = 0, ativa = false, rodando = false;
   function segue() {
     x += (ax - x) * 0.07;
     y += (ay - y) * 0.07;
@@ -56,13 +56,17 @@ export function criarHero({ rolo }) {
     camera.style.setProperty('--bx', `${(x * 8 * U).toFixed(2)}px`);
     camera.style.setProperty('--by', `${(y * 4 * U).toFixed(2)}px`);
   }
+  const ligaParalaxe = (v) => {
+    if (REDUZIDO || TOQUE || v === rodando) return;
+    rodando = v;
+    v ? gsap.ticker.add(segue) : gsap.ticker.remove(segue);
+  };
   if (!REDUZIDO && !TOQUE) {
     addEventListener('pointermove', (e) => {
       if (!ativa || e.pointerType !== 'mouse') return;
       ax = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
       ay = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
     }, { passive: true });
-    gsap.ticker.add(segue);
   }
 
   /** a assinatura se desenha e o parágrafo entra junto, palavra por palavra */
@@ -86,6 +90,6 @@ export function criarHero({ rolo }) {
   return {
     hero, camera, letras, legenda, tela, lente, assina, esconde,
     /** liga e desliga o que só importa com o hero à vista (a lente tocando e a paralaxe) */
-    vivo(v) { ativa = v; if (REDUZIDO) return; v ? lente.liga() : lente.desliga(); },
+    vivo(v) { ativa = v; ligaParalaxe(v); if (REDUZIDO) return; v ? lente.liga() : lente.desliga(); },
   };
 }

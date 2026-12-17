@@ -31,6 +31,8 @@
 .esp__dentro {
   position: relative;
   z-index: 1;
+  max-width: 1720px;
+  margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: calc(64 * var(--u));

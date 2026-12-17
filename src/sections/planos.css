@@ -23,6 +23,8 @@
 .planos__dentro {
   position: relative;
   z-index: 1;
+  max-width: 1720px;
+  margin-inline: auto;
   padding: calc(134 * var(--u)) var(--m) calc(138 * var(--u));
 }
 
