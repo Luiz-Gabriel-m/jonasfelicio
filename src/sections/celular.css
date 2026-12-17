@@ -121,11 +121,21 @@
   .comparador__selo { top: 14px; font-size: 9.5px; padding: 4px 8px; }
   .comparador__selo--antes { left: 14px; }
   .comparador__selo--depois { right: 14px; }
-  .credibilidade { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; padding-top: 24px; }
-  .cred-card { padding: 18px 18px; }
+
+  /* SEÇÕES DEDICADAS: TREINO FEMININO E CORRIDA NO CELULAR */
+  .esp--corrida { clip-path: polygon(0 calc(26 * var(--u)), 100% 0, 100% 100%, 0 100%); margin-top: calc(-12 * var(--u)); }
+  .esp__dentro,
+  .esp__dentro--invertido,
+  .esp--corrida .esp__dentro { grid-template-columns: 1fr; gap: calc(28 * var(--u)); padding: calc(74 * var(--u)) var(--m) calc(70 * var(--u)); }
+  .esp__dentro--invertido .esp__midia { order: -1; }
+  .esp__titulo { font-size: calc(64 * var(--u)); }
+  .esp__tenis { left: auto; right: calc(-6 * var(--u)); bottom: calc(46 * var(--u)); width: calc(134 * var(--u)); }
+  .esp__selo--claro { text-align: left; }
+  .esp__pilares li { grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; }
+  .esp__cta { width: 100%; }
 
   /* PLANOS NO CELULAR: vitrine escura com barra de abas Bronze / Prata / Ouro */
-  .planos { clip-path: polygon(0 calc(26 * var(--u)), 100% 0, 100% calc(100% - 26 * var(--u)), 0 100%); margin: calc(-10 * var(--u)) 0; }
+  .planos { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26 * var(--u)), 0 100%); margin: -1px 0 calc(-10 * var(--u)); }
   .planos__dentro { padding: calc(92 * var(--u)) var(--m) calc(92 * var(--u)); }
   .planos__titulo { font-size: calc(56 * var(--u)); }
   .planos__abas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: calc(24 * var(--u)); }

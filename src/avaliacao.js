@@ -73,6 +73,15 @@ function aplicaPlano(chave) {
 const params = new URLSearchParams(location.search);
 aplicaPlano((params.get('plano') || 'prata').toLowerCase());
 
+const objParam = (params.get('objetivo') || '').toLowerCase();
+if (objParam === 'corrida') {
+  const r = form?.querySelector('input[name="objetivo"][value*="Corrida"]');
+  if (r) r.checked = true;
+} else if (objParam === 'feminino') {
+  const r = form?.querySelector('input[name="objetivo"][value*="Feminino"]');
+  if (r) r.checked = true;
+}
+
 form?.querySelectorAll('input[name="plano"]').forEach((input) => {
   input.addEventListener('change', () => aplicaPlano(input.value));
 });

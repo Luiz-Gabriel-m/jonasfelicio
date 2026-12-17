@@ -6,6 +6,7 @@ import { u, alturaTela } from './ease.js';
 export function nav({ palco, projeto }) {
   const el = document.querySelector('.nav');
   const camp = document.querySelector('.campanhas');
+  const corrida = document.querySelector('#corrida');
   const planos = document.querySelector('.planos');
   const fora = document.querySelector('.fora');
   const html = document.documentElement;
@@ -25,13 +26,16 @@ export function nav({ palco, projeto }) {
     } else {
       nome = false;
       const tProj = projeto.secao.getBoundingClientRect().top;
+      const rCorrida = corrida?.getBoundingClientRect();
       const rPlanos = planos?.getBoundingClientRect();
-      const nosPlanos = rPlanos ? rPlanos.top <= y && rPlanos.bottom > y : false;
+      const noEscuroMeio =
+        (rCorrida ? rCorrida.top <= y && rCorrida.bottom > y : false) ||
+        (rPlanos ? rPlanos.top <= y && rPlanos.bottom > y : false);
       const tFora = fora.getBoundingClientRect().top;
       const escuroNoFim = html.classList.contains('fim-escuro'); // o fundo do fim já apagou (motion/fim.js)
       // a seção clara sobe com o canto esquerdo atrasado
-      esq = tProj + projeto.estado.pe * (1 - lado / W) > y ? true : nosPlanos ? true : tFora < alturaTela() * 2 ? escuroNoFim : false;
-      dir = tProj > y ? true : nosPlanos ? true : tFora < alturaTela() * 2 ? escuroNoFim : false;
+      esq = tProj + projeto.estado.pe * (1 - lado / W) > y ? true : noEscuroMeio ? true : tFora < alturaTela() * 2 ? escuroNoFim : false;
+      dir = tProj > y ? true : noEscuroMeio ? true : tFora < alturaTela() * 2 ? escuroNoFim : false;
     }
     el.classList.toggle('nav--esq-clara', esq);
     el.classList.toggle('nav--dir-clara', dir);

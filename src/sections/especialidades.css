@@ -1,0 +1,194 @@
+/* SEÇÕES DEDICADAS: TREINO FEMININO (#treino-feminino) e CORRIDA & FORÇA (#corrida).
+   Estética editorial monumental sem cards genéricos — foto em destaque, tipografia gigante e pilares em linhas limpas. */
+.esp {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.esp--feminino {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.esp--corrida {
+  background: var(--noite-2);
+  color: var(--giz);
+  /* sobe em diagonal sobre Treino Feminino e emenda no escuro de Planos */
+  clip-path: polygon(0 calc(48 * var(--u)), 100% 0, 100% 100%, 0 100%);
+  margin-top: calc(-26 * var(--u));
+}
+
+.esp__luz {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 42% at 76% 36%, rgba(0, 148, 232, 0.22), transparent 68%),
+    radial-gradient(38% 36% at 16% 52%, rgba(56, 224, 255, 0.09), transparent 68%);
+}
+
+.esp__dentro {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: calc(64 * var(--u));
+  align-items: center;
+  padding: calc(108 * var(--u)) var(--m) calc(112 * var(--u));
+}
+
+.esp--corrida .esp__dentro {
+  padding: calc(144 * var(--u)) var(--m) calc(108 * var(--u));
+}
+
+.esp__dentro--invertido {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.esp__midia {
+  position: relative;
+  display: grid;
+  gap: calc(14 * var(--u));
+  margin: 0;
+}
+
+.esp__quadro {
+  position: relative;
+  overflow: hidden;
+  background: #d6dfe8;
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+  box-shadow: 0 calc(20 * var(--u)) calc(56 * var(--u)) rgba(8, 20, 36, 0.16);
+}
+
+.esp__quadro--escuro {
+  background: #0b1624;
+  border: 1px solid rgba(56, 224, 255, 0.28);
+  box-shadow: 0 calc(26 * var(--u)) calc(68 * var(--u)) rgba(0, 0, 0, 0.55);
+}
+
+.esp__foto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.esp__tenis {
+  position: absolute;
+  left: calc(-58 * var(--u));
+  bottom: calc(22 * var(--u));
+  width: calc(270 * var(--u));
+  height: auto;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 calc(24 * var(--u)) calc(34 * var(--u)) rgba(0, 0, 0, 0.62));
+  pointer-events: none;
+}
+
+.esp__selo {
+  font-family: var(--mono);
+  font-size: max(10.5px, calc(11 * var(--u)));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.esp__selo--claro {
+  color: var(--giz-2);
+  text-align: right;
+}
+
+.esp__conteudo {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: calc(18 * var(--u));
+}
+
+.esp__titulo {
+  font-size: calc(124 * var(--u));
+  line-height: 0.86;
+  color: var(--acento);
+}
+
+.esp__titulo--claro {
+  color: var(--papel-claro);
+}
+
+.esp__lead {
+  max-width: calc(540 * var(--u));
+  font-size: max(15px, calc(17 * var(--u)));
+  line-height: 1.52;
+  color: var(--tinta);
+}
+
+.esp__lead--claro {
+  color: var(--giz);
+}
+
+/* lista editorial limpa — zero cards quadrados */
+.esp__pilares {
+  width: 100%;
+  display: grid;
+  margin-top: calc(8 * var(--u));
+  border-top: 1px solid rgba(13, 17, 23, 0.16);
+}
+
+.esp__pilares--escuro {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.esp__pilares li {
+  display: grid;
+  grid-template-columns: calc(44 * var(--u)) 1fr;
+  gap: calc(16 * var(--u));
+  align-items: baseline;
+  padding: calc(18 * var(--u)) 0;
+  border-bottom: 1px solid rgba(13, 17, 23, 0.14);
+}
+
+.esp__pilares--escuro li {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.esp__num {
+  font-family: var(--mono);
+  font-size: max(12px, calc(13 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--acento);
+}
+
+.esp__pilares--escuro .esp__num {
+  color: var(--brilho);
+}
+
+.esp__pilares h3 {
+  font-size: max(16px, calc(18 * var(--u)));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.esp__pilares--escuro h3 {
+  color: var(--papel-claro);
+}
+
+.esp__pilares p {
+  margin-top: 5px;
+  font-size: max(13.5px, calc(14.5 * var(--u)));
+  line-height: 1.48;
+  color: var(--tinta-2);
+}
+
+.esp__pilares--escuro p {
+  color: var(--giz-2);
+}
+
+.esp__cta {
+  margin-top: calc(10 * var(--u));
+  height: 52px;
+  padding: 0 32px;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+}

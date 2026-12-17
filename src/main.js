@@ -41,14 +41,14 @@ criarGuia({ lenis });
 scrollbar({ lenis });
 const rolo = criarRolo();
 
-// os títulos justificados e a frase em pontos precisam da fonte de verdade para medir (com teto de 1,5 s)
+// os títulos justificados e a frase em pontos precisam da fonte de verdade para medir (com teto de 500 ms)
 const fonte = Promise.race([
   Promise.all([
     document.fonts.load('900 100px "Big Shoulders Display Variable"'),
     document.fonts.load('800 100px "Big Shoulders Display Variable"'),
     document.fonts.load('400 16px "Hanken Grotesk Variable"'),
   ]),
-  new Promise((r) => setTimeout(r, 1500)),
+  new Promise((r) => setTimeout(r, 500)),
 ]);
 fonte.then(() => {
   justa();

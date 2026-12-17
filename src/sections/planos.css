@@ -2,12 +2,12 @@
 .planos {
   position: relative;
   z-index: 2;
-  background: var(--noite);
+  background: linear-gradient(180deg, var(--noite-2) 0%, var(--noite) 18%);
   color: var(--giz);
   overflow: hidden;
-  /* entrada e saída em diagonal: nunca troca de cor numa linha reta */
-  clip-path: polygon(0 calc(44 * var(--u)), 100% 0, 100% calc(100% - 44 * var(--u)), 0 100%);
-  margin: calc(-20 * var(--u)) 0;
+  /* emenda no escuro de Corrida em cima e sai em diagonal para o papel claro embaixo */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44 * var(--u)), 0 100%);
+  margin: -1px 0 calc(-20 * var(--u));
 }
 
 .planos__luz {
@@ -15,9 +15,9 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(52% 44% at 50% 18%, rgba(0, 130, 214, 0.24), transparent 70%),
-    radial-gradient(36% 36% at 15% 78%, rgba(205, 133, 63, 0.12), transparent 72%),
-    radial-gradient(36% 36% at 86% 78%, rgba(240, 196, 81, 0.13), transparent 72%);
+    radial-gradient(48% 38% at 50% 34%, rgba(0, 130, 214, 0.2), transparent 68%),
+    radial-gradient(34% 34% at 15% 78%, rgba(205, 133, 63, 0.12), transparent 70%),
+    radial-gradient(34% 34% at 86% 78%, rgba(240, 196, 81, 0.13), transparent 70%);
 }
 
 .planos__dentro {

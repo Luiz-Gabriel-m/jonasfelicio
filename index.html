@@ -44,12 +44,16 @@
     html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
     .abre { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; background: #080a0d; overflow: hidden; }
     .abertura .abre { display: grid; }
-    .abre__marca { position: relative; width: 52px; height: 52px; }
+    .abre__miolo { position: relative; z-index: 2; display: grid; justify-items: center; gap: 16px; }
+    .abre__marca { position: relative; width: 88px; height: 88px; }
     .abre__marca svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .abre__vazia { fill: #25303d; }
     .abre__cheia { fill: #f7f9fc; clip-path: inset(calc((1 - var(--carga, 0)) * 100%) 0 0 0); }
-    .abre__ponto { fill: #0082d6; opacity: 0; }
-    .abre__num { position: absolute; left: 50%; top: calc(50% + 44px); transform: translateX(-50%); font: 500 10px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; color: #718196; }
+    .abre__ponto { fill: #24b8ff; opacity: 0; }
+    .abre__rotulo { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.22em; text-transform: uppercase; color: #93a1b2; }
+    .abre__barra { position: relative; width: 168px; height: 2px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .abre__barra-fill { position: absolute; inset: 0; background: #38e0ff; transform-origin: 0 50%; transform: scaleX(var(--carga, 0)); }
+    .abre__num { font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.24em; color: #f7f9fc; }
     .abertura main, .abertura .nav, .abertura .menu { visibility: hidden; }
     .abertura.abertura-viva main, .abertura.abertura-viva .nav { visibility: visible; }
   </style>
@@ -76,6 +80,7 @@
     <!-- @secao palco -->
     <!-- @secao campanhas -->
     <!-- @secao projeto -->
+    <!-- @secao especialidades -->
     <!-- @secao planos -->
     <div class="fundo-fim" aria-hidden="true"><div class="fundo-fim__luz"></div><div class="grao"></div><div class="grao grao--escuro"></div></div>
     <!-- @secao fora -->
