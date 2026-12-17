@@ -19,5 +19,14 @@ export default defineConfig({
   plugins: [secoes()],
   // base relativa: o dist/ abre em qualquer pasta da hospedagem, não só na raiz do domínio
   base: './',
-  build: { target: 'es2022', assetsInlineLimit: 0 },
+  build: {
+    target: 'es2022',
+    assetsInlineLimit: 0,
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        avaliacao: resolve(import.meta.dirname, 'avaliacao.html'),
+      },
+    },
+  },
 });

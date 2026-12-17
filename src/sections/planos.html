@@ -1,24 +1,25 @@
 <section class="planos" id="planos" data-cena>
-  <div class="grao"></div>
+  <div class="planos__luz" aria-hidden="true"></div>
+  <div class="grao grao--escuro"></div>
   <div class="planos__dentro">
     <header class="planos__topo">
       <div>
-        <span class="secao-tag">Consultoria Online &amp; Personal</span>
-        <h2 class="planos__titulo titulo">Planos de evolução</h2>
+        <span class="secao-tag secao-tag--clara">Consultoria Online &amp; Personal</span>
+        <h2 class="planos__titulo titulo">Escolha seu plano</h2>
       </div>
-      <p class="planos__sub">Escolha o ciclo ideal para a sua meta. Todos os planos incluem treino individualizado e acompanhamento próximo pelo WhatsApp.</p>
+      <p class="planos__sub">Selecione o ciclo ideal para o seu objetivo. Ao clicar no plano, você responde um diagnóstico rápido de 30 segundos e já cai direto no meu WhatsApp para fecharmos.</p>
     </header>
 
     <div class="planos__abas" role="tablist" aria-label="Selecionar plano de treinamento">
-      <button class="planos__aba" type="button" role="tab" id="tab-bronze" aria-controls="painel-bronze" aria-selected="false" data-plano="bronze">
+      <button class="planos__aba planos__aba--bronze" type="button" role="tab" id="tab-bronze" aria-controls="painel-bronze" aria-selected="false" data-plano="bronze">
         <span class="planos__aba-nome">Bronze</span>
         <span class="planos__aba-ciclo">Trimestral</span>
       </button>
-      <button class="planos__aba is-ativa" type="button" role="tab" id="tab-prata" aria-controls="painel-prata" aria-selected="true" data-plano="prata">
+      <button class="planos__aba planos__aba--prata is-ativa" type="button" role="tab" id="tab-prata" aria-controls="painel-prata" aria-selected="true" data-plano="prata">
         <span class="planos__aba-nome">Prata</span>
         <span class="planos__aba-ciclo">Semestral</span>
       </button>
-      <button class="planos__aba" type="button" role="tab" id="tab-ouro" aria-controls="painel-ouro" aria-selected="false" data-plano="ouro">
+      <button class="planos__aba planos__aba--ouro" type="button" role="tab" id="tab-ouro" aria-controls="painel-ouro" aria-selected="false" data-plano="ouro">
         <span class="planos__aba-nome">Ouro</span>
         <span class="planos__aba-ciclo">Anual</span>
       </button>
@@ -26,29 +27,40 @@
 
     <div class="planos__grade">
       <article class="plano plano--bronze" role="tabpanel" id="painel-bronze" aria-labelledby="tab-bronze" data-plano="bronze">
+        <div class="plano__glow" aria-hidden="true"></div>
         <div class="plano__cabeca">
-          <span class="plano__selo">Trimestral · 3 meses</span>
+          <div class="plano__topo-linha">
+            <span class="plano__num">01</span>
+            <span class="plano__selo">Trimestral · 3 meses</span>
+          </div>
           <h3 class="plano__nome titulo">Plano Bronze</h3>
-          <p class="plano__desc">Para sair do genérico, construir ritmo e sentir evolução real nos primeiros 90 dias.</p>
+          <p class="plano__ciclo-destaque">90 dias de direção clara e constância</p>
+          <p class="plano__desc">Ideal para sair das fichas genéricas, ajustar técnica e sentir a primeira grande evolução no corpo e nas cargas.</p>
         </div>
         <ul class="plano__lista">
           <li>Avaliação física e anamnese individual</li>
           <li>Treino 100% personalizado no aplicativo</li>
-          <li>Vídeos explicativos de execução</li>
+          <li>Vídeos demonstrativos de cada exercício</li>
           <li>Ajuste mensal de periodização e cargas</li>
           <li>Suporte direto comigo no WhatsApp</li>
         </ul>
         <div class="plano__pe">
-          <span class="plano__valor-nota">Valores e disponibilidade via WhatsApp</span>
-          <a class="botao botao--escuro plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20os%20valores%20do%20Plano%20Bronze%20(Trimestral)." target="_blank" rel="noopener noreferrer">Quero o Bronze</a>
+          <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
+          <a class="botao plano__botao plano__botao--bronze" href="./avaliacao.html?plano=bronze">Escolher Bronze</a>
         </div>
       </article>
 
       <article class="plano plano--prata is-ativo" role="tabpanel" id="painel-prata" aria-labelledby="tab-prata" data-plano="prata">
+        <div class="plano__glow" aria-hidden="true"></div>
+        <span class="plano__faixa">Mais escolhido</span>
         <div class="plano__cabeca">
-          <span class="plano__selo">Semestral · 6 meses · Mais escolhido</span>
+          <div class="plano__topo-linha">
+            <span class="plano__num">02</span>
+            <span class="plano__selo">Semestral · 6 meses</span>
+          </div>
           <h3 class="plano__nome titulo">Plano Prata</h3>
-          <p class="plano__desc">O ciclo ideal para transformar composição corporal, consolidar técnica e quebrar platôs.</p>
+          <p class="plano__ciclo-destaque">6 meses para transformar composição corporal</p>
+          <p class="plano__desc">O equilíbrio perfeito entre evolução visível, correção biomecânica por vídeo e progressão consistente sem estagnar.</p>
         </div>
         <ul class="plano__lista">
           <li>Tudo incluído no Plano Bronze</li>
@@ -58,27 +70,33 @@
           <li>Comparativo de evolução com fotos e medidas</li>
         </ul>
         <div class="plano__pe">
-          <span class="plano__valor-nota">Valores e disponibilidade via WhatsApp</span>
-          <a class="botao botao--brilho plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20os%20valores%20do%20Plano%20Prata%20(Semestral)." target="_blank" rel="noopener noreferrer">Quero o Prata</a>
+          <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
+          <a class="botao botao--brilho plano__botao plano__botao--prata" href="./avaliacao.html?plano=prata">Escolher Prata</a>
         </div>
       </article>
 
       <article class="plano plano--ouro" role="tabpanel" id="painel-ouro" aria-labelledby="tab-ouro" data-plano="ouro">
+        <div class="plano__glow" aria-hidden="true"></div>
+        <span class="plano__faixa plano__faixa--ouro">Melhor condição</span>
         <div class="plano__cabeca">
-          <span class="plano__selo">Anual · 12 meses · Completo</span>
+          <div class="plano__topo-linha">
+            <span class="plano__num">03</span>
+            <span class="plano__selo">Anual · 12 meses</span>
+          </div>
           <h3 class="plano__nome titulo">Plano Ouro</h3>
-          <p class="plano__desc">Acompanhamento completo durante todo o ano para resultado definitivo e longevidade.</p>
+          <p class="plano__ciclo-destaque">12 meses de alta performance e acompanhamento VIP</p>
+          <p class="plano__desc">Planejamento completo o ano todo para construir resultado definitivo, proteger articulações e dominar sua rotina.</p>
         </div>
         <ul class="plano__lista">
           <li>Tudo incluído no Plano Prata</li>
-          <li>Planejamento anual (macrociclos e deloads)</li>
+          <li>Macrociclo anual completo com semanas de deload</li>
           <li>Prioridade máxima no suporte pelo WhatsApp</li>
           <li>Revisões contínuas de postura e mobilidade</li>
-          <li>Melhor condição mensal de acompanhamento</li>
+          <li>Melhor custo-benefício mensal do acompanhamento</li>
         </ul>
         <div class="plano__pe">
-          <span class="plano__valor-nota">Valores e disponibilidade via WhatsApp</span>
-          <a class="botao botao--escuro plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20os%20valores%20do%20Plano%20Ouro%20(Anual)." target="_blank" rel="noopener noreferrer">Quero o Ouro</a>
+          <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
+          <a class="botao plano__botao plano__botao--ouro" href="./avaliacao.html?plano=ouro">Escolher Ouro</a>
         </div>
       </article>
     </div>

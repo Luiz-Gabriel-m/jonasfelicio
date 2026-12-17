@@ -109,16 +109,18 @@
   .comparador__selo--antes { left: 18px; }
   .comparador__selo--depois { right: 18px; }
 
-  /* PLANOS NO CELULAR: barra de abas Bronze / Prata / Ouro alterna o card ativo */
-  .planos__dentro { padding: calc(86 * var(--u)) var(--m) calc(64 * var(--u)); }
+  /* PLANOS NO CELULAR: vitrine escura com barra de abas Bronze / Prata / Ouro */
+  .planos { clip-path: polygon(0 calc(26 * var(--u)), 100% 0, 100% calc(100% - 26 * var(--u)), 0 100%); margin: calc(-10 * var(--u)) 0; }
+  .planos__dentro { padding: calc(92 * var(--u)) var(--m) calc(92 * var(--u)); }
   .planos__titulo { font-size: calc(56 * var(--u)); }
   .planos__abas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: calc(24 * var(--u)); }
-  .planos__aba { flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px; text-align: center; }
+  .planos__aba { flex-direction: column; align-items: center; gap: 3px; padding: 11px 6px; text-align: center; }
   .planos__aba-nome { font-size: 20px; }
   .planos__aba-ciclo { font-size: 9px; letter-spacing: 0.08em; }
   .planos__grade { grid-template-columns: 1fr; margin-top: calc(20 * var(--u)); }
-  .plano { display: none; padding: 28px 22px 24px; }
+  .plano { display: none; padding: 48px 22px 26px; }
   .plano.is-ativo { display: flex; transform: none; }
+  .plano__faixa { top: 14px; right: 24px; font-size: 9px; padding: 4px 10px; }
 
   /* FORA DO ESTÚDIO: o varal é uma rolagem lateral nativa */
   .fora { padding: calc(92 * var(--u)) 0 calc(70 * var(--u)); }
