@@ -6,10 +6,10 @@ const PLANOS = {
     titulo: 'Plano Bronze',
     ciclo: 'Trimestral · 3 meses',
     rotulo: 'Bronze (Trimestral · 3 meses)',
-    desc: 'Ideal para sair das fichas genéricas, ajustar técnica e sentir a primeira grande evolução no corpo e nas cargas.',
+    desc: 'Ideal para sair das fichas genéricas, ajustar técnica e engrenar no Personal, Corrida ou Treino 30 Min.',
     itens: [
       'Avaliação física e anamnese individual',
-      'Treino 100% personalizado no aplicativo',
+      'Treino sob medida (Personal, Corrida ou 30 Min) no app próprio',
       'Vídeos demonstrativos de cada exercício',
       'Ajuste mensal de periodização e suporte no WhatsApp',
     ],
@@ -18,11 +18,11 @@ const PLANOS = {
     titulo: 'Plano Prata',
     ciclo: 'Semestral · 6 meses · Mais escolhido',
     rotulo: 'Prata (Semestral · 6 meses)',
-    desc: 'O equilíbrio perfeito entre evolução visível, correção biomecânica por vídeo e progressão consistente sem estagnar.',
+    desc: 'Equilíbrio ideal entre evolução visível, correção biomecânica por vídeo e progressão consistente.',
     itens: [
-      'Avaliação física e treino 100% personalizado no app',
-      'Periodização semestral dividida por fases',
-      'Análise de execução por vídeo (biomecânica)',
+      'Avaliação física e treino sob medida no app próprio do Jonas',
+      'Periodização semestral por fases (força, definição, corrida ou 30 min)',
+      'Análise de execução por vídeo (biomecânica aplicada)',
       'Ajustes quinzenais + suporte direto no WhatsApp',
     ],
   },
@@ -30,11 +30,11 @@ const PLANOS = {
     titulo: 'Plano Ouro',
     ciclo: 'Anual · 12 meses · Melhor condição',
     rotulo: 'Ouro (Anual · 12 meses)',
-    desc: 'Planejamento completo o ano todo para construir resultado definitivo, proteger articulações e dominar sua rotina.',
+    desc: 'Planejamento completo o ano todo para construir resultado definitivo e blindar articulações.',
     itens: [
       'Macrociclo anual completo com semanas de deload',
       'Prioridade máxima no suporte pelo WhatsApp',
-      'Revisões contínuas de execução, postura e mobilidade',
+      'Revisões contínuas de postura, mobilidade e prevenção',
       'Melhor custo-benefício mensal do acompanhamento',
     ],
   },
@@ -72,6 +72,18 @@ function aplicaPlano(chave) {
 
 const params = new URLSearchParams(location.search);
 aplicaPlano((params.get('plano') || 'prata').toLowerCase());
+
+const modParam = (params.get('modalidade') || '').toLowerCase();
+if (modParam === '30min') {
+  const r = form?.querySelector('input[name="modalidade"][value*="30 Minutos"]');
+  if (r) r.checked = true;
+} else if (modParam === 'corrida') {
+  const r = form?.querySelector('input[name="modalidade"][value*="Corrida"]');
+  if (r) r.checked = true;
+} else if (modParam === 'personal') {
+  const r = form?.querySelector('input[name="modalidade"][value*="Personal"]');
+  if (r) r.checked = true;
+}
 
 const objParam = (params.get('objetivo') || '').toLowerCase();
 if (objParam === 'corrida') {

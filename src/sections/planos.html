@@ -4,101 +4,175 @@
   <div class="planos__dentro">
     <header class="planos__topo">
       <div>
-        <span class="secao-tag secao-tag--clara">Consultoria Online &amp; Personal</span>
-        <h2 class="planos__titulo titulo">Escolha seu plano</h2>
+        <span class="secao-tag secao-tag--clara">Personal · Corrida · Treino 30 Min</span>
+        <h2 class="planos__titulo titulo">Planos &amp; Treinos</h2>
       </div>
-      <p class="planos__sub">Musculação individualizada, treino feminino ou fortalecimento integrado para corrida. Clique no plano, responda 30 segundos de diagnóstico e fale direto comigo no WhatsApp.</p>
+      <p class="planos__sub">Escolha a modalidade que encaixa na sua rotina e o ciclo de acompanhamento. Todos os planos incluem acesso ao aplicativo próprio do Jonas e suporte direto no WhatsApp.</p>
     </header>
 
-    <div class="planos__abas" role="tablist" aria-label="Selecionar plano de treinamento">
-      <button class="planos__aba planos__aba--bronze" type="button" role="tab" id="tab-bronze" aria-controls="painel-bronze" aria-selected="false" data-plano="bronze">
-        <span class="planos__aba-nome">Bronze</span>
-        <span class="planos__aba-ciclo">Trimestral</span>
-      </button>
-      <button class="planos__aba planos__aba--prata is-ativa" type="button" role="tab" id="tab-prata" aria-controls="painel-prata" aria-selected="true" data-plano="prata">
-        <span class="planos__aba-nome">Prata</span>
-        <span class="planos__aba-ciclo">Semestral</span>
-      </button>
-      <button class="planos__aba planos__aba--ouro" type="button" role="tab" id="tab-ouro" aria-controls="painel-ouro" aria-selected="false" data-plano="ouro">
-        <span class="planos__aba-nome">Ouro</span>
-        <span class="planos__aba-ciclo">Anual</span>
-      </button>
+    <!-- BLOCO 1: MODALIDADES DE TREINO EM TÓPICOS RÁPIDOS -->
+    <div class="modalidades" aria-label="Modalidades de treino disponíveis">
+      <article class="modalidade">
+        <div class="modalidade__cabeca">
+          <div class="modalidade__meta">
+            <span class="modalidade__num">01</span>
+            <span class="modalidade__tag">Presencial &amp; Consultoria Online</span>
+          </div>
+          <h3 class="modalidade__titulo titulo">Planos de Personal</h3>
+          <p class="modalidade__resumo">Acompanhamento individual do início ao fim para musculação, treino feminino, gestantes e recomposição.</p>
+        </div>
+
+        <ul class="modalidade__topicos">
+          <li><strong>Objetivo:</strong> Hipertrofia, definição muscular, fortalecimento feminino, gestantes e saúde articular.</li>
+          <li><strong>Metodologia:</strong> Periodização individual com biomecânica, cinesiologia e prevenção para joelho e ombro.</li>
+          <li><strong>Dinâmica:</strong> Sessões presenciais ou planilha completa no app próprio com correção técnica de execução.</li>
+          <li><strong>Benefícios:</strong> Evolução real de cargas, postura segura e acompanhamento próximo semana a semana.</li>
+        </ul>
+
+        <a class="modalidade__link" href="./avaliacao.html?plano=prata&amp;modalidade=personal">Montar meu plano Personal →</a>
+      </article>
+
+      <article class="modalidade modalidade--destaque">
+        <div class="modalidade__cabeca">
+          <div class="modalidade__meta">
+            <span class="modalidade__num">02</span>
+            <span class="modalidade__tag">Pace · Força Preventiva</span>
+          </div>
+          <h3 class="modalidade__titulo titulo">Planos para Corrida</h3>
+          <p class="modalidade__resumo">Fortalecimento específico integrado à sua rotina de corrida para evoluir velocidade sem lesões.</p>
+        </div>
+
+        <ul class="modalidade__topicos">
+          <li><strong>Objetivo:</strong> Baixar pace, ganhar resistência e blindar articulações — dos primeiros 5 km às provas longas.</li>
+          <li><strong>Metodologia:</strong> Força preventiva para quadril, core, panturrilha e estabilidade unilateral aplicada à passada.</li>
+          <li><strong>Dinâmica:</strong> Treinos de musculação sincronizados com seus dias de rodagem e tiro, ajustando volume e descanso.</li>
+          <li><strong>Benefícios:</strong> Economia de corrida, menos fadiga acumulada e proteção contra condromalácia e sobrecargas.</li>
+        </ul>
+
+        <a class="modalidade__link" href="./avaliacao.html?plano=prata&amp;modalidade=corrida&amp;objetivo=corrida">Montar meu plano de Corrida →</a>
+      </article>
+
+      <article class="modalidade modalidade--express">
+        <div class="modalidade__cabeca">
+          <div class="modalidade__meta">
+            <span class="modalidade__num">03</span>
+            <span class="modalidade__tag">Rotina Corrida · Alta Eficiência</span>
+          </div>
+          <h3 class="modalidade__titulo titulo">Treino de 30 Minutos</h3>
+          <p class="modalidade__resumo">Modalidade express para quem tem agenda apertada e quer constância e resultado real em meia hora.</p>
+        </div>
+
+        <ul class="modalidade__topicos">
+          <li><strong>Objetivo:</strong> Manter força, condicionamento e gasto calórico mesmo nos dias mais corridos, sem pular treino.</li>
+          <li><strong>Metodologia:</strong> Seleção inteligente de exercícios multiarticulares, densidade controlada e zero tempo perdido.</li>
+          <li><strong>Dinâmica:</strong> Sessões enxutas de 30 minutos com ritmo direto, intervalos cronometrados e vídeos curtos no app.</li>
+          <li><strong>Benefícios:</strong> Máximo retorno em 30 min, adesão fácil à rotina e evolução contínua — 0,1% todo santo dia.</li>
+        </ul>
+
+        <a class="modalidade__link" href="./avaliacao.html?plano=bronze&amp;modalidade=30min">Quero o Treino de 30 Min →</a>
+      </article>
     </div>
 
-    <div class="planos__grade">
-      <article class="plano plano--bronze" role="tabpanel" id="painel-bronze" aria-labelledby="tab-bronze" data-plano="bronze">
-        <div class="plano__glow" aria-hidden="true"></div>
-        <div class="plano__cabeca">
-          <div class="plano__topo-linha">
-            <span class="plano__num">01</span>
-            <span class="plano__selo">Trimestral · 3 meses</span>
-          </div>
-          <h3 class="plano__nome titulo">Plano Bronze</h3>
-          <p class="plano__ciclo-destaque">90 dias de direção clara e constância</p>
-          <p class="plano__desc">Ideal para sair das fichas genéricas, ajustar técnica e sentir a primeira grande evolução no corpo e nas cargas.</p>
+    <!-- BLOCO 2: CICLOS DE ACOMPANHAMENTO (BRONZE / PRATA / OURO) -->
+    <div class="planos__subbloco">
+      <div class="planos__subbloco-topo">
+        <div>
+          <span class="planos__subbloco-tag">Ciclos de acompanhamento</span>
+          <h3 class="planos__subbloco-titulo titulo">Escolha a duração do seu plano</h3>
         </div>
-        <ul class="plano__lista">
-          <li>Avaliação física e anamnese individual</li>
-          <li>Treino feminino, musculação ou força para corrida no app</li>
-          <li>Vídeos demonstrativos de cada exercício</li>
-          <li>Ajuste mensal de periodização e cargas</li>
-          <li>Suporte direto comigo no WhatsApp</li>
-        </ul>
-        <div class="plano__pe">
-          <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
-          <a class="botao plano__botao plano__botao--bronze" href="./avaliacao.html?plano=bronze">Escolher Bronze</a>
-        </div>
-      </article>
+        <p class="planos__subbloco-nota">Disponíveis para <strong>Personal</strong>, <strong>Corrida</strong> ou <strong>Treino de 30 Minutos</strong>.</p>
+      </div>
 
-      <article class="plano plano--prata is-ativo" role="tabpanel" id="painel-prata" aria-labelledby="tab-prata" data-plano="prata">
-        <div class="plano__glow" aria-hidden="true"></div>
-        <span class="plano__faixa">Mais escolhido</span>
-        <div class="plano__cabeca">
-          <div class="plano__topo-linha">
-            <span class="plano__num">02</span>
-            <span class="plano__selo">Semestral · 6 meses</span>
-          </div>
-          <h3 class="plano__nome titulo">Plano Prata</h3>
-          <p class="plano__ciclo-destaque">6 meses para transformar composição corporal</p>
-          <p class="plano__desc">O equilíbrio perfeito entre evolução visível, correção biomecânica por vídeo e progressão consistente sem estagnar.</p>
-        </div>
-        <ul class="plano__lista">
-          <li>Tudo incluído no Plano Bronze</li>
-          <li>Periodização semestral por fases (força, definição ou corrida)</li>
-          <li>Análise de execução por vídeo (biomecânica)</li>
-          <li>Ajustes quinzenais de volume, pace e intensidade</li>
-          <li>Comparativo de evolução com fotos e medidas</li>
-        </ul>
-        <div class="plano__pe">
-          <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
-          <a class="botao botao--brilho plano__botao plano__botao--prata" href="./avaliacao.html?plano=prata">Escolher Prata</a>
-        </div>
-      </article>
+      <div class="planos__abas" role="tablist" aria-label="Selecionar ciclo do plano">
+        <button class="planos__aba planos__aba--bronze" type="button" role="tab" id="tab-bronze" aria-controls="painel-bronze" aria-selected="false" data-plano="bronze">
+          <span class="planos__aba-nome">Bronze</span>
+          <span class="planos__aba-ciclo">Trimestral</span>
+        </button>
+        <button class="planos__aba planos__aba--prata is-ativa" type="button" role="tab" id="tab-prata" aria-controls="painel-prata" aria-selected="true" data-plano="prata">
+          <span class="planos__aba-nome">Prata</span>
+          <span class="planos__aba-ciclo">Semestral</span>
+        </button>
+        <button class="planos__aba planos__aba--ouro" type="button" role="tab" id="tab-ouro" aria-controls="painel-ouro" aria-selected="false" data-plano="ouro">
+          <span class="planos__aba-nome">Ouro</span>
+          <span class="planos__aba-ciclo">Anual</span>
+        </button>
+      </div>
 
-      <article class="plano plano--ouro" role="tabpanel" id="painel-ouro" aria-labelledby="tab-ouro" data-plano="ouro">
-        <div class="plano__glow" aria-hidden="true"></div>
-        <span class="plano__faixa plano__faixa--ouro">Melhor condição</span>
-        <div class="plano__cabeca">
-          <div class="plano__topo-linha">
-            <span class="plano__num">03</span>
-            <span class="plano__selo">Anual · 12 meses</span>
+      <div class="planos__grade">
+        <article class="plano plano--bronze" role="tabpanel" id="painel-bronze" aria-labelledby="tab-bronze" data-plano="bronze">
+          <div class="plano__glow" aria-hidden="true"></div>
+          <div class="plano__cabeca">
+            <div class="plano__topo-linha">
+              <span class="plano__num">01</span>
+              <span class="plano__selo">Trimestral · 3 meses</span>
+            </div>
+            <h4 class="plano__nome titulo">Plano Bronze</h4>
+            <p class="plano__ciclo-destaque">90 dias de direção clara e constância</p>
+            <p class="plano__desc">Ideal para sair das fichas genéricas, ajustar técnica e engrenar no Personal, Corrida ou Treino 30 Min.</p>
           </div>
-          <h3 class="plano__nome titulo">Plano Ouro</h3>
-          <p class="plano__ciclo-destaque">12 meses de alta performance e acompanhamento VIP</p>
-          <p class="plano__desc">Planejamento completo o ano todo para construir resultado definitivo, proteger articulações e dominar sua rotina.</p>
-        </div>
-        <ul class="plano__lista">
-          <li>Tudo incluído no Plano Prata</li>
-          <li>Macrociclo anual completo com semanas de deload</li>
-          <li>Prioridade máxima no suporte pelo WhatsApp</li>
-          <li>Revisões contínuas de postura e mobilidade</li>
-          <li>Melhor custo-benefício mensal do acompanhamento</li>
-        </ul>
-        <div class="plano__pe">
-          <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
-          <a class="botao plano__botao plano__botao--ouro" href="./avaliacao.html?plano=ouro">Escolher Ouro</a>
-        </div>
-      </article>
+          <ul class="plano__lista">
+            <li>Avaliação física e anamnese individual</li>
+            <li>Treino sob medida (Personal, Corrida ou 30 Min) no app próprio</li>
+            <li>Vídeos demonstrativos de cada exercício</li>
+            <li>Ajuste mensal de periodização e cargas</li>
+            <li>Suporte direto comigo no WhatsApp</li>
+          </ul>
+          <div class="plano__pe">
+            <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
+            <a class="botao plano__botao plano__botao--bronze" href="./avaliacao.html?plano=bronze">Escolher Bronze</a>
+          </div>
+        </article>
+
+        <article class="plano plano--prata is-ativo" role="tabpanel" id="painel-prata" aria-labelledby="tab-prata" data-plano="prata">
+          <div class="plano__glow" aria-hidden="true"></div>
+          <span class="plano__faixa">Mais escolhido</span>
+          <div class="plano__cabeca">
+            <div class="plano__topo-linha">
+              <span class="plano__num">02</span>
+              <span class="plano__selo">Semestral · 6 meses</span>
+            </div>
+            <h4 class="plano__nome titulo">Plano Prata</h4>
+            <p class="plano__ciclo-destaque">6 meses para transformar composição e performance</p>
+            <p class="plano__desc">Equilíbrio ideal entre evolução visível, correção biomecânica por vídeo e progressão consistente.</p>
+          </div>
+          <ul class="plano__lista">
+            <li>Tudo incluído no Plano Bronze</li>
+            <li>Periodização semestral por fases (força, definição, corrida ou 30 min)</li>
+            <li>Análise de execução por vídeo (biomecânica aplicada)</li>
+            <li>Ajustes quinzenais de volume, pace e intensidade</li>
+            <li>Comparativo periódico de evolução e cargas</li>
+          </ul>
+          <div class="plano__pe">
+            <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
+            <a class="botao botao--brilho plano__botao plano__botao--prata" href="./avaliacao.html?plano=prata">Escolher Prata</a>
+          </div>
+        </article>
+
+        <article class="plano plano--ouro" role="tabpanel" id="painel-ouro" aria-labelledby="tab-ouro" data-plano="ouro">
+          <div class="plano__glow" aria-hidden="true"></div>
+          <span class="plano__faixa plano__faixa--ouro">Melhor condição</span>
+          <div class="plano__cabeca">
+            <div class="plano__topo-linha">
+              <span class="plano__num">03</span>
+              <span class="plano__selo">Anual · 12 meses</span>
+            </div>
+            <h4 class="plano__nome titulo">Plano Ouro</h4>
+            <p class="plano__ciclo-destaque">12 meses de alta performance e acompanhamento VIP</p>
+            <p class="plano__desc">Planejamento completo o ano todo para construir resultado definitivo e blindar articulações.</p>
+          </div>
+          <ul class="plano__lista">
+            <li>Tudo incluído no Plano Prata</li>
+            <li>Macrociclo anual completo com semanas de deload</li>
+            <li>Prioridade máxima no suporte pelo WhatsApp</li>
+            <li>Revisões contínuas de postura, mobilidade e prevenção</li>
+            <li>Melhor custo-benefício mensal do acompanhamento</li>
+          </ul>
+          <div class="plano__pe">
+            <span class="plano__valor-nota">Diagnóstico rápido → Valores no WhatsApp</span>
+            <a class="botao plano__botao plano__botao--ouro" href="./avaliacao.html?plano=ouro">Escolher Ouro</a>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
