@@ -41,13 +41,14 @@ export function criarPalco({ hero, frase }) {
   function mede() {
     W = innerWidth; H = alturaTela(); U = u();
     if (celular) {
-      vk0 = 0.5;
+      vk0 = 0.72;
       vx0 = -4 * U;
-      vy0 = H - 20 * U - voa.querySelector('.copia__papel').offsetHeight * vk0 - voa.offsetTop;
+      const box = voa.querySelector('.copia__objeto-wrap, .copia__papel');
+      vy0 = H - 24 * U - (box?.offsetHeight || 160) * vk0 - voa.offsetTop;
     } else {
-      vk0 = 0.6;
-      vx0 = 40 * U - (W / 2 - 170 * U);
-      vy0 = 254 * U;
+      vk0 = 0.88;
+      vx0 = 36 * U - (W / 2 - 170 * U);
+      vy0 = 266 * U;
     }
   }
 

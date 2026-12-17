@@ -17,7 +17,7 @@
 
   /* HERO: o texto e a assinatura em cima, o retrato grande embaixo (os ombros saem pelos lados), a cópia no pé */
   .hero__letras { top: 42%; font-size: calc(290 * var(--u)); }
-  .hero__camera { left: 50%; width: calc(364 * var(--u)); }
+  .hero__camera { left: 50%; width: calc(352 * var(--u)); }
   .hero__legenda { display: none; }
   .hero__direita { left: var(--m); right: var(--m); top: calc(64 * var(--u)); width: auto; min-width: 0; display: grid; grid-template-columns: 1fr calc(118 * var(--u)); column-gap: calc(14 * var(--u)); row-gap: calc(12 * var(--u)); align-items: start; }
   .hero__rubrica { grid-column: 2; grid-row: 1; width: 100%; }
@@ -26,7 +26,7 @@
 
   /* as cópias: um pouco menores; a primeira (a que voa) não pega o toque, para o dedo arrastar o trilho por baixo */
   .copia { --larg: calc(232 * var(--u)); }
-  .copia--voa { --vx: calc(-4 * var(--u)); --vy: calc(100svh - 430.4 * var(--u)); --vk: 0.5; left: calc(20 * var(--u)); top: calc(250 * var(--u)); pointer-events: none; }
+  .copia--objeto { --larg: calc(188 * var(--u)); --vx: calc(-4 * var(--u)); --vy: calc(100svh - 378 * var(--u)); --vk: 0.72; left: calc(18 * var(--u)); top: calc(250 * var(--u)); pointer-events: none; }
   .copia--voa .copia__faces { opacity: calc(1 - var(--some, 0)); }
   .copia--voa .copia__legenda { opacity: calc(var(--leg, 0) * (1 - var(--some, 0))); }
   .copia__legenda { margin-top: calc(18 * var(--u)); }

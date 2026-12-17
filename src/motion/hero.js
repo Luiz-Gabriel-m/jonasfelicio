@@ -19,11 +19,14 @@ export function criarHero({ rolo }) {
     else busto.addEventListener('load', marcaPronta, { once: true });
   }
 
-  // a lente: o canvas tem mais pontos que o tamanho na tela, porque a abertura o mostra muito ampliado
-  const lado = innerWidth <= 760 ? 512 : 1024;
-  tela.width = lado;
-  tela.height = Math.round((lado * tela.offsetHeight) / (tela.offsetWidth || 1)) || lado; // quadrado na lente redonda
-  const lente = rolo.lente(tela);
+  // a lente: opcional (quando o retrato usa lente/janela)
+  let lente = { liga() {}, desliga() {}, de() {}, fixa() {}, get indice() { return 0; } };
+  if (tela) {
+    const lado = innerWidth <= 760 ? 512 : 1024;
+    tela.width = lado;
+    tela.height = Math.round((lado * tela.offsetHeight) / (tela.offsetWidth || 1)) || lado;
+    lente = rolo.lente(tela);
+  }
 
   // o parágrafo vira palavras (cada uma com a própria opacidade) sem mudar o que o leitor de tela lê
   const frase = texto.textContent.trim();

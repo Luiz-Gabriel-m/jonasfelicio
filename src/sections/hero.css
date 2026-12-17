@@ -9,10 +9,10 @@
 .hero__letras span:first-child { transform: translateX(-19%); }
 .hero__letras span:last-child { transform: translateX(21%); }
 
-/* o retrato recortado (1200 × 1600), de pé no fim da tela. --zoom e a origem no centro do vidro da lente nos óculos */
-.hero__camera { position: absolute; left: 50%; bottom: 0; width: calc(600 * var(--u)); aspect-ratio: 1200 / 1600; transform-origin: 63.13% 45.03%;
+/* o retrato recortado (3:4, igual ao do footer), de pé no fim da tela. A abertura sai do centro do rosto */
+.hero__camera { position: absolute; left: 50%; bottom: 0; width: calc(590 * var(--u)); aspect-ratio: 3 / 4; transform-origin: 50% 24%;
   transform: translateX(-50%) translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(var(--zoom, 1)); }
-.hero__busto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__busto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 /* a lente: o quadrado em volta do vidro nos óculos (na foto 1752 × 2336, centro em 1106, 1052 e caixa 228) */
 .lente { position: absolute; left: 56.62%; top: 40.15%; width: 13.01%; aspect-ratio: 1; }
 /* janela reta (óculos de lente única, viseira, tela de celular): data-forma="reta" na .lente, a caixa com a proporção
@@ -58,7 +58,12 @@
   font-family: var(--mono); font-size: max(12px, calc(12 * var(--u))); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; line-height: 1.6;
   box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.28); }
 .copia__verso svg { width: calc(46 * var(--u)); height: calc(46 * var(--u)); fill: var(--acento); }
-.copia--voa .copia__legenda { opacity: var(--leg, 0); }
+/* peça 3D/recorte no canto esquerdo do hero (haltere cromado flutuando) */
+.copia--objeto { --larg: calc(250 * var(--u)); --vx: calc(var(--m) - 50vw + 166 * var(--u)); --vy: calc(266 * var(--u)); --vk: 0.88; }
+.copia__objeto-wrap { position: relative; display: block; transform: rotate(var(--giro, -8deg)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.copia__objeto-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 calc(20 * var(--u)) calc(26 * var(--u)) rgba(8, 20, 36, 0.32)); }
+.copia__verso--objeto { position: absolute; inset: 0; display: block; background: transparent; box-shadow: none; transform: rotate(var(--giro, -8deg)) rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.copia--voa.is-costas .copia__objeto-wrap { visibility: hidden; }
 /* no meio da volta troca a face à vista: a frente some e o verso aparece (classe posta pelo motion/palco.js) */
 .copia--voa .copia__verso { visibility: hidden; }
 .copia--voa.is-costas .copia__verso { visibility: visible; }

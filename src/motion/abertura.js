@@ -75,15 +75,16 @@ export function abertura({ lenis, hero, rolo, palco }) {
       else rolo.pinta(ctx, w, h, cena.i, cena.k);
     };
 
-    // quanto o retrato precisa crescer para o vidro da lente cobrir a tela inteira (a origem do zoom é o centro dela)
-    const r = hero.tela.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const longe = Math.max(Math.hypot(cx, cy), Math.hypot(innerWidth - cx, cy), Math.hypot(cx, innerHeight - cy), Math.hypot(innerWidth - cx, innerHeight - cy));
-    // janela redonda: o raio alcança o canto mais longe da tela; janela reta (data-forma="reta"): cada lado alcança a borda
-    const reta = hero.tela.closest('.lente').dataset.forma === 'reta';
-    const ZOOM = (reta
-      ? Math.max(Math.max(cx, innerWidth - cx) / (r.width / 2), Math.max(cy, innerHeight - cy) / (r.height / 2))
-      : longe / (r.width / 2)) * 1.04;
+    let ZOOM = 2.4;
+    if (hero.tela) {
+      const r = hero.tela.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const longe = Math.max(Math.hypot(cx, cy), Math.hypot(innerWidth - cx, cy), Math.hypot(cx, innerHeight - cy), Math.hypot(innerWidth - cx, innerHeight - cy));
+      const reta = hero.tela.closest('.lente')?.dataset.forma === 'reta';
+      ZOOM = (reta
+        ? Math.max(Math.max(cx, innerWidth - cx) / (r.width / 2), Math.max(cy, innerHeight - cy) / (r.height / 2))
+        : longe / (r.width / 2)) * 1.04;
+    }
     const U = u();
 
     const CORTE = 0.42, SAIDA = 0.62 + CORTE * 3; // a saída pela lente começa aqui
