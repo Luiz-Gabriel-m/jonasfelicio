@@ -64,7 +64,8 @@ export function fim() {
     document.dispatchEvent(new Event('kromo:fundo'));
     gsap.to(fundo, { v: sim ? 1 : 0, duration: 0.75, ease: 'power2.inOut', overwrite: true, onUpdate: pinta });
   }
-  ScrollTrigger.create({ trigger: contato, start: 'top 46%', onEnter: () => escurece(true), onLeaveBack: () => escurece(false) });
+  const inicioContato = CELULAR() ? 'top 76%' : 'top 50%';
+  ScrollTrigger.create({ trigger: contato, start: inicioContato, onEnter: () => escurece(true), onLeaveBack: () => escurece(false) });
 
   // CONTATO: a assinatura, a chamada que enche e o botão, num marco; o fotógrafo sobe preso à rolagem
   const rubrica = contato.querySelector('.contato__rubrica');
@@ -76,14 +77,14 @@ export function fim() {
   gsap.set(rubrica, { '--t1': 1.02, '--t2': 1.02 });
   gsap.set(enche, { '--x': 0 });
   gsap.set(botao, { autoAlpha: 0, scale: 0.86 });
-  gsap.set(painel, { autoAlpha: 0, x: () => -30 * u() });
+  gsap.set(painel, { autoAlpha: 0, x: () => (CELULAR() ? 0 : -30 * u()) });
   const tl = gsap.timeline({ paused: true })
     .to(painel, { autoAlpha: 1, x: 0, duration: 0.8, ease: 'kr-out' }, 0)
     .to(rubrica, { '--t1': 0, duration: 1.1, ease: 'power1.inOut' }, 0.1)
     .to(rubrica, { '--t2': 0, duration: 0.35, ease: 'power2.out' }, 1.1)
     .to(enche, { '--x': 1, duration: 0.85, ease: 'kr-io', stagger: 0.16 }, 0.45)
-    .to(botao, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'back.out(1.7)' }, 1.05);
-  ScrollTrigger.create({ trigger: contato, start: 'top 46%', onEnter: () => tl.play(), onLeaveBack: () => tl.pause(0) });
+    .to(botao, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'back.out(1.7)' }, 0.95);
+  ScrollTrigger.create({ trigger: contato, start: inicioContato, onEnter: () => tl.play(), onLeaveBack: () => tl.pause(0) });
   ScrollTrigger.create({ trigger: contato, start: 'top bottom', end: 'top top',
     onUpdate: (st) => perfil.style.setProperty('--perfil-y', `${((1 - st.progress) * 0.16 * alturaTela()).toFixed(1)}px`) });
 }

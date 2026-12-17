@@ -10,6 +10,7 @@ export function criarHero({ rolo }) {
   const rubrica = hero.querySelector('.hero__rubrica');
   const texto = hero.querySelector('.hero__texto');
   const legenda = hero.querySelector('.hero__legenda');
+  const cta = hero.querySelector('.hero__cta');
   const tela = hero.querySelector('.lente__tela');
   const busto = hero.querySelector('.hero__busto');
   if (busto) {
@@ -66,6 +67,7 @@ export function criarHero({ rolo }) {
     tl.fromTo(rubrica, { '--t1': 1.02 }, { '--t1': 0, duration: 1.45, ease: 'power1.inOut' }, em)
       .fromTo(rubrica, { '--t2': 1.02 }, { '--t2': 0, duration: 0.4, ease: 'power2.out' }, em + 1.4)
       .fromTo(palavras, { '--o': 0 }, { '--o': 1, duration: 0.3, ease: 'none', stagger: 1.7 / palavras.length }, em + 0.1);
+    if (cta) tl.fromTo(cta, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'kr-out', clearProps: 'opacity,transform' }, em + 1.15);
     return tl;
   }
 
@@ -75,6 +77,7 @@ export function criarHero({ rolo }) {
     gsap.set(palavras, { '--o': 0 });
     gsap.set(legenda, { opacity: 0 });
     gsap.set(letras, { opacity: 0 });
+    if (cta) gsap.set(cta, { opacity: 0 });
   }
 
   return {

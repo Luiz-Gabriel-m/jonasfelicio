@@ -1,0 +1,203 @@
+/* PLANOS: Bronze (Trimestral), Prata (Semestral) e Ouro (Anual), mantendo a linguagem diagonal da marca. */
+.planos {
+  position: relative;
+  z-index: 2;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.planos__dentro {
+  position: relative;
+  padding: calc(108 * var(--u)) var(--m) calc(96 * var(--u));
+}
+
+.planos__topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(32 * var(--u));
+  flex-wrap: wrap;
+}
+
+.planos__titulo {
+  margin-top: calc(10 * var(--u));
+  font-size: calc(112 * var(--u));
+  color: var(--acento);
+}
+
+.planos__sub {
+  max-width: calc(420 * var(--u));
+  font-size: max(14px, calc(15.5 * var(--u)));
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+/* barra de abas interativa */
+.planos__abas {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: calc(34 * var(--u));
+  padding: 6px;
+  background: color-mix(in srgb, var(--tinta) 7%, transparent);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.planos__aba {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 24px;
+  color: var(--tinta-2);
+  transition: background-color 0.35s var(--curva), color 0.35s var(--curva);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.planos__aba-nome {
+  font-family: var(--titulo);
+  font-size: max(22px, calc(26 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.planos__aba-ciclo {
+  font-family: var(--mono);
+  font-size: max(10px, calc(10.5 * var(--u)));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.planos__aba.is-ativa {
+  background: var(--noite);
+  color: var(--papel-claro);
+}
+
+@media (hover: hover) {
+  html:not(.rolando) .planos__aba:not(.is-ativa):hover {
+    color: var(--tinta);
+    background: rgba(255, 255, 255, 0.55);
+  }
+}
+
+/* grade de 3 planos no desktop */
+.planos__grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(24 * var(--u));
+  margin-top: calc(30 * var(--u));
+  align-items: stretch;
+}
+
+.plano {
+  --metal: #b87333;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(34 * var(--u)) calc(28 * var(--u)) calc(30 * var(--u));
+  background: var(--papel-claro);
+  color: var(--tinta);
+  border-top: 4px solid var(--metal);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  box-shadow: 0 10px 30px rgba(8, 20, 36, 0.08);
+  transition: transform 0.45s var(--curva), box-shadow 0.45s var(--curva);
+  cursor: pointer;
+}
+
+.plano--bronze { --metal: #b87333; }
+.plano--prata {
+  --metal: var(--acento-no-escuro);
+  background: var(--noite);
+  color: var(--giz);
+  box-shadow: 0 22px 54px rgba(6, 24, 41, 0.28);
+}
+.plano--ouro { --metal: #c9962b; }
+
+.plano.is-ativo {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(6, 24, 41, 0.22);
+}
+
+.plano__selo {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: max(10.5px, calc(11 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--metal);
+}
+
+.plano__nome {
+  margin-top: calc(10 * var(--u));
+  font-size: max(42px, calc(54 * var(--u)));
+  line-height: 0.92;
+  color: inherit;
+}
+
+.plano__desc {
+  margin-top: calc(12 * var(--u));
+  font-size: max(14px, calc(14.5 * var(--u)));
+  line-height: 1.48;
+  color: var(--tinta-2);
+}
+
+.plano--prata .plano__desc {
+  color: var(--giz-2);
+}
+
+.plano__lista {
+  display: grid;
+  gap: calc(12 * var(--u));
+  margin: calc(26 * var(--u)) 0;
+  padding: calc(22 * var(--u)) 0;
+  border-top: 1px solid rgba(13, 17, 23, 0.12);
+  border-bottom: 1px solid rgba(13, 17, 23, 0.12);
+}
+
+.plano--prata .plano__lista {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.plano__lista li {
+  position: relative;
+  padding-left: 20px;
+  font-size: max(13.5px, calc(14.5 * var(--u)));
+  line-height: 1.4;
+}
+
+.plano__lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 9px;
+  height: 4px;
+  background: var(--metal);
+  transform: skewX(-28deg);
+}
+
+.plano__pe {
+  display: grid;
+  gap: 12px;
+}
+
+.plano__valor-nota {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.plano--prata .plano__valor-nota {
+  color: var(--giz-2);
+}
+
+.plano__botao {
+  width: 100%;
+  height: 48px;
+  font-size: 13px;
+}

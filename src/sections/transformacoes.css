@@ -1,0 +1,211 @@
+/* ANTES E DEPOIS INTERATIVO: comparador com barra deslizante em 60/120fps (clip-path GPU). */
+.transformacoes {
+  position: relative;
+  z-index: 2;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.transformacoes__dentro {
+  position: relative;
+  padding: calc(108 * var(--u)) var(--m) calc(64 * var(--u));
+}
+
+.secao-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: max(11px, calc(11.5 * var(--u)));
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.secao-tag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--acento);
+  transform: skewX(-20deg);
+  flex: none;
+}
+
+.transformacoes__topo {
+  display: grid;
+  gap: calc(14 * var(--u));
+  max-width: calc(760 * var(--u));
+}
+
+.transformacoes__titulo {
+  font-size: calc(112 * var(--u));
+  color: var(--acento);
+}
+
+.transformacoes__sub {
+  font-size: max(14px, calc(15.5 * var(--u)));
+  line-height: 1.5;
+  color: var(--tinta-2);
+  max-width: calc(560 * var(--u));
+}
+
+.transformacoes__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(36 * var(--u));
+  margin-top: calc(44 * var(--u));
+}
+
+.transformacao {
+  display: grid;
+  gap: calc(18 * var(--u));
+  align-content: start;
+}
+
+/* componente reutilizável de comparação (seção Antes e Depois + Programas) */
+.comparador {
+  --pos: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7 / 9;
+  padding: calc(10 * var(--u));
+  background: var(--papel-claro);
+  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(8, 20, 36, 0.14), 0 calc(26 * var(--u)) calc(56 * var(--u)) rgba(8, 20, 36, 0.14);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.comparador__img {
+  position: absolute;
+  inset: calc(10 * var(--u));
+  width: calc(100% - 20 * var(--u));
+  height: calc(100% - 20 * var(--u));
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+}
+
+.comparador__recorte {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+  will-change: clip-path;
+  pointer-events: none;
+}
+
+.comparador__selo {
+  position: absolute;
+  top: calc(22 * var(--u));
+  z-index: 2;
+  padding: 5px 11px;
+  font-family: var(--mono);
+  font-size: max(10.5px, calc(11 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.comparador__selo--antes {
+  left: calc(22 * var(--u));
+  background: rgba(8, 10, 13, 0.82);
+  color: var(--papel-claro);
+}
+
+.comparador__selo--depois {
+  right: calc(22 * var(--u));
+  background: var(--acento);
+  color: var(--acento-tinta);
+}
+
+.comparador__linha {
+  position: absolute;
+  top: calc(10 * var(--u));
+  bottom: calc(10 * var(--u));
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  z-index: 3;
+  background: var(--papel-claro);
+  box-shadow: 0 0 14px rgba(0, 130, 214, 0.65);
+  pointer-events: none;
+}
+
+.comparador__alca {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--noite);
+  color: var(--papel-claro);
+  border: 2px solid var(--acento-no-escuro);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--curva), background-color 0.25s var(--curva);
+}
+
+.comparador__alca svg {
+  width: 20px;
+  height: 20px;
+}
+
+.comparador.is-arrastando .comparador__alca {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--acento);
+}
+
+.comparador__range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.comparador__range:focus-visible ~ .comparador__linha .comparador__alca {
+  outline: 3px solid var(--acento-no-escuro);
+  outline-offset: 3px;
+}
+
+.transformacao__meta {
+  display: grid;
+  gap: 6px;
+}
+
+.transformacao__nome {
+  font-size: max(16px, calc(18 * var(--u)));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.transformacao__texto {
+  font-size: max(13.5px, calc(14.5 * var(--u)));
+  line-height: 1.48;
+  color: var(--tinta-2);
+}
+
+/* comparador dentro da cena escura Programas */
+.peca--comparador {
+  width: calc(410 * var(--u));
+  pointer-events: none;
+}
+
+.peca--comparador.is-ativa {
+  pointer-events: auto;
+}
+
+.peca--comparador .comparador {
+  box-shadow: 0 calc(20 * var(--u)) calc(54 * var(--u)) rgba(0, 0, 0, 0.58);
+}

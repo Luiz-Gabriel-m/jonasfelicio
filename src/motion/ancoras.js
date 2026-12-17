@@ -16,7 +16,7 @@ export function ancoras({ lenis, palco }) {
   function ondeEstou() {
     const y = scrollY + 2;
     let atual = 'inicio';
-    for (const id of ['assinadas', 'manifesto', 'campanhas', 'projeto', 'fora', 'contato']) {
+    for (const id of ['assinadas', 'manifesto', 'campanhas', 'projeto', 'transformacoes', 'planos', 'fora', 'contato']) {
       const d = destino(id);
       if (d !== null && y >= d - alturaTela() * 0.5) atual = id;
     }

@@ -15,6 +15,8 @@ import { criarPalco } from './motion/palco.js';
 import { copias } from './motion/copias.js';
 import { campanhas } from './motion/campanhas.js';
 import { projeto } from './motion/projeto.js';
+import { comparador } from './motion/comparador.js';
+import { planos } from './motion/planos.js';
 import { fim } from './motion/fim.js';
 import { nav } from './motion/nav.js';
 import { menu } from './motion/menu.js';
@@ -56,6 +58,8 @@ fonte.then(() => {
   copias();
   campanhas();
   const proj = projeto();
+  comparador();
+  planos();
   fim();
   const barra = nav({ palco, projeto: proj });
   const links = ancoras({ lenis, palco });
