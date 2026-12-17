@@ -1,11 +1,15 @@
-// PROJETO (Método): sanfona de 5 fotos que abre no hover, no foco, no clique e no toque.
+// PROJETO (Método): borda diagonal viva na rolagem e sanfona de 5 fotos (hover, foco, clique e toque).
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { REDUZIDO, CELULAR } from './ease.js';
 import { rolando } from './rolando.js';
 
 export function projeto() {
   const secao = document.querySelector('.projeto');
   if (!secao) return null;
   const fotos = [...secao.querySelectorAll('.sanfona__foto')];
+  const titulo = secao.querySelector('.projeto__titulo');
+  const pe = secao.querySelector('.projeto__pe');
 
   function abre(i) {
     fotos.forEach((f, k) => {
@@ -26,6 +30,54 @@ export function projeto() {
       fotos[(i + d + fotos.length) % fotos.length].focus();
     });
   });
+
+  if (!REDUZIDO) {
+    // borda superior inclinada respira com a entrada da seção na rolagem
+    ScrollTrigger.create({
+      trigger: secao,
+      start: 'top bottom',
+      end: 'top 20%',
+      onUpdate: (st) => {
+        const max = CELULAR() ? 38 : 74;
+        const peVal = 14 + Math.sin(Math.PI * st.progress) * max;
+        secao.style.setProperty('--pe', peVal.toFixed(1));
+      },
+    });
+
+    if (titulo) {
+      gsap.from(titulo, {
+        y: 34,
+        opacity: 0,
+        duration: 0.78,
+        ease: 'kr-out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: secao, start: 'top 84%', once: true },
+      });
+    }
+
+    if (fotos.length) {
+      gsap.from(fotos, {
+        y: 36,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.08,
+        ease: 'kr-out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: secao.querySelector('.sanfona') || secao, start: 'top 86%', once: true },
+      });
+    }
+
+    if (pe) {
+      gsap.from(pe, {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'kr-out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: pe, start: 'top 92%', once: true },
+      });
+    }
+  }
 
   ScrollTrigger.create({ trigger: secao, start: 'top 65%', once: true, onEnter: () => abre(0) });
   return { secao };

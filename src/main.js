@@ -1,5 +1,5 @@
-// Ponto de entrada leve e direto: rolagem suave, títulos justificados, Hero, comparador Antes & Depois,
-// sanfona de método, planos, contato, navegação e menu.
+// Ponto de entrada principal: pré-loader premium, rolagem suave, títulos justificados, Hero,
+// coreografia de rolagem (ScrollTrigger), comparador Antes & Depois, sanfona, planos, contato e menu.
 window.__kromo = true;
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,6 +10,8 @@ import { scrollbar } from './motion/scrollbar.js';
 import './motion/rolando.js';
 import { justa } from './motion/justa.js';
 import { criarHero } from './motion/hero.js';
+import { abertura } from './motion/abertura.js';
+import { revelar } from './motion/revela.js';
 import { projeto } from './motion/projeto.js';
 import { comparador } from './motion/comparador.js';
 import { planos } from './motion/planos.js';
@@ -30,12 +32,16 @@ const fonte = Promise.race([
     document.fonts.load('800 100px "Big Shoulders Display Variable"'),
     document.fonts.load('400 16px "Hanken Grotesk Variable"'),
   ]),
-  new Promise((r) => setTimeout(r, 450)),
+  new Promise((r) => setTimeout(r, 500)),
 ]);
 
-fonte.then(() => {
+const hero = criarHero();
+let iniciouCena = false;
+function iniciaResto() {
+  if (iniciouCena) return;
+  iniciouCena = true;
   justa();
-  criarHero();
+  revelar();
   projeto();
   comparador();
   planos();
@@ -56,4 +62,17 @@ fonte.then(() => {
   lenis?.resize();
   barra?.atualiza();
   if (REDUZIDO) gsap.globalTimeline.timeScale(1000);
+}
+
+abertura({
+  lenis,
+  pronto: fonte,
+  onEntra: (imediato) => hero?.entra(imediato),
+  onFim: () => {
+    iniciaResto();
+    ScrollTrigger.refresh();
+  },
 });
+
+// garante inicialização mesmo enquanto o pré-loader roda para que a Hero e layout estejam prontos atrás da cortina
+fonte.then(iniciaResto);

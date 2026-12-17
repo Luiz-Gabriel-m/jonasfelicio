@@ -4,6 +4,7 @@
 @import '@fontsource-variable/azeret-mono';
 @import './tokens.css';
 @import './base.css';
+@import '../sections/abre.css';
 @import '../sections/nav.css';
 @import '../sections/menu.css';
 @import '../sections/hero.css';

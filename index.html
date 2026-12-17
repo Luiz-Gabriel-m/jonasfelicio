@@ -40,13 +40,17 @@
       ]
     }
   </script>
-  <script src="./boot-flag.js?v=20261217"></script>
+  <script src="./boot-flag.js?v=20261217d"></script>
   <style>
     html, body { background: #08090b; color: #e2e7ee; margin: 0; }
     html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
+    html.abertura { overflow: hidden; }
+    .abre { position: fixed; inset: 0; z-index: 900; display: none; place-items: center; background: #08090b; color: #eef2f6; }
+    html.abertura .abre { display: grid; }
   </style>
   <link rel="stylesheet" href="/src/styles/site.css">
-  <link rel="preload" as="image" href="./img/jonas-real.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/logo-jonas.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/jonas-hero.webp" fetchpriority="high">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -60,6 +64,7 @@
       <path pathLength="1" d="M14 152C68 134 132 126 190 136"/>
     </symbol>
   </svg>
+  <!-- @secao abre -->
   <!-- @secao nav -->
   <!-- @secao menu -->
   <main>
