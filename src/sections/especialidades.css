@@ -40,13 +40,13 @@
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: calc(64 * var(--u));
+  gap: calc(54 * var(--u));
   align-items: center;
-  padding: calc(108 * var(--u)) var(--m) calc(112 * var(--u));
+  padding: calc(74 * var(--u)) var(--m) calc(76 * var(--u));
 }
 
 .esp--corrida .esp__dentro {
-  padding: calc(144 * var(--u)) var(--m) calc(108 * var(--u));
+  padding: calc(104 * var(--u)) var(--m) calc(76 * var(--u));
 }
 
 .esp__dentro--invertido {

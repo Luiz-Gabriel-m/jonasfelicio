@@ -1,5 +1,6 @@
-<!-- HERO DIRETA FULL-BLEED: foto definitiva em fundo preto total, chamada de impacto à esquerda e CTA direto -->
+<!-- HERO DIRETA FULL-BLEED: composição mesclada entre tipografia editorial e foto definitiva -->
 <section class="hero-direta" id="inicio" data-cena>
+  <div class="hero-direta__eco titulo" aria-hidden="true"><span>0,1%</span><span>JONAS</span></div>
   <picture class="hero-direta__bg">
     <source media="(max-width: 760px)" srcset="./img/jonas-hero-mobile.webp">
     <img
@@ -20,12 +21,12 @@
       <span class="hero-direta__tag">Jonas Felicio · Personal Trainer</span>
 
       <h1 class="hero-direta__titulo titulo">
-        Treino sob medida.
-        <span>Resultado de verdade.</span>
+        <span class="hero-direta__l1">Treino sob medida.</span>
+        <span class="hero-direta__l2">Resultado de verdade.</span>
       </h1>
 
       <p class="hero-direta__lead">
-        Sou <strong>Jonas Felicio</strong>, Personal Trainer. Acompanhamento presencial e online em <strong>Personal, Corrida, Treinos de 30 min</strong> e <strong>App próprio</strong> — <strong>0,1% melhor todo santo dia.</strong>
+        Sou <strong>Jonas Felicio</strong>, Personal Trainer. Presencial e online em <strong>Personal, Corrida, Emagrecimento</strong> e <strong>App próprio</strong> — <strong>0,1% melhor todo santo dia.</strong>
       </p>
 
       <div class="hero-direta__acoes">
@@ -71,7 +72,7 @@
             <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 01: Treino Feminino">
           </div>
           <div class="carrossel-ad__info">
-            <span class="carrossel-ad__tag">01 / 02 · Treino Feminino</span>
+            <span class="carrossel-ad__tag">01 / 04 · Treino Feminino</span>
             <h3 class="carrossel-ad__nome">Definição &amp; Recomposição Corporal</h3>
             <p class="carrossel-ad__desc">Arraste a barra central · Periodização feminina, técnica limpa e constância.</p>
           </div>
@@ -93,9 +94,53 @@
             <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 02: Força e Corrida">
           </div>
           <div class="carrossel-ad__info">
-            <span class="carrossel-ad__tag">02 / 02 · Força &amp; Corrida</span>
-            <h3 class="carrossel-ad__nome">Hipertrofia &amp; Condicionamento</h3>
-            <p class="carrossel-ad__desc">Arraste a barra central · Musculação e corrida integradas para força e definição.</p>
+            <span class="carrossel-ad__tag">02 / 04 · Força &amp; Hipertrofia</span>
+            <h3 class="carrossel-ad__nome">Ganho de Massa · 60 kg → 72 kg</h3>
+            <p class="carrossel-ad__desc">Arraste a barra central · Evolução real com treino individualizado e constância.</p>
+          </div>
+        </article>
+
+        <article class="carrossel-ad__item" data-ad="2" hidden>
+          <div class="comparador" style="--pos: 50%">
+            <img class="comparador__img comparador__img--depois" src="./img/depois-3.webp" alt="Resultado depois do treino feminino com ganho de massa magra e definição de ombros e braços" width="700" height="900">
+            <div class="comparador__recorte">
+              <img class="comparador__img comparador__img--antes" src="./img/antes-3.webp" alt="Registro inicial antes do treino feminino de hipertrofia" width="700" height="900">
+            </div>
+            <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
+            <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
+            <div class="comparador__linha" aria-hidden="true">
+              <span class="comparador__alca">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+            <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 03: Hipertrofia Feminina">
+          </div>
+          <div class="carrossel-ad__info">
+            <span class="carrossel-ad__tag">03 / 04 · Treino Feminino</span>
+            <h3 class="carrossel-ad__nome">Hipertrofia &amp; Definição Muscular</h3>
+            <p class="carrossel-ad__desc">Arraste a barra central · Ganho de massa magra, força superior e postura firme.</p>
+          </div>
+        </article>
+
+        <article class="carrossel-ad__item" data-ad="3" hidden>
+          <div class="comparador" style="--pos: 50%">
+            <img class="comparador__img comparador__img--depois" src="./img/depois-4.webp" alt="Resultado depois do acompanhamento feminino em emagrecimento e definição" width="700" height="900">
+            <div class="comparador__recorte">
+              <img class="comparador__img comparador__img--antes" src="./img/antes-4.webp" alt="Registro inicial antes do plano de emagrecimento e definição" width="700" height="900">
+            </div>
+            <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
+            <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
+            <div class="comparador__linha" aria-hidden="true">
+              <span class="comparador__alca">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+            <input class="comparador__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Deslizar antes e depois — Caso 04: Emagrecimento e Definição">
+          </div>
+          <div class="carrossel-ad__info">
+            <span class="carrossel-ad__tag">04 / 04 · Emagrecimento &amp; Definição</span>
+            <h3 class="carrossel-ad__nome">Recomposição &amp; Tônus Muscular</h3>
+            <p class="carrossel-ad__desc">Arraste a barra central · Redução de gordura mantendo massa magra e evolução real.</p>
           </div>
         </article>
       </div>
@@ -109,10 +154,23 @@
         <button class="carrossel-ad__seta-mob carrossel-ad__seta--dir" type="button" aria-label="Próxima transformação">Próximo →</button>
       </div>
     </div>
-
-    <blockquote class="manifesto" id="manifesto">
-      <p class="manifesto__frase titulo">“Treino sério não cabe em ficha copiada da internet.”</p>
-      <p class="manifesto__sub">Se você treina e não vê evolução, talvez o problema não seja esforço — seja falta de acompanhamento. Vamos construir o seu resultado juntos, <strong>0,1% melhor todo santo dia.</strong></p>
-    </blockquote>
   </div>
+</section>
+
+<!-- MANIFESTO EM PONTOS: seção icônica dedicada onde a frase chega em retícula e enche linha a linha -->
+<section class="manifesto-cena" id="manifesto" data-cena>
+  <div class="manifesto-cena__luz" aria-hidden="true"></div>
+  <div class="grao grao--escuro"></div>
+  <blockquote class="frase">
+    <span class="frase__aspas titulo" aria-hidden="true">“”</span>
+    <div class="frase__bloco">
+      <canvas class="frase__pontos" aria-hidden="true"></canvas>
+      <p class="frase__linhas titulo">
+        <span class="frase__linha"><span class="frase__parte">Treino sério</span> <span class="frase__parte">não cabe</span></span>
+        <span class="frase__linha"><span class="frase__parte">em ficha</span> <span class="frase__parte">copiada</span></span>
+        <span class="frase__linha"><span class="frase__parte">da internet.</span></span>
+      </p>
+    </div>
+    <p class="frase__sub">Se você treina e não vê evolução, talvez o problema não seja esforço — seja falta de acompanhamento.<br>Vamos construir o seu resultado juntos, <strong>0,1% melhor todo santo dia.</strong></p>
+  </blockquote>
 </section>

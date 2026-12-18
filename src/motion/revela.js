@@ -58,8 +58,6 @@ export function revelar() {
 
     const titulo = resultados.querySelector('.resultados__titulo');
     const carrossel = resultados.querySelector('.carrossel-ad');
-    const manifesto = resultados.querySelector('.manifesto');
-    const frase = manifesto?.querySelector('.manifesto__frase');
 
     entra(resultados.querySelectorAll('.resultados__topo > *'), { y: 40, stagger: 0.1 }, resultados);
 
@@ -110,28 +108,6 @@ export function revelar() {
           },
         });
       }
-    }
-
-    // Manifesto acende progressivamente da esquerda para a direita ligado à rolagem
-    if (frase) {
-      frase.style.setProperty('--mx', '0%');
-      gsap.fromTo(
-        frase,
-        { '--mx': '0%' },
-        {
-          '--mx': '100%',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: manifesto,
-            start: 'top 86%',
-            end: 'top 38%',
-            scrub: 0.35,
-          },
-        },
-      );
-    }
-    if (manifesto) {
-      entra(manifesto.querySelectorAll('.manifesto__sub'), { y: 32 }, manifesto);
     }
   }
 
@@ -240,8 +216,6 @@ export function revelar() {
     const phoneWrap = app.querySelector('.app-sec__mockup-wrap');
     const phone = app.querySelector('.app-phone');
     const barra = app.querySelector('.app-ui__progresso span');
-    const pctEl = app.querySelector('.app-ui__hero-meta strong');
-    const itensApp = app.querySelectorAll('.app-ui__item, .app-ui__feedback');
 
     if (phone) {
       entra(phone, { y: 66, scale: 0.9, duration: 0.96 }, phone);
@@ -249,11 +223,11 @@ export function revelar() {
     if (phoneWrap && !mob) {
       gsap.fromTo(
         phoneWrap,
-        { y: 54, rotationY: -7, rotationX: 4 },
+        { y: 50, rotationY: -6, rotationX: 3 },
         {
-          y: -54,
-          rotationY: 7,
-          rotationX: -4,
+          y: -50,
+          rotationY: 6,
+          rotationX: -3,
           ease: 'none',
           scrollTrigger: { trigger: app.querySelector('.app-sec__palco'), start: 'top bottom', end: 'bottom top', scrub: 0.5 },
         },
@@ -266,33 +240,13 @@ export function revelar() {
         { scaleX: 0, transformOrigin: 'left center' },
         {
           scaleX: 1,
-          duration: 1.35,
-          delay: 0.2,
+          duration: 1.1,
+          delay: 0.25,
           ease: 'kr-io',
+          clearProps: 'transform',
           scrollTrigger: { trigger: phone || app, start: 'top 78%', once: true },
         },
       );
-    }
-    if (pctEl) {
-      ScrollTrigger.create({
-        trigger: phone || app,
-        start: 'top 78%',
-        once: true,
-        onEnter: () => {
-          const obj = { v: 0 };
-          gsap.to(obj, {
-            v: 75,
-            duration: 1.35,
-            delay: 0.2,
-            ease: 'power2.out',
-            onUpdate: () => { pctEl.textContent = `${Math.round(obj.v)}%`; },
-          });
-        },
-      });
-    }
-
-    if (itensApp.length) {
-      entra(itensApp, { y: 20, stagger: 0.1, duration: 0.62 }, phone || app);
     }
 
     entra(app.querySelectorAll('.app-sec__col--esq .app-card'), { x: mob ? 0 : -64, y: 30, stagger: 0.15 }, app.querySelector('.app-sec__palco'));

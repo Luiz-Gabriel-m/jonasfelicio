@@ -7,6 +7,7 @@ export function criarHero() {
   const hero = document.querySelector('.hero-direta');
   if (!hero) return null;
 
+  const eco = hero.querySelector('.hero-direta__eco');
   const bg = hero.querySelector('.hero-direta__bg');
   const conteudo = hero.querySelector('.hero-direta__conteudo');
   const busto = hero.querySelector('.hero-direta__busto');
@@ -64,6 +65,14 @@ export function criarHero() {
 
   // profundidade cinematográfica ligada à rolagem
   if (!REDUZIDO) {
+    if (eco) {
+      gsap.to(eco, {
+        yPercent: 22,
+        xPercent: 4,
+        ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.35 },
+      });
+    }
     if (conteudo && !TOQUE) {
       gsap.to(conteudo, {
         y: -52,
@@ -96,6 +105,10 @@ export function criarHero() {
       const U = u();
       bg.style.setProperty('--bx', `${(x * 8 * U).toFixed(2)}px`);
       bg.style.setProperty('--by', `${(y * 4 * U).toFixed(2)}px`);
+      if (eco) {
+        eco.style.setProperty('--lx', `${(-x * 16 * U).toFixed(2)}px`);
+        eco.style.setProperty('--ly', `${(-y * 9 * U).toFixed(2)}px`);
+      }
     }
     const liga = (v) => {
       if (v === rodando) return;

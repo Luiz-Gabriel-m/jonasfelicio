@@ -84,6 +84,45 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* faixa contínua controlada por IntersectionObserver (.is-parada fora da tela) */
 
+/* haltere 3D que acompanha e interage com a rolagem (motion/haltere.js) */
+.haltere-guia {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 12;
+  width: clamp(118px, calc(154 * var(--u)), 168px);
+  pointer-events: none;
+  perspective: 900px;
+  will-change: transform, opacity;
+}
+.haltere-guia__palco {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.haltere-guia__palco::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 212, 255, 0.24) 0%, rgba(9, 133, 192, 0.08) 46%, transparent 72%);
+  pointer-events: none;
+}
+.haltere-guia__img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(26, 163, 232, 0.22));
+  will-change: transform;
+}
+@media (max-width: 760px) {
+  .haltere-guia { width: 88px; }
+}
+html.abertura .haltere-guia,
+html.menu-aberto .haltere-guia {
+  opacity: 0 !important;
+}
+
 /* barra de rolagem própria (motion/scrollbar.js) */
 .sbar { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 70; pointer-events: none; mix-blend-mode: difference; }
 .sbar__alca { position: absolute; right: 0; width: 4px; border-radius: 4px; background: #d9d4cc; opacity: 0; transition: opacity 0.5s, width 0.25s var(--curva); pointer-events: auto; cursor: grab; }

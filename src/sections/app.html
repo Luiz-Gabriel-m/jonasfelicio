@@ -1,4 +1,4 @@
-<!-- APLICATIVO PRÓPRIO DO JONAS: mockup de smartphone central sobre fundo preto, chamadas laterais e CTA WhatsApp -->
+<!-- APLICATIVO PRÓPRIO DO JONAS: smartphone realmente interativo sobre fundo preto, cards laterais e CTA WhatsApp -->
 <section class="app-sec" id="app" data-cena>
   <div class="app-sec__luz" aria-hidden="true"></div>
   <div class="grao grao--escuro"></div>
@@ -25,7 +25,7 @@
             <span class="app-card__num">01</span>
           </div>
           <h3 class="app-card__titulo">Periodização &amp; Evolução</h3>
-          <p class="app-card__txt">Treinos divididos por fases com histórico de evolução e metas claras para você progredir sem estagnar.</p>
+          <p class="app-card__txt">Treinos por fase com histórico de cargas e metas claras para progredir sem estagnar.</p>
         </article>
 
         <article class="app-card">
@@ -36,14 +36,14 @@
             <span class="app-card__num">02</span>
           </div>
           <h3 class="app-card__titulo">Orientação em Vídeo</h3>
-          <p class="app-card__txt">Demonstração técnica de cada exercício direto no app para executar com postura limpa, amplitude e segurança.</p>
+          <p class="app-card__txt">Demonstração técnica de cada exercício para executar com postura limpa e segurança.</p>
         </article>
       </div>
 
-      <!-- Mockup central de smartphone com interface do App do Jonas -->
+      <!-- Mockup central INTERATIVO de smartphone -->
       <div class="app-sec__mockup-wrap">
         <div class="app-sec__halo" aria-hidden="true"></div>
-        <div class="app-phone" role="img" aria-label="Tela do aplicativo próprio do Jonas Felicio mostrando periodização semanal, sequência de exercícios com vídeos e feedback técnico">
+        <div class="app-phone" data-app-sim aria-label="Simulador interativo do aplicativo próprio do Jonas Felicio">
           <div class="app-phone__ilha" aria-hidden="true"></div>
 
           <div class="app-phone__tela">
@@ -66,63 +66,107 @@
               <span class="app-ui__badge">Sem 06</span>
             </div>
 
-            <div class="app-ui__hero-card">
-              <div class="app-ui__hero-meta">
-                <span>Treino A · Em andamento</span>
-                <strong>75%</strong>
+            <!-- ABA 1: TREINOS (interativa: troca plano, marca concluído e abre dica de vídeo) -->
+            <div class="app-ui__view is-ativa" data-view="treinos">
+              <div class="app-ui__tabs-plano" role="tablist" aria-label="Alternar treino no simulador">
+                <button class="app-ui__pill is-ativo" type="button" data-treino="a" aria-selected="true">Treino A</button>
+                <button class="app-ui__pill" type="button" data-treino="corrida" aria-selected="false">Corrida</button>
+                <button class="app-ui__pill" type="button" data-treino="emagrecer" aria-selected="false">Emagrecer</button>
               </div>
-              <p class="app-ui__hero-nome titulo">Inferiores, Glúteos &amp; Core</p>
-              <div class="app-ui__progresso" aria-hidden="true"><span style="width: 75%"></span></div>
-              <div class="app-ui__hero-rodape">
-                <span>4 exercícios</span>
-                <span>0,1% todo dia</span>
+
+              <div class="app-ui__hero-card" data-app-card>
+                <div class="app-ui__hero-meta">
+                  <span data-app-status>Treino A · Em andamento</span>
+                  <strong data-app-pct>50%</strong>
+                </div>
+                <p class="app-ui__hero-nome titulo" data-app-titulo>Inferiores, Glúteos &amp; Core</p>
+                <div class="app-ui__progresso" aria-hidden="true"><span data-app-barra style="width: 50%"></span></div>
+                <div class="app-ui__hero-rodape">
+                  <span data-app-contagem>2 de 4 feitos</span>
+                  <span>Toque para marcar ✓</span>
+                </div>
+              </div>
+
+              <div class="app-ui__lista" data-app-lista></div>
+
+              <div class="app-ui__video-sheet" data-app-video hidden>
+                <div class="app-ui__video-topo">
+                  <span class="app-ui__video-tag">▶ Execução em Vídeo · HD</span>
+                  <button class="app-ui__video-fechar" type="button" data-app-fechar aria-label="Fechar orientação">✕</button>
+                </div>
+                <strong class="app-ui__video-nome" data-app-video-nome></strong>
+                <p class="app-ui__video-dica" data-app-video-dica></p>
               </div>
             </div>
 
-            <div class="app-ui__lista">
-              <div class="app-ui__item is-feito">
-                <span class="app-ui__check" aria-hidden="true">✓</span>
-                <div class="app-ui__item-info">
-                  <strong>Agachamento Búlgaro</strong>
-                  <span>4 × 10 · 60s · Carga 16 kg</span>
+            <!-- ABA 2: EVOLUÇÃO (gráfico animado interativo de cargas e constância) -->
+            <div class="app-ui__view" data-view="evolucao" hidden>
+              <div class="app-ui__evo-resumo">
+                <div>
+                  <span class="app-ui__evo-lbl">Força média</span>
+                  <strong class="titulo">+18%</strong>
                 </div>
-                <span class="app-ui__vid">Vídeo</span>
+                <div>
+                  <span class="app-ui__evo-lbl">Constância</span>
+                  <strong class="titulo">94%</strong>
+                </div>
+                <div>
+                  <span class="app-ui__evo-lbl">Treinos</span>
+                  <strong class="titulo">24</strong>
+                </div>
               </div>
 
-              <div class="app-ui__item is-atual">
-                <span class="app-ui__play" aria-hidden="true">▶</span>
-                <div class="app-ui__item-info">
-                  <strong>Elevação Pélvica Barra</strong>
-                  <span>4 × 12 · 90s · Execução controlada</span>
+              <div class="app-ui__grafico" aria-label="Evolução semanal de cargas nas últimas 6 semanas">
+                <span class="app-ui__graf-titulo">Evolução de carga · 6 semanas</span>
+                <div class="app-ui__barras">
+                  <div class="app-ui__col-bar"><i style="--h: 42%"></i><span>S1</span></div>
+                  <div class="app-ui__col-bar"><i style="--h: 54%"></i><span>S2</span></div>
+                  <div class="app-ui__col-bar"><i style="--h: 62%"></i><span>S3</span></div>
+                  <div class="app-ui__col-bar"><i style="--h: 74%"></i><span>S4</span></div>
+                  <div class="app-ui__col-bar"><i style="--h: 85%"></i><span>S5</span></div>
+                  <div class="app-ui__col-bar is-topo"><i style="--h: 96%"></i><span>S6</span></div>
                 </div>
-                <span class="app-ui__vid is-ativo">HD</span>
               </div>
 
-              <div class="app-ui__item">
-                <span class="app-ui__dot" aria-hidden="true">03</span>
-                <div class="app-ui__item-info">
-                  <strong>Stiff com Halteres</strong>
-                  <span>3 × 12 · 60s · Biomecânica</span>
-                </div>
-                <span class="app-ui__vid">Vídeo</span>
-              </div>
-
-              <div class="app-ui__item">
-                <span class="app-ui__dot" aria-hidden="true">04</span>
-                <div class="app-ui__item-info">
-                  <strong>Core Anti-Rotação</strong>
-                  <span>3 × 40s · Estabilidade lombar</span>
-                </div>
-                <span class="app-ui__vid">Vídeo</span>
+              <div class="app-ui__feedback">
+                <span class="app-ui__fb-tag">Análise do Jonas</span>
+                <p>“Progressão limpa sem dor articular. Próximo ciclo entra foco de potência e definição.”</p>
               </div>
             </div>
 
-            <div class="app-ui__feedback">
-              <span class="app-ui__fb-tag">Correção do Jonas · Enviada</span>
-              <p>“Excelente controle no búlgaro! Na próxima semana vamos progredir +2 kg.”</p>
+            <!-- ABA 3: COACH (chat interativo simulado com Jonas) -->
+            <div class="app-ui__view" data-view="coach" hidden>
+              <div class="app-ui__chat" data-app-chat>
+                <div class="app-ui__msg app-ui__msg--jonas">
+                  <span class="app-ui__fb-tag">Jonas Felicio · Coach</span>
+                  <p>Excelente controle no búlgaro! Na próxima semana subimos +2 kg com a mesma amplitude.</p>
+                </div>
+              </div>
+              <div class="app-ui__respostas">
+                <button class="app-ui__resp" type="button" data-msg="Fechado, Jonas! Senti bem o glúteo hoje.">“Senti bem hoje!”</button>
+                <button class="app-ui__resp" type="button" data-msg="Posso mandar vídeo da elevação pélvica?">“Enviar vídeo”</button>
+              </div>
+              <a class="app-ui__wa-mini" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Testei%20o%20simulador%20do%20seu%20app%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener noreferrer">Abrir conversa real no WhatsApp →</a>
             </div>
+
+            <!-- BARRA DE NAVEGAÇÃO INTERNA DO APP -->
+            <nav class="app-ui__nav" aria-label="Abas do simulador do aplicativo">
+              <button class="app-ui__nav-btn is-ativo" type="button" data-nav="treinos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>Treinos</span>
+              </button>
+              <button class="app-ui__nav-btn" type="button" data-nav="evolucao">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+                <span>Evolução</span>
+              </button>
+              <button class="app-ui__nav-btn" type="button" data-nav="coach">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Coach</span>
+              </button>
+            </nav>
           </div>
         </div>
+        <span class="app-sec__dica-toque"><i aria-hidden="true"></i>Interativo · toque na tela do celular para testar</span>
       </div>
 
       <!-- Chamadas laterais direita -->
@@ -135,7 +179,7 @@
             <span class="app-card__num">03</span>
           </div>
           <h3 class="app-card__titulo">Sequência &amp; Cargas</h3>
-          <p class="app-card__txt">Ordem dos exercícios, séries, repetições, intervalos e histórico de cargas salvos em cada sessão.</p>
+          <p class="app-card__txt">Ordem dos exercícios, séries, intervalos e histórico salvos em cada sessão.</p>
         </article>
 
         <article class="app-card">
@@ -145,8 +189,8 @@
             </span>
             <span class="app-card__num">04</span>
           </div>
-          <h3 class="app-card__titulo">Suporte &amp; Correção Direta</h3>
-          <p class="app-card__txt">Envie vídeos da sua execução para análise biomecânica e receba ajustes rápidos direto comigo no WhatsApp.</p>
+          <h3 class="app-card__titulo">Suporte &amp; Correção</h3>
+          <p class="app-card__txt">Envie vídeos da sua execução e receba ajustes biomecânicos direto no WhatsApp.</p>
         </article>
       </div>
     </div>

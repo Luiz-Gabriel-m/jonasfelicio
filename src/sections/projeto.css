@@ -2,7 +2,7 @@
 .projeto { position: relative; z-index: 2; margin-top: calc(-24 * var(--u)); display: grid; align-content: center; background: var(--papel); color: var(--tinta);
   --pe: 40;
   clip-path: polygon(0 calc(var(--pe) * var(--u)), 100% 0, 100% 100%, 0 100%); }
-.projeto__dentro { position: relative; max-width: 1720px; width: 100%; margin-inline: auto; padding: calc(112 * var(--u)) var(--m) calc(84 * var(--u)); }
+.projeto__dentro { position: relative; max-width: 1720px; width: 100%; margin-inline: auto; padding: calc(82 * var(--u)) var(--m) calc(64 * var(--u)); }
 .projeto__titulo { font-size: calc(118 * var(--u)); color: var(--papel-claro); white-space: nowrap; }
 
 /* a sanfona: cinco fotos lado a lado; a aberta cresce e fica em cor, as outras ficam estreitas em retícula escura */

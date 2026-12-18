@@ -26,12 +26,18 @@
     flex-direction: column;
     justify-content: flex-start;
   }
+  .hero-direta__eco {
+    font-size: 138px;
+    align-content: end;
+    padding: 0 0 110px 10px;
+    opacity: 0.75;
+  }
   .hero-direta__scrim {
     display: none;
   }
   .hero-direta__dentro {
     order: 1;
-    padding: 86px var(--m) 24px;
+    padding: 82px var(--m) 16px;
   }
   .hero-direta__conteudo {
     min-width: 0;
@@ -96,8 +102,15 @@
   .comparador__selo { top: 14px; font-size: 9.5px; padding: 4px 8px; }
   .comparador__selo--antes { left: 14px; }
   .comparador__selo--depois { right: 14px; }
-  .manifesto { margin-top: 8px; padding-top: 32px; gap: 12px; }
-  .manifesto__frase { font-size: clamp(30px, 9.2vw, 42px); }
+  /* MANIFESTO EM PONTOS NO CELULAR (5 linhas, cada .frase__parte enche pela borda inclinada) */
+  .manifesto-cena { min-height: 60svh; padding: 62px var(--m) 66px; }
+  .frase__aspas { height: 28px; font-size: 68px; }
+  .frase__bloco { margin-top: 22px; }
+  .frase__linhas { font-size: clamp(44px, 13.5vw, 60px); line-height: 0.94; }
+  .frase__linha { display: contents; clip-path: none; }
+  .frase__parte { display: block; white-space: nowrap; padding: 0 0.06em;
+    clip-path: polygon(0 -10%, calc(var(--x, 0) * 118%) -10%, calc(var(--x, 0) * 118% - 12%) 110%, 0 110%); }
+  .frase__sub { margin-top: 24px; font-size: 14px; }
 
   /* SOBRE MIM NO CELULAR */
   .sobre__dentro { grid-template-columns: 1fr; gap: 30px; padding: 66px var(--m) 70px; }

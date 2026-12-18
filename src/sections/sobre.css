@@ -14,9 +14,9 @@
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-  gap: calc(68 * var(--u));
+  gap: calc(56 * var(--u));
   align-items: start;
-  padding: calc(96 * var(--u)) var(--m) calc(96 * var(--u));
+  padding: calc(68 * var(--u)) var(--m) calc(68 * var(--u));
   border-top: 1px solid var(--borda-sutil);
 }
 

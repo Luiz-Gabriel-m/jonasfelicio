@@ -25,10 +25,10 @@
   z-index: 1;
   max-width: 1720px;
   margin-inline: auto;
-  padding: calc(122 * var(--u)) var(--m) calc(108 * var(--u));
+  padding: calc(88 * var(--u)) var(--m) calc(76 * var(--u));
   display: grid;
   justify-items: center;
-  gap: calc(48 * var(--u));
+  gap: calc(36 * var(--u));
 }
 
 /* cabeçalho com emblema da logo do Jonas */
@@ -166,9 +166,36 @@
 .app-sec__mockup-wrap {
   position: relative;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  gap: 14px;
   padding: 10px;
   perspective: 1200px;
+}
+
+.app-sec__dica-toque {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento-no-escuro);
+}
+
+.app-sec__dica-toque i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brilho);
+  box-shadow: 0 0 10px var(--brilho);
+  animation: appPulso 1.8s ease-in-out infinite;
+}
+
+@keyframes appPulso {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
 }
 
 .app-sec__halo {
@@ -295,12 +322,56 @@
 }
 
 .app-ui__hero-card {
-  padding: 13px;
+  padding: 12px;
   border-radius: 14px;
   background: linear-gradient(145deg, rgba(26, 163, 232, 0.22), rgba(10, 17, 27, 0.96));
   border: 1px solid rgba(56, 212, 255, 0.34);
   display: grid;
-  gap: 8px;
+  gap: 7px;
+  transition: border-color 0.35s var(--curva), box-shadow 0.35s var(--curva);
+}
+
+.app-ui__hero-card.is-completo {
+  border-color: var(--brilho);
+  box-shadow: 0 0 22px rgba(56, 212, 255, 0.28);
+}
+
+.app-ui__view {
+  display: grid;
+  gap: 10px;
+  min-height: 312px;
+  align-content: start;
+}
+
+.app-ui__view[hidden] {
+  display: none;
+}
+
+.app-ui__tabs-plano {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-ui__pill {
+  padding: 6px 4px;
+  border-radius: 7px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--giz-2);
+  transition: background-color 0.25s var(--curva), color 0.25s var(--curva);
+}
+
+.app-ui__pill.is-ativo {
+  background: var(--brilho);
+  color: var(--brilho-tinta);
 }
 
 .app-ui__hero-meta,
@@ -338,22 +409,33 @@
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--acento-logo), var(--brilho));
+  transition: width 0.4s var(--curva);
 }
 
 .app-ui__lista {
   display: grid;
-  gap: 7px;
+  gap: 6px;
 }
 
 .app-ui__item {
   display: grid;
-  grid-template-columns: 24px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 9px;
-  padding: 9px 10px;
+  gap: 8px;
+  padding: 7px 9px;
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background-color 0.25s var(--curva), border-color 0.25s var(--curva), opacity 0.25s var(--curva);
+}
+
+.app-ui__item-main {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  width: 100%;
 }
 
 .app-ui__item.is-atual {
@@ -362,7 +444,12 @@
 }
 
 .app-ui__item.is-feito {
-  opacity: 0.78;
+  opacity: 0.72;
+}
+
+.app-ui__item.is-feito .app-ui__item-info strong {
+  text-decoration: line-through;
+  text-decoration-color: rgba(56, 212, 255, 0.65);
 }
 
 .app-ui__check,
@@ -451,6 +538,248 @@
   font-size: 11px;
   line-height: 1.4;
   color: var(--tinta);
+}
+
+/* drawer de dica técnica em vídeo dentro da tela do celular */
+.app-ui__video-sheet {
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(9, 133, 192, 0.24), rgba(5, 19, 34, 0.96));
+  border: 1px solid rgba(56, 212, 255, 0.48);
+  display: grid;
+  gap: 5px;
+}
+
+.app-ui__video-sheet[hidden] {
+  display: none;
+}
+
+.app-ui__video-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-ui__video-tag {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brilho);
+}
+
+.app-ui__video-fechar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  color: var(--papel-claro);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.app-ui__video-nome {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--papel-claro);
+}
+
+.app-ui__video-dica {
+  font-size: 10.5px;
+  line-height: 1.42;
+  color: var(--tinta);
+}
+
+/* aba Evolução dentro do celular */
+.app-ui__evo-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.app-ui__evo-resumo > div {
+  padding: 10px 8px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.app-ui__evo-lbl {
+  display: block;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--giz-2);
+}
+
+.app-ui__evo-resumo strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 22px;
+  color: var(--brilho);
+}
+
+.app-ui__grafico {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 10px;
+}
+
+.app-ui__graf-titulo {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--giz-2);
+}
+
+.app-ui__barras {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  height: 108px;
+  align-items: end;
+}
+
+.app-ui__col-bar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-ui__col-bar i {
+  display: block;
+  width: 100%;
+  height: var(--h, 50%);
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, var(--acento) 0%, rgba(9, 133, 192, 0.35) 100%);
+}
+
+.app-ui__col-bar.is-topo i {
+  background: linear-gradient(180deg, var(--brilho) 0%, var(--acento-logo) 100%);
+  box-shadow: 0 0 14px rgba(56, 212, 255, 0.45);
+}
+
+.app-ui__col-bar span {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--giz-2);
+}
+
+/* aba Coach (chat simulado) dentro do celular */
+.app-ui__chat {
+  display: grid;
+  gap: 8px;
+  max-height: 196px;
+  overflow-y: auto;
+}
+
+.app-ui__msg {
+  padding: 9px 11px;
+  border-radius: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.app-ui__msg--jonas {
+  background: rgba(5, 19, 34, 0.92);
+  border: 1px solid rgba(56, 212, 255, 0.28);
+}
+
+.app-ui__msg--aluno {
+  justify-self: end;
+  background: rgba(26, 163, 232, 0.24);
+  border: 1px solid rgba(56, 212, 255, 0.45);
+}
+
+.app-ui__msg p {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--papel-claro);
+}
+
+.app-ui__respostas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.app-ui__resp {
+  padding: 7px 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(56, 212, 255, 0.32);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brilho);
+  transition: background-color 0.2s var(--curva), opacity 0.2s var(--curva);
+}
+
+.app-ui__resp:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.app-ui__wa-mini {
+  display: block;
+  text-align: center;
+  padding: 9px;
+  border-radius: 10px;
+  background: var(--brilho);
+  color: var(--brilho-tinta);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* barra inferior interna do celular */
+.app-ui__nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-ui__nav-btn {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  color: var(--giz-2);
+  transition: color 0.25s var(--curva), background-color 0.25s var(--curva);
+}
+
+.app-ui__nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.app-ui__nav-btn span {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-ui__nav-btn.is-ativo {
+  color: var(--brilho);
+  background: rgba(56, 212, 255, 0.12);
 }
 
 /* rodapé de conversão da seção */

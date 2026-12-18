@@ -6,10 +6,10 @@ const PLANOS = {
     titulo: 'Plano Bronze',
     ciclo: 'Trimestral · 3 meses',
     rotulo: 'Bronze (Trimestral · 3 meses)',
-    desc: 'Ideal para sair das fichas genéricas, ajustar técnica e engrenar no Personal, Corrida ou Treino 30 Min.',
+    desc: 'Ideal para sair das fichas genéricas, ajustar técnica e engrenar no Personal, Corrida ou Emagrecimento.',
     itens: [
       'Avaliação física e anamnese individual',
-      'Treino sob medida (Personal, Corrida ou 30 Min) no app próprio',
+      'Treino sob medida (Personal, Corrida ou Emagrecimento) no app próprio',
       'Vídeos demonstrativos de cada exercício',
       'Ajuste mensal de periodização e suporte no WhatsApp',
     ],
@@ -21,7 +21,7 @@ const PLANOS = {
     desc: 'Equilíbrio ideal entre evolução visível, correção biomecânica por vídeo e progressão consistente.',
     itens: [
       'Avaliação física e treino sob medida no app próprio do Jonas',
-      'Periodização semestral por fases (força, definição, corrida ou 30 min)',
+      'Periodização semestral por fases (força, definição, corrida ou emagrecimento)',
       'Análise de execução por vídeo (biomecânica aplicada)',
       'Ajustes quinzenais + suporte direto no WhatsApp',
     ],
@@ -74,8 +74,8 @@ const params = new URLSearchParams(location.search);
 aplicaPlano((params.get('plano') || 'prata').toLowerCase());
 
 const modParam = (params.get('modalidade') || '').toLowerCase();
-if (modParam === '30min') {
-  const r = form?.querySelector('input[name="modalidade"][value*="30 Minutos"]');
+if (modParam === 'emagrecimento') {
+  const r = form?.querySelector('input[name="modalidade"][value*="Emagrecimento"]');
   if (r) r.checked = true;
 } else if (modParam === 'corrida') {
   const r = form?.querySelector('input[name="modalidade"][value*="Corrida"]');
@@ -91,6 +91,9 @@ if (objParam === 'corrida') {
   if (r) r.checked = true;
 } else if (objParam === 'feminino') {
   const r = form?.querySelector('input[name="objetivo"][value*="Feminino"]');
+  if (r) r.checked = true;
+} else if (objParam === 'emagrecimento') {
+  const r = form?.querySelector('input[name="objetivo"][value*="Emagrecimento"]');
   if (r) r.checked = true;
 }
 
