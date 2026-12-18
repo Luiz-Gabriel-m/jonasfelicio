@@ -104,7 +104,9 @@
   display: grid;
   gap: 10px;
   padding: calc(24 * var(--u)) calc(24 * var(--u));
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(12, 15, 20, 0.94) 68%);
+  background:
+    radial-gradient(240px circle at var(--gx, 50%) var(--gy, 0%), rgba(56, 212, 255, 0.16), transparent 70%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(12, 15, 20, 0.94) 68%);
   border: 1px solid var(--borda-sutil);
   border-left: 3px solid var(--acento);
   clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);

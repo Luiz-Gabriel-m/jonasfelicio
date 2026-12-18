@@ -1,4 +1,4 @@
-// PROJETO (Método): borda diagonal viva na rolagem e sanfona de 5 fotos (hover, foco, clique e toque).
+// PROJETO (Método): borda diagonal viva na rolagem + abertura em leque 3D das 5 lâminas da sanfona.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { REDUZIDO, CELULAR } from './ease.js';
@@ -32,13 +32,12 @@ export function projeto() {
   });
 
   if (!REDUZIDO) {
-    // borda superior inclinada respira com a entrada da seção na rolagem
     ScrollTrigger.create({
       trigger: secao,
       start: 'top bottom',
       end: 'top 20%',
       onUpdate: (st) => {
-        const max = CELULAR() ? 38 : 74;
+        const max = CELULAR() ? 38 : 76;
         const peVal = 14 + Math.sin(Math.PI * st.progress) * max;
         secao.style.setProperty('--pe', peVal.toFixed(1));
       },
@@ -46,20 +45,21 @@ export function projeto() {
 
     if (titulo) {
       gsap.from(titulo, {
-        y: 34,
-        opacity: 0,
-        duration: 0.78,
-        ease: 'kr-out',
-        clearProps: 'transform,opacity',
+        clipPath: 'inset(0 100% 0 0)',
+        duration: 0.9,
+        ease: 'kr-io',
+        clearProps: 'clipPath',
         scrollTrigger: { trigger: secao, start: 'top 84%', once: true },
       });
     }
 
     if (fotos.length) {
       gsap.from(fotos, {
-        y: 36,
+        scaleY: 0.82,
+        rotateY: CELULAR() ? 0 : 18,
+        transformOrigin: 'bottom center',
         opacity: 0,
-        duration: 0.72,
+        duration: 0.78,
         stagger: 0.08,
         ease: 'kr-out',
         clearProps: 'transform,opacity',
@@ -69,9 +69,9 @@ export function projeto() {
 
     if (pe) {
       gsap.from(pe, {
-        y: 22,
+        x: -28,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.68,
         ease: 'kr-out',
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: pe, start: 'top 92%', once: true },
