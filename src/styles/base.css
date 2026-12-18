@@ -84,42 +84,71 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* faixa contínua controlada por IntersectionObserver (.is-parada fora da tela) */
 
-/* haltere 3D que acompanha e interage com a rolagem (motion/haltere.js) */
-.haltere-guia {
+/* haltere 3D como mouse hover interativo (somente desktop, motion/haltere.js) */
+.haltere-cursor {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 12;
-  width: clamp(118px, calc(154 * var(--u)), 168px);
+  z-index: 950;
+  width: 48px;
+  margin-left: -24px;
+  margin-top: -15px;
   pointer-events: none;
-  perspective: 900px;
+  opacity: 0;
   will-change: transform, opacity;
+  transition: opacity 0.25s var(--curva);
 }
-.haltere-guia__palco {
+
+.haltere-cursor.is-visivel {
+  opacity: 0.94;
+}
+
+.haltere-cursor__palco {
   position: relative;
-  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
   will-change: transform;
 }
-.haltere-guia__palco::before {
+
+.haltere-cursor__palco::before {
   content: '';
   position: absolute;
-  inset: -14%;
+  inset: -42%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 212, 255, 0.24) 0%, rgba(9, 133, 192, 0.08) 46%, transparent 72%);
-  pointer-events: none;
+  background: radial-gradient(circle, rgba(56, 212, 255, 0.36) 0%, rgba(9, 133, 192, 0.12) 48%, transparent 72%);
+  opacity: 0.35;
+  transform: scale(0.75);
+  transition: opacity 0.28s var(--curva), transform 0.28s var(--curva);
 }
-.haltere-guia__img {
+
+.haltere-cursor__img {
   position: relative;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(26, 163, 232, 0.22));
-  will-change: transform;
+  transform: scale(1);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
+  transition: transform 0.28s var(--curva), filter 0.28s var(--curva);
 }
-@media (max-width: 760px) {
-  .haltere-guia { width: 88px; }
+
+.haltere-cursor.is-hover .haltere-cursor__palco::before {
+  opacity: 1;
+  transform: scale(1.22);
 }
-html.abertura .haltere-guia,
-html.menu-aberto .haltere-guia {
+
+.haltere-cursor.is-hover .haltere-cursor__img {
+  transform: scale(1.32);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 14px rgba(56, 212, 255, 0.7));
+}
+
+.haltere-cursor.is-clique .haltere-cursor__img {
+  transform: scale(0.86);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .haltere-cursor { display: none !important; }
+}
+
+html.abertura .haltere-cursor {
   opacity: 0 !important;
 }
 

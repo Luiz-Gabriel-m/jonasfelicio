@@ -1,22 +1,39 @@
-// HALTERE 3D INTERATIVO NA ROLAGEM: acompanha o visitante por toda a página em curva S suave,
-// gira em 3D conforme o scroll, reage à velocidade da rolagem e flutua sutilmente quando parado.
+// HALTERE 3D COMO MOUSE HOVER (somente mouse/desktop): segue o ponteiro com física suave,
+// inclina com a velocidade do mouse, acende brilho ciano e cresce ao passar sobre botões, cards e controles.
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { REDUZIDO, CELULAR, clamp } from './ease.js';
+import { REDUZIDO, TOQUE, clamp } from './ease.js';
+
+const INTERATIVO = [
+  'a',
+  'button',
+  'input',
+  'label',
+  '.botao',
+  '.plano',
+  '.modalidade',
+  '.app-card',
+  '.sanfona__foto',
+  '.comparador',
+  '.app-ui__item-main',
+  '.app-ui__pill',
+  '.app-ui__vid',
+  '.app-ui__nav-btn',
+].join(', ');
 
 export function criarHaltere() {
-  if (REDUZIDO) return null;
-  if (document.querySelector('.haltere-guia')) return null;
+  if (REDUZIDO || TOQUE) return null;
+  if (matchMedia('(pointer: coarse)').matches) return null;
+  if (document.querySelector('.haltere-cursor')) return null;
 
   const wrap = document.createElement('div');
-  wrap.className = 'haltere-guia';
+  wrap.className = 'haltere-cursor';
   wrap.setAttribute('aria-hidden', 'true');
 
   const palco = document.createElement('div');
-  palco.className = 'haltere-guia__palco';
+  palco.className = 'haltere-cursor__palco';
 
   const img = document.createElement('img');
-  img.className = 'haltere-guia__img';
+  img.className = 'haltere-cursor__img';
   img.src = './img/obj-haltere.webp';
   img.alt = '';
   img.width = 967;
@@ -26,87 +43,71 @@ export function criarHaltere() {
   wrap.append(palco);
   document.body.append(wrap);
 
-  const mob = CELULAR();
-  const baseOp = mob ? 0.54 : 0.88;
+  let visivel = false;
+  let hover = false;
+  let clicando = false;
+  let ax = innerWidth * 0.5;
+  let ay = innerHeight * 0.5;
+  let x = ax;
+  let y = ay;
+  let tilt = -18;
+  let giroHover = 0;
 
-  // flutuação contínua suave no filho interno para não brigar com o scroll do pai
-  gsap.to(img, {
-    y: mob ? -6 : -10,
-    rotation: 3.5,
-    duration: 2.6,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut',
-  });
-
-  // posição inicial sutil na dobra inferior-direita da Hero
-  gsap.set(wrap, {
-    xPercent: -50,
-    yPercent: -50,
-    x: () => (CELULAR() ? innerWidth * 0.88 : innerWidth * 0.54),
-    y: () => (CELULAR() ? innerHeight * 0.88 : innerHeight * 0.84),
-    rotation: -18,
-    scale: mob ? 0.68 : 0.82,
-    opacity: baseOp,
-  });
-
-  // coreografia fluida na margem direita (nunca cruza por cima de títulos ou cards, mas gira 360° e dança com o scroll)
-  const pontos = mob
-    ? [
-        { x: 0.91, y: 0.28, r: 42, s: 0.68, o: baseOp },
-        { x: 0.9, y: 0.72, r: 128, s: 0.64, o: baseOp },
-        { x: 0.92, y: 0.34, r: 210, s: 0.68, o: baseOp },
-        { x: 0.9, y: 0.76, r: 295, s: 0.64, o: baseOp },
-        { x: 0.91, y: 0.32, r: 375, s: 0.66, o: baseOp },
-        { x: 0.9, y: 0.74, r: 450, s: 0.62, o: baseOp },
-        { x: 0.88, y: 0.86, r: 500, s: 0.38, o: 0 },
-      ]
-    : [
-        { x: 0.948, y: 0.3, r: 45, s: 0.9, o: baseOp },
-        { x: 0.955, y: 0.72, r: 135, s: 0.84, o: baseOp },
-        { x: 0.945, y: 0.28, r: 225, s: 0.9, o: baseOp },
-        { x: 0.955, y: 0.74, r: 315, s: 0.84, o: baseOp },
-        { x: 0.945, y: 0.3, r: 405, s: 0.88, o: baseOp },
-        { x: 0.955, y: 0.72, r: 495, s: 0.84, o: baseOp },
-        { x: 0.95, y: 0.88, r: 540, s: 0.4, o: 0 },
-      ];
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: document.documentElement,
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 0.75,
-      invalidateOnRefresh: true,
-    },
-  });
-
-  pontos.forEach((p) => {
-    tl.to(wrap, {
-      x: () => innerWidth * p.x,
-      y: () => innerHeight * p.y,
-      rotation: p.r,
-      scale: p.s,
-      opacity: p.o,
-      ease: 'sine.inOut',
-      duration: 1,
-    });
-  });
-
-  // reação física à velocidade da rolagem (inclina o haltere conforme a aceleração)
-  let alvoTilt = 0;
-  let tilt = 0;
-  let ultimoY = scrollY;
-  const tick = () => {
-    const dy = scrollY - ultimoY;
-    ultimoY = scrollY;
-    alvoTilt = clamp(dy * 0.45, -24, 24);
-    tilt += (alvoTilt - tilt) * 0.12;
-    if (Math.abs(tilt) > 0.05) {
-      palco.style.transform = `rotate(${tilt.toFixed(2)}deg) rotateY(${(tilt * 0.9).toFixed(2)}deg)`;
-    }
+  const mostra = (on) => {
+    if (visivel === on) return;
+    visivel = on;
+    wrap.classList.toggle('is-visivel', on);
   };
-  gsap.ticker.add(tick);
 
-  return { wrap, tl };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    ax = e.clientX;
+    ay = e.clientY;
+    if (!visivel) {
+      x = ax;
+      y = ay;
+      mostra(true);
+    }
+    const alvo = e.target instanceof Element ? e.target.closest(INTERATIVO) : null;
+    const emHover = Boolean(alvo);
+    if (emHover !== hover) {
+      hover = emHover;
+      wrap.classList.toggle('is-hover', hover);
+    }
+  }, { passive: true });
+
+  addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    clicando = true;
+    wrap.classList.add('is-clique');
+  }, { passive: true });
+
+  addEventListener('pointerup', () => {
+    clicando = false;
+    wrap.classList.remove('is-clique');
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => mostra(false));
+  addEventListener('blur', () => mostra(false));
+
+  // loop 60/120fps suave com reação física à velocidade e rotação no hover
+  const tick = () => {
+    if (!visivel) return;
+    const dx = ax - x;
+    const dy = ay - y;
+    x += dx * 0.16;
+    y += dy * 0.16;
+
+    const alvoTilt = clamp(-16 + dx * 0.55, -42, 22);
+    tilt += (alvoTilt - tilt) * 0.14;
+    const alvoHoverGiro = hover ? 26 : 0;
+    giroHover += (alvoHoverGiro - giroHover) * 0.14;
+    const rot = tilt + giroHover + (clicando ? -14 : 0);
+
+    wrap.style.transform = `translate3d(${(x + 20).toFixed(1)}px, ${(y + 20).toFixed(1)}px, 0)`;
+    palco.style.transform = `rotate(${rot.toFixed(2)}deg)`;
+  };
+
+  gsap.ticker.add(tick);
+  return { wrap };
 }
