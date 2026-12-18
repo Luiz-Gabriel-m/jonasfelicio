@@ -17,9 +17,7 @@ export function criarHero() {
     hero.querySelector('.hero-direta__tag'),
     hero.querySelector('.hero-direta__titulo'),
     hero.querySelector('.hero-direta__lead'),
-    hero.querySelector('.hero-direta__stats'),
     hero.querySelector('.hero-direta__acoes'),
-    hero.querySelector('.hero-direta__especialidades'),
   ].filter(Boolean);
 
   const temAbre = document.documentElement.classList.contains('abertura');

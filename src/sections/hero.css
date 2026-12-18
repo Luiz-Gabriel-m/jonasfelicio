@@ -55,7 +55,7 @@
   align-self: center;
   display: grid;
   justify-items: start;
-  gap: calc(18 * var(--u));
+  gap: calc(24 * var(--u));
   padding-bottom: calc(44 * var(--u));
 }
 
@@ -83,8 +83,8 @@
 .hero-direta__titulo {
   display: grid;
   font-weight: 900;
-  font-size: clamp(64px, calc(108 * var(--u)), 122px);
-  line-height: 0.86;
+  font-size: clamp(66px, calc(108 * var(--u)), 116px);
+  line-height: 0.85;
   letter-spacing: 0.005em;
   color: var(--papel-claro);
   white-space: nowrap;
@@ -95,8 +95,8 @@
 }
 
 .hero-direta__lead {
-  max-width: 48ch;
-  font-size: max(15.5px, calc(17.5 * var(--u)));
+  max-width: 40ch;
+  font-size: max(16px, calc(18.5 * var(--u)));
   line-height: 1.54;
   color: var(--tinta);
 }
@@ -106,49 +106,17 @@
   font-weight: 800;
 }
 
-.hero-direta__stats {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: calc(34 * var(--u));
-  margin: calc(4 * var(--u)) 0 0;
-  padding: calc(16 * var(--u)) 0;
-  border-top: 1px solid var(--borda-sutil);
-  border-bottom: 1px solid var(--borda-sutil);
-}
-
-.hero-direta__stats dt {
-  font-size: max(28px, calc(38 * var(--u)));
-  line-height: 0.92;
-  color: var(--papel-claro);
-  white-space: nowrap;
-}
-
-.hero-direta__stats dt small {
-  font-size: 0.62em;
-  margin-left: 2px;
-  color: var(--acento-no-escuro);
-}
-
-.hero-direta__stats dd {
-  margin: 5px 0 0;
-  font-family: var(--mono);
-  font-size: max(9.5px, calc(10 * var(--u)));
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
 .hero-direta__acoes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  margin-top: calc(4 * var(--u));
+  margin-top: calc(8 * var(--u));
 }
 
 .hero-direta__cta {
-  height: 54px;
-  padding: 0 34px;
+  height: 56px;
+  padding: 0 36px;
   font-size: 14px;
   letter-spacing: 0.06em;
 }
@@ -158,24 +126,11 @@
   --b-cor: var(--papel-claro);
   --b-enche: var(--acento);
   --b-cor-2: var(--acento-tinta);
-  height: 54px;
-  padding: 0 28px;
+  height: 56px;
+  padding: 0 30px;
   font-size: 13.5px;
   letter-spacing: 0.05em;
   border: 1px solid rgba(211, 212, 214, 0.28);
-}
-
-.hero-direta__especialidades {
-  font-family: var(--mono);
-  font-size: max(10.5px, calc(11 * var(--u)));
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-.hero-direta__especialidades span {
-  color: var(--acento-no-escuro);
-  margin: 0 4px;
 }
 
 /* coluna direita: retrato real do Jonas em moldura chanfrada escura + assinatura elétrica */
@@ -231,19 +186,6 @@
   object-fit: cover;
   object-position: center 20%;
   display: block;
-}
-
-.hero-direta__quadro-selo {
-  position: absolute;
-  left: 18px;
-  bottom: 16px;
-  z-index: 2;
-  font-family: var(--mono);
-  font-size: max(9.5px, calc(10 * var(--u)));
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--papel-claro);
 }
 
 .hero-direta__rubrica {

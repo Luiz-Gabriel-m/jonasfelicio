@@ -31,16 +31,8 @@
     padding-bottom: 0;
   }
   .hero-direta__tag { font-size: 10px; letter-spacing: 0.12em; }
-  .hero-direta__titulo { font-size: clamp(38px, 11.4vw, 52px); line-height: 0.88; white-space: nowrap; }
+  .hero-direta__titulo { font-size: clamp(42px, 12.2vw, 56px); line-height: 0.88; white-space: nowrap; }
   .hero-direta__lead { font-size: 15px; line-height: 1.5; }
-  .hero-direta__stats {
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding: 14px 0;
-  }
-  .hero-direta__stats dt { font-size: clamp(22px, 6.8vw, 28px); }
-  .hero-direta__stats dd { font-size: 9px; letter-spacing: 0.06em; }
   .hero-direta__acoes {
     width: 100%;
     display: grid;
@@ -54,8 +46,7 @@
     padding: 0 14px;
     font-size: 12.5px;
   }
-  .hero-direta__especialidades { font-size: 10px; line-height: 1.55; }
-  .hero-direta__retrato { padding-bottom: 34px; margin-top: 8px; }
+  .hero-direta__retrato { padding-bottom: 34px; margin-top: 6px; }
   .hero-direta__quadro { width: min(100%, 330px); }
   .hero-direta__rubrica { right: 4px; bottom: 18px; width: 108px; }
 
@@ -176,8 +167,6 @@
 @media (min-width: 761px) and (max-width: 1080px) {
   .hero-direta__dentro { gap: 28px; padding-top: 92px; }
   .hero-direta__titulo { font-size: clamp(54px, 7.6vw, 86px); white-space: nowrap; }
-  .hero-direta__stats { gap: 20px; }
-  .hero-direta__stats dt { font-size: clamp(24px, 3.2vw, 32px); }
   .sobre__dentro { gap: clamp(28px, 4vw, 48px); padding: 80px var(--m); }
   .sobre__titulo { font-size: clamp(60px, 7.8vw, 90px); }
   .sobre__cursos { grid-template-columns: 1fr; }
