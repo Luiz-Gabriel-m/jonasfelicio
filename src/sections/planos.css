@@ -55,33 +55,68 @@
   color: var(--giz-2);
 }
 
-/* BLOCO 1: MODALIDADES EM TÓPICOS (Personal, Corrida e Treino de 30 Minutos) */
-.modalidades {
+/* BARRA DE MODALIDADE DIRETA (Personal, Treino Feminino, Corrida, Emagrecimento) */
+.planos__barra-modo {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(24 * var(--u));
-  margin-top: calc(42 * var(--u));
-}
-
-.modalidade {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: calc(20 * var(--u));
-  padding: calc(30 * var(--u)) calc(26 * var(--u));
-  background:
-    radial-gradient(280px circle at var(--gx, 50%) var(--gy, -20%), rgba(56, 212, 255, 0.14), transparent 72%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(11, 14, 20, 0.96) 62%);
+  gap: calc(14 * var(--u));
+  margin-top: calc(34 * var(--u));
+  padding: calc(20 * var(--u)) calc(24 * var(--u));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(10, 14, 22, 0.92));
   border: 1px solid var(--borda-sutil);
-  border-top: 3px solid var(--acento-logo);
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-  transition: transform 0.35s var(--curva), border-color 0.35s var(--curva), box-shadow 0.35s var(--curva);
+  border-left: 3px solid var(--acento-no-escuro);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
 }
 
-.modalidade::after,
+.planos__modo-label {
+  font-family: var(--mono);
+  font-size: max(10px, calc(10.5 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acento-no-escuro);
+}
+
+.planos__modos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.planos__modo {
+  padding: 10px 18px;
+  font-family: var(--mono);
+  font-size: max(11px, calc(11.5 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--giz-2);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--borda-sutil);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  transition: background-color 0.18s var(--curva), color 0.18s var(--curva), border-color 0.18s var(--curva);
+}
+
+.planos__modo.is-ativo {
+  background-color: var(--acento-no-escuro);
+  border-color: var(--acento-no-escuro);
+  color: var(--acento-tinta);
+}
+
+@media (hover: hover) {
+  html:not(.rolando) .planos__modo:not(.is-ativo):hover {
+    color: var(--papel-claro);
+    border-color: rgba(56, 212, 255, 0.48);
+    background: rgba(56, 212, 255, 0.1);
+  }
+}
+
+.planos__modo-resumo {
+  font-size: max(13.5px, calc(14.5 * var(--u)));
+  line-height: 1.5;
+  color: var(--giz-2);
+  max-width: 72ch;
+}
+
 .plano::after {
   content: '';
   position: absolute;
@@ -92,168 +127,11 @@
   transition: transform 0.85s var(--curva);
 }
 
-.modalidade--destaque {
-  border-color: rgba(26, 163, 232, 0.42);
-  border-top-color: var(--acento);
-  background: linear-gradient(160deg, rgba(9, 133, 192, 0.14) 0%, rgba(10, 16, 24, 0.97) 58%);
-}
-
-.modalidade--express {
-  border-color: rgba(56, 212, 255, 0.42);
-  border-top-color: var(--brilho);
-  background: linear-gradient(160deg, rgba(56, 212, 255, 0.12) 0%, rgba(10, 16, 24, 0.97) 58%);
-}
-
-@media (hover: hover) {
-  html:not(.rolando) .modalidade:hover {
-    transform: translateY(-6px);
-    border-color: var(--brilho);
-    box-shadow: 0 26px 60px rgba(9, 133, 192, 0.24);
-  }
-  html:not(.rolando) .modalidade:hover::after {
-    transform: translateX(65%);
-  }
-}
-
-.modalidade__cabeca {
-  display: grid;
-  gap: 10px;
-}
-
-.modalidade__meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.modalidade__num {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border: 1px solid rgba(56, 212, 255, 0.45);
-  color: var(--acento-no-escuro);
-}
-
-.modalidade__tag {
-  font-family: var(--mono);
-  font-size: max(10px, calc(10.5 * var(--u)));
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--acento-no-escuro);
-}
-
-.modalidade__titulo {
-  font-size: max(36px, calc(46 * var(--u)));
-  line-height: 0.9;
-  color: var(--papel-claro);
-}
-
-.modalidade__resumo {
-  font-size: max(13.5px, calc(14.5 * var(--u)));
-  line-height: 1.48;
-  color: var(--giz-2);
-}
-
-.modalidade__topicos {
-  display: grid;
-  gap: 12px;
-  padding: 18px 0;
-  border-top: 1px solid var(--borda-sutil);
-  border-bottom: 1px solid var(--borda-sutil);
-}
-
-.modalidade__topicos li {
-  position: relative;
-  padding-left: 18px;
-  font-size: max(13.5px, calc(14.2 * var(--u)));
-  line-height: 1.46;
-  color: var(--giz-2);
-}
-
-.modalidade__topicos li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.52em;
-  width: 8px;
-  height: 3.5px;
-  background: var(--acento-no-escuro);
-  transform: skewX(-28deg);
-}
-
-.modalidade__topicos strong {
-  color: var(--papel-claro);
-  font-weight: 800;
-}
-
-.modalidade__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--acento-no-escuro);
-  transition: transform 0.25s var(--curva), color 0.25s var(--curva);
-}
-
-@media (hover: hover) {
-  html:not(.rolando) .modalidade__link:hover {
-    color: var(--papel-claro);
-    transform: translateX(4px);
-  }
-}
-
-/* BLOCO 2: SUBBLOCO DE CICLOS (Bronze, Prata, Ouro) */
-.planos__subbloco {
-  margin-top: calc(64 * var(--u));
-  padding-top: calc(48 * var(--u));
-  border-top: 1px solid var(--borda-sutil);
-}
-
-.planos__subbloco-topo {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 32px;
-  flex-wrap: wrap;
-}
-
-.planos__subbloco-tag {
-  display: block;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--acento-no-escuro);
-}
-
-.planos__subbloco-titulo {
-  margin-top: 8px;
-  font-size: clamp(38px, calc(58 * var(--u)), 64px);
-  line-height: 0.9;
-  color: var(--papel-claro);
-}
-
-.planos__subbloco-nota {
-  font-size: max(14px, calc(15 * var(--u)));
-  color: var(--giz-2);
-}
-
-.planos__subbloco-nota strong {
-  color: var(--papel-claro);
-}
-
 /* barra de abas metálica */
 .planos__abas {
   display: inline-flex;
   gap: 6px;
-  margin-top: calc(28 * var(--u));
+  margin-top: calc(24 * var(--u));
   padding: 6px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);

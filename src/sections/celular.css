@@ -175,20 +175,18 @@
   .app-sec__acoes { width: 100%; }
   .app-sec__cta { width: 100%; max-width: 360px; height: 52px; padding: 0 20px; font-size: 13px; }
 
-  /* PLANOS E MODALIDADES NO CELULAR */
+  /* PLANOS NO CELULAR */
   .planos { margin: -1px 0 -1px; }
-  .planos__dentro { padding: 84px var(--m) 82px; }
+  .planos__dentro { padding: 76px var(--m) 78px; }
   .planos__titulo { font-size: clamp(48px, 14vw, 58px); }
-  .modalidades { grid-template-columns: 1fr; gap: 18px; margin-top: 26px; }
-  .modalidade { padding: 24px 20px; gap: 16px; }
-  .modalidade__titulo { font-size: 34px; }
-  .planos__subbloco { margin-top: 44px; padding-top: 36px; }
-  .planos__subbloco-titulo { font-size: clamp(32px, 10vw, 42px); }
-  .planos__abas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: 22px; }
+  .planos__barra-modo { margin-top: 22px; padding: 16px; gap: 10px; }
+  .planos__modos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .planos__modo { padding: 10px 8px; font-size: 10px; letter-spacing: 0.07em; text-align: center; }
+  .planos__abas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: 18px; }
   .planos__aba { flex-direction: column; align-items: center; gap: 3px; padding: 11px 6px; text-align: center; }
   .planos__aba-nome { font-size: 20px; }
   .planos__aba-ciclo { font-size: 9px; letter-spacing: 0.08em; }
-  .planos__grade { grid-template-columns: 1fr; margin-top: 20px; }
+  .planos__grade { grid-template-columns: 1fr; margin-top: 18px; }
   .plano { display: none; padding: 48px 22px 26px; }
   .plano.is-ativo { display: flex; transform: none; }
   .plano__faixa { top: 14px; right: 24px; font-size: 9px; padding: 4px 10px; }

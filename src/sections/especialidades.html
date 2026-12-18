@@ -3,14 +3,25 @@
   <div class="grao"></div>
   <div class="esp__dentro">
     <figure class="esp__midia">
-      <div class="esp__quadro esp__quadro--animado" data-seq="feminino">
+      <div class="esp__quadro esp__quadro--animado" data-vid-box="feminino">
         <div class="esp__camadas">
-          <img class="esp__foto esp__frame is-visivel" data-frame="0" src="./img/esp-feminino-1.webp" alt="Aluna na posição inicial ereta do agachamento búlgaro com halteres" width="900" height="1200">
-          <img class="esp__foto esp__frame" data-frame="1" src="./img/esp-feminino.webp" alt="Aluna executando a descida controlada do agachamento búlgaro com postura firme" width="840" height="1120" loading="lazy">
-          <img class="esp__foto esp__frame" data-frame="2" src="./img/esp-feminino-3.webp" alt="Aluna no ponto de maior amplitude do agachamento búlgaro com foco em glúteos" width="900" height="1200" loading="lazy">
+          <video
+            class="esp__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="./img/esp-feminino-poster.webp"
+            width="600"
+            height="800"
+            aria-label="Aluna executando treino de pernas e glúteos com halteres em estúdio"
+          >
+            <source src="./video/esp-feminino.mp4" type="video/mp4">
+          </video>
         </div>
 
-        <button class="esp__toggle" type="button" aria-label="Pausar animação do treino feminino" aria-pressed="false">
+        <button class="esp__toggle" type="button" aria-label="Pausar vídeo do treino feminino" aria-pressed="false">
           <span class="esp__toggle-ico" aria-hidden="true">❚❚</span>
         </button>
 
@@ -18,9 +29,9 @@
           <div class="esp__hud-linha">
             <span class="esp__hud-fase">
               <i class="esp__hud-ponto"></i>
-              <strong data-hud-fase>Controle · Topo</strong>
+              <strong>Execução Controlada</strong>
             </span>
-            <span class="esp__hud-dado">Cadência 3·1·1 · <b data-hud-rep>REP 01</b></span>
+            <span class="esp__hud-dado">Glúteos · Pernas · Cadência</span>
           </div>
           <div class="esp__hud-trilha">
             <span class="esp__hud-progresso" data-hud-barra></span>
@@ -59,7 +70,7 @@
         </li>
       </ol>
 
-      <a class="botao botao--escuro esp__cta" href="./avaliacao.html?plano=prata&amp;objetivo=feminino">Quero começar no Treino Feminino</a>
+      <a class="botao botao--escuro esp__cta" href="./avaliacao.html?plano=prata&amp;modalidade=personal&amp;objetivo=feminino">Quero começar no Treino Feminino</a>
     </div>
   </div>
 </section>
@@ -98,21 +109,29 @@
         </li>
       </ol>
 
-      <a class="botao botao--brilho esp__cta" href="./avaliacao.html?plano=prata&amp;objetivo=corrida">Quero evoluir na Corrida</a>
+      <a class="botao botao--brilho esp__cta" href="./avaliacao.html?plano=prata&amp;modalidade=corrida&amp;objetivo=corrida">Quero evoluir na Corrida</a>
     </div>
 
     <figure class="esp__midia esp__midia--corrida">
-      <div class="esp__quadro esp__quadro--escuro esp__quadro--animado" data-seq="corrida">
+      <div class="esp__quadro esp__quadro--escuro esp__quadro--animado" data-vid-box="corrida">
         <div class="esp__camadas">
-          <img class="esp__foto esp__frame is-visivel" data-frame="0" src="./img/esp-corrida.webp" alt="Corredor em fase aérea da passada ao amanhecer em pista urbana de concreto" width="840" height="1120">
-          <img class="esp__foto esp__frame" data-frame="1" src="./img/esp-corrida-2.webp" alt="Corredor em fase de contato e impulsão firme no concreto ao amanhecer" width="840" height="1120" loading="lazy">
+          <video
+            class="esp__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="./img/esp-corrida-poster.webp"
+            width="600"
+            height="800"
+            aria-label="Atleta em corrida contínua em câmera lenta sob passarela urbana ao amanhecer"
+          >
+            <source src="./video/esp-corrida.mp4" type="video/mp4">
+          </video>
         </div>
 
-        <div class="esp__velocidade" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-
-        <button class="esp__toggle" type="button" aria-label="Pausar animação da corrida" aria-pressed="false">
+        <button class="esp__toggle" type="button" aria-label="Pausar vídeo da corrida" aria-pressed="false">
           <span class="esp__toggle-ico" aria-hidden="true">❚❚</span>
         </button>
 
@@ -120,10 +139,10 @@
           <div class="esp__hud-linha">
             <span class="esp__hud-fase">
               <i class="esp__hud-ponto"></i>
-              <strong data-hud-fase>Voo · Impulsão</strong>
+              <strong>Passada &amp; Ritmo</strong>
             </span>
             <span class="esp__hud-dado">
-              178 SPM
+              Força + Pace
               <span class="esp__cadencia"><i></i><i></i><i></i><i></i><i></i></span>
             </span>
           </div>

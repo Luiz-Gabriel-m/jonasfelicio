@@ -497,22 +497,18 @@ export function revelar() {
     }
   }
 
-  /* 06. PLANOS & MODALIDADES — placas 3D + abertura em LEQUE de cartas a partir do centro */
+  /* 06. PLANOS — barra de modalidade + abertura em LEQUE de cartas a partir do centro */
   const planos = document.querySelector('#planos');
   if (planos) {
-    const mods = [...planos.querySelectorAll('.modalidade')];
-    if (mods.length) {
-      gsap.from(mods, {
-        y: 58,
-        rotateX: mob ? 0 : 12,
-        scale: 0.94,
+    const barraModo = planos.querySelector('.planos__barra-modo');
+    if (barraModo) {
+      gsap.from(barraModo, {
+        y: 34,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
+        duration: 0.78,
         ease: 'kr-out',
-        onStart: () => semTransicao(mods),
-        clearProps: 'transform,opacity,transition',
-        scrollTrigger: { trigger: planos.querySelector('.modalidades'), start: 'top 86%', once: true },
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: barraModo, start: 'top 88%', once: true },
       });
     }
 
@@ -543,7 +539,7 @@ export function revelar() {
   /* 07. MICRO-EFEITOS DE LUZ & MAGNETISMO (somente mouse/desktop) */
   if (!TOQUE) {
     // Spotlight ciano seguindo o cursor dentro dos cards escuros
-    document.querySelectorAll('.modalidade, .plano, .app-card, .sobre__cursos li').forEach((card) => {
+    document.querySelectorAll('.plano, .app-card, .sobre__cursos li').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         const r = card.getBoundingClientRect();
