@@ -113,13 +113,20 @@
   .frase__sub { margin-top: 24px; font-size: 14px; }
 
   /* SOBRE MIM NO CELULAR */
-  .sobre__dentro { grid-template-columns: 1fr; gap: 30px; padding: 66px var(--m) 70px; }
-  .sobre__perfil { position: static; gap: 18px; }
+  .sobre__eco { font-size: 120px; right: -8px; top: 14px; }
+  .sobre__dentro { grid-template-columns: 1fr; gap: 28px; padding: 66px var(--m) 70px; }
+  .sobre__perfil { position: static; gap: 16px; }
   .sobre__quadro { max-width: 340px; width: 100%; margin-inline: auto; }
+  .sobre__selo-foto { left: 12px; right: 12px; bottom: 10px; }
+  .sobre__selo-txt { font-size: 9px; padding: 5px 8px; }
+  .sobre__rubrica { width: 72px; }
   .sobre__numeros dt { font-size: clamp(24px, 7.6vw, 32px); }
   .sobre__titulo { font-size: clamp(50px, 15vw, 66px); }
-  .sobre__lema { font-size: clamp(24px, 7.4vw, 32px); }
-  .sobre__cursos { grid-template-columns: 1fr; }
+  .sobre__lema { padding: 14px 16px; }
+  .sobre__lema-frase { font-size: clamp(26px, 8vw, 34px); }
+  .sobre__filtros { width: 100%; gap: 6px; }
+  .sobre__filtro { padding: 7px 10px; font-size: 9.5px; }
+  .sobre__cursos { grid-template-columns: 1fr; gap: 10px; }
   .sobre__cta { width: 100%; }
 
   /* TREINO FEMININO E CORRIDA NO CELULAR */
@@ -129,7 +136,11 @@
   .esp--corrida .esp__dentro { grid-template-columns: 1fr; gap: 28px; padding: 72px var(--m) 68px; }
   .esp__dentro--invertido .esp__midia { order: -1; }
   .esp__titulo { font-size: clamp(52px, 15.5vw, 66px); }
-  .esp__tenis { left: auto; right: -6px; bottom: 46px; width: 134px; }
+  .esp__tenis { left: auto; right: -8px; bottom: 52px; width: 126px; }
+  .esp__hud { left: 12px; right: 12px; bottom: 12px; }
+  .esp__hud--corrida { top: 11px; left: 50px; right: 32px; bottom: auto; }
+  .esp__hud-linha { font-size: 9px; letter-spacing: 0.08em; }
+  .esp__toggle { top: 10px; left: 10px; width: 32px; height: 32px; }
   .esp__selo--claro { text-align: left; }
   .esp__pilares li { grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; }
   .esp__cta { width: 100%; }

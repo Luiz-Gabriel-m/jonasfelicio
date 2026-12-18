@@ -11,6 +11,44 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { REDUZIDO, TOQUE, CELULAR, clamp } from './ease.js';
 
 export function revelar() {
+  // Filtros interativos das 8 especializações em #sobre (funcionam mesmo com movimento reduzido)
+  const sobreSec = document.querySelector('#sobre');
+  if (sobreSec) {
+    const botoesFiltro = [...sobreSec.querySelectorAll('.sobre__filtro')];
+    const itensCurso = [...sobreSec.querySelectorAll('.sobre__cursos li')];
+    const rubricaSobre = sobreSec.querySelector('.sobre__rubrica');
+    if (REDUZIDO && rubricaSobre) {
+      rubricaSobre.style.setProperty('--t1', '0');
+      rubricaSobre.style.setProperty('--t2', '0');
+    }
+    if (botoesFiltro.length && itensCurso.length) {
+      botoesFiltro.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filtro || 'todas';
+          botoesFiltro.forEach((b) => {
+            const ativo = b === btn;
+            b.classList.toggle('is-ativo', ativo);
+            b.setAttribute('aria-selected', ativo ? 'true' : 'false');
+          });
+          const visiveis = [];
+          itensCurso.forEach((li) => {
+            const mostra = cat === 'todas' || li.dataset.cat === cat;
+            li.hidden = !mostra;
+            if (mostra) visiveis.push(li);
+          });
+          if (!REDUZIDO && visiveis.length) {
+            gsap.fromTo(
+              visiveis,
+              { y: 12, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.36, stagger: 0.04, ease: 'kr-out', clearProps: 'transform,opacity' },
+            );
+          }
+          ScrollTrigger.refresh();
+        });
+      });
+    }
+  }
+
   if (REDUZIDO) return;
   const mob = CELULAR();
 
@@ -99,23 +137,69 @@ export function revelar() {
     }
   }
 
-  /* 02. SOBRE MIM — revelação vertical na foto + contadores + lema com skew + zíper nos 8 cursos */
+  /* 02. SOBRE MIM — revelação vertical na foto + assinatura + barra 60→72 kg + contadores + lema com skew + zíper nos 8 cursos */
   const sobre = document.querySelector('#sobre');
   if (sobre) {
+    const eco = sobre.querySelector('.sobre__eco');
     const quadro = sobre.querySelector('.sobre__quadro');
     const foto = sobre.querySelector('.sobre__foto');
+    const rubrica = sobre.querySelector('.sobre__rubrica');
+    const barraEvo = sobre.querySelector('.sobre__evolucao-enche');
     const nums = sobre.querySelectorAll('.sobre__numeros dt');
     const lema = sobre.querySelector('.sobre__lema');
     const cursos = [...sobre.querySelectorAll('.sobre__cursos li')];
 
+    if (eco && !mob) {
+      gsap.fromTo(
+        eco,
+        { yPercent: -10 },
+        {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: { trigger: sobre, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+        },
+      );
+    }
+
     if (quadro) {
-      gsap.from(quadro, {
-        clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)',
-        duration: 1.05,
-        ease: 'kr-io',
-        clearProps: 'clipPath',
-        scrollTrigger: { trigger: quadro, start: 'top 86%', once: true },
+      gsap.fromTo(
+        quadro,
+        { y: 28, scale: 0.96, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.9,
+          ease: 'kr-out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: quadro, start: 'top 88%', once: true },
+        },
+      );
+    }
+    if (rubrica) {
+      ScrollTrigger.create({
+        trigger: quadro || sobre,
+        start: 'top 76%',
+        once: true,
+        onEnter: () => {
+          gsap.timeline({ delay: 0.25 })
+            .to(rubrica, { '--t1': 0, duration: 0.9, ease: 'power2.inOut' })
+            .to(rubrica, { '--t2': 0, duration: 0.42, ease: 'power2.out' }, '-=0.14');
+        },
       });
+    }
+    if (barraEvo) {
+      gsap.fromTo(
+        barraEvo,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 1.25,
+          ease: 'kr-io',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: barraEvo, start: 'top 90%', once: true },
+        },
+      );
     }
     if (foto && quadro) {
       gsap.fromTo(
@@ -189,18 +273,25 @@ export function revelar() {
   const fem = document.querySelector('#treino-feminino');
   if (fem) {
     const quadro = fem.querySelector('.esp__quadro');
-    const foto = fem.querySelector('.esp__foto');
+    const camadas = fem.querySelector('.esp__camadas') || fem.querySelector('.esp__foto');
     const titulo = fem.querySelector('.esp__titulo');
     const pilares = [...fem.querySelectorAll('.esp__pilares li')];
 
     if (quadro) {
-      gsap.from(quadro, {
-        clipPath: 'inset(0 100% 0 0)',
-        duration: 1.0,
-        ease: 'kr-io',
-        clearProps: 'clipPath',
-        scrollTrigger: { trigger: quadro, start: 'top 85%', once: true },
-      });
+      gsap.fromTo(
+        quadro,
+        { x: mob ? 0 : -34, y: mob ? 22 : 0, scale: 0.96, opacity: 0 },
+        {
+          x: 0,
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'kr-out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: quadro, start: 'top 90%', once: true },
+        },
+      );
       if (!mob) {
         gsap.fromTo(
           quadro,
@@ -213,13 +304,13 @@ export function revelar() {
         );
       }
     }
-    if (foto && quadro) {
+    if (camadas && quadro) {
       gsap.fromTo(
-        foto,
-        { scale: 1.16, yPercent: -7 },
+        camadas,
+        { scale: 1.16, yPercent: -6 },
         {
-          scale: 1.02,
-          yPercent: 7,
+          scale: 1.04,
+          yPercent: 6,
           ease: 'none',
           scrollTrigger: { trigger: quadro, start: 'top bottom', end: 'bottom top', scrub: 0.45 },
         },
@@ -253,7 +344,7 @@ export function revelar() {
   if (corrida) {
     bordaViva(corrida, 20, 72);
     const quadro = corrida.querySelector('.esp__quadro');
-    const foto = corrida.querySelector('.esp__foto');
+    const camadas = corrida.querySelector('.esp__camadas') || corrida.querySelector('.esp__foto');
     const tenis = corrida.querySelector('.esp__tenis');
     const titulo = corrida.querySelector('.esp__titulo');
     const pilares = [...corrida.querySelectorAll('.esp__pilares li')];
@@ -282,21 +373,28 @@ export function revelar() {
       });
     }
     if (quadro) {
-      gsap.from(quadro, {
-        clipPath: 'inset(0 0 0 100%)',
-        duration: 1.0,
-        ease: 'kr-io',
-        clearProps: 'clipPath',
-        scrollTrigger: { trigger: quadro, start: 'top 85%', once: true },
-      });
-    }
-    if (foto && quadro) {
       gsap.fromTo(
-        foto,
-        { scale: 1.15, yPercent: -8 },
+        quadro,
+        { x: mob ? 0 : 34, y: mob ? 22 : 0, scale: 0.96, opacity: 0 },
         {
-          scale: 1.02,
-          yPercent: 8,
+          x: 0,
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'kr-out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: quadro, start: 'top 90%', once: true },
+        },
+      );
+    }
+    if (camadas && quadro) {
+      gsap.fromTo(
+        camadas,
+        { scale: 1.15, yPercent: -6 },
+        {
+          scale: 1.04,
+          yPercent: 6,
           ease: 'none',
           scrollTrigger: { trigger: quadro, start: 'top bottom', end: 'bottom top', scrub: 0.45 },
         },
@@ -445,7 +543,7 @@ export function revelar() {
   /* 07. MICRO-EFEITOS DE LUZ & MAGNETISMO (somente mouse/desktop) */
   if (!TOQUE) {
     // Spotlight ciano seguindo o cursor dentro dos cards escuros
-    document.querySelectorAll('.modalidade, .plano, .app-card').forEach((card) => {
+    document.querySelectorAll('.modalidade, .plano, .app-card, .sobre__cursos li').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         const r = card.getBoundingClientRect();

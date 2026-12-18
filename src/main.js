@@ -13,6 +13,7 @@ import { criarHero } from './motion/hero.js';
 import { abertura } from './motion/abertura.js';
 import { criarFrase } from './motion/frase.js';
 import { criarHaltere } from './motion/haltere.js';
+import { iniciarEspecialidades } from './motion/especialidades.js';
 import { iniciarAppSim } from './motion/appSim.js';
 import { revelar } from './motion/revela.js';
 import { projeto } from './motion/projeto.js';
@@ -47,6 +48,7 @@ function iniciaResto() {
   criarFrase();
   iniciarAppSim();
   criarHaltere();
+  iniciarEspecialidades();
   revelar();
   projeto();
   comparador();

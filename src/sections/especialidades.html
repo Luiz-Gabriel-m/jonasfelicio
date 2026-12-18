@@ -3,8 +3,29 @@
   <div class="grao"></div>
   <div class="esp__dentro">
     <figure class="esp__midia">
-      <div class="esp__quadro">
-        <img class="esp__foto" src="./img/esp-feminino.webp" alt="Aluna executando agachamento búlgaro com postura precisa em estúdio de treino" width="900" height="1200">
+      <div class="esp__quadro esp__quadro--animado" data-seq="feminino">
+        <div class="esp__camadas">
+          <img class="esp__foto esp__frame is-visivel" data-frame="0" src="./img/esp-feminino-1.webp" alt="Aluna na posição inicial ereta do agachamento búlgaro com halteres" width="900" height="1200">
+          <img class="esp__foto esp__frame" data-frame="1" src="./img/esp-feminino.webp" alt="Aluna executando a descida controlada do agachamento búlgaro com postura firme" width="840" height="1120" loading="lazy">
+          <img class="esp__foto esp__frame" data-frame="2" src="./img/esp-feminino-3.webp" alt="Aluna no ponto de maior amplitude do agachamento búlgaro com foco em glúteos" width="900" height="1200" loading="lazy">
+        </div>
+
+        <button class="esp__toggle" type="button" aria-label="Pausar animação do treino feminino" aria-pressed="false">
+          <span class="esp__toggle-ico" aria-hidden="true">❚❚</span>
+        </button>
+
+        <div class="esp__hud" aria-hidden="true">
+          <div class="esp__hud-linha">
+            <span class="esp__hud-fase">
+              <i class="esp__hud-ponto"></i>
+              <strong data-hud-fase>Controle · Topo</strong>
+            </span>
+            <span class="esp__hud-dado">Cadência 3·1·1 · <b data-hud-rep>REP 01</b></span>
+          </div>
+          <div class="esp__hud-trilha">
+            <span class="esp__hud-progresso" data-hud-barra></span>
+          </div>
+        </div>
       </div>
       <figcaption class="esp__selo">Periodização Feminina · Glúteos, Pernas &amp; Definição</figcaption>
     </figure>
@@ -81,8 +102,35 @@
     </div>
 
     <figure class="esp__midia esp__midia--corrida">
-      <div class="esp__quadro esp__quadro--escuro">
-        <img class="esp__foto" src="./img/esp-corrida.webp" alt="Corredor em passada firme ao amanhecer em pista urbana de concreto" width="900" height="1200">
+      <div class="esp__quadro esp__quadro--escuro esp__quadro--animado" data-seq="corrida">
+        <div class="esp__camadas">
+          <img class="esp__foto esp__frame is-visivel" data-frame="0" src="./img/esp-corrida.webp" alt="Corredor em fase aérea da passada ao amanhecer em pista urbana de concreto" width="840" height="1120">
+          <img class="esp__foto esp__frame" data-frame="1" src="./img/esp-corrida-2.webp" alt="Corredor em fase de contato e impulsão firme no concreto ao amanhecer" width="840" height="1120" loading="lazy">
+        </div>
+
+        <div class="esp__velocidade" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <button class="esp__toggle" type="button" aria-label="Pausar animação da corrida" aria-pressed="false">
+          <span class="esp__toggle-ico" aria-hidden="true">❚❚</span>
+        </button>
+
+        <div class="esp__hud esp__hud--corrida" aria-hidden="true">
+          <div class="esp__hud-linha">
+            <span class="esp__hud-fase">
+              <i class="esp__hud-ponto"></i>
+              <strong data-hud-fase>Voo · Impulsão</strong>
+            </span>
+            <span class="esp__hud-dado">
+              178 SPM
+              <span class="esp__cadencia"><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+          </div>
+          <div class="esp__hud-trilha">
+            <span class="esp__hud-progresso" data-hud-barra></span>
+          </div>
+        </div>
       </div>
       <img class="esp__tenis" src="./img/obj-corrida.webp" alt="" width="1358" height="986">
       <figcaption class="esp__selo esp__selo--claro">Força Preventiva · Economia de Corrida · Pace</figcaption>

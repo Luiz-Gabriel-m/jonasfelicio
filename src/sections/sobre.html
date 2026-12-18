@@ -1,15 +1,40 @@
-<!-- SOBRE MIM: foto real na academia + versão curta + história enxuta e especializações -->
+<!-- SOBRE MIM: retrato editorial de estúdio + evolução 60→72 kg + narrativa enxuta + 8 especializações filtráveis -->
 <section class="sobre" id="sobre" data-cena>
+  <div class="sobre__luz" aria-hidden="true"></div>
+  <div class="sobre__eco titulo" aria-hidden="true"><span>JONAS</span><span>0,1%</span></div>
   <div class="grao"></div>
+
   <div class="sobre__dentro">
     <aside class="sobre__perfil">
-      <div class="sobre__quadro">
-        <img class="sobre__foto" src="./img/jonas-sobre.webp?v=20261217e" alt="Jonas Felicio, Personal Trainer — retrato atlético" width="960" height="1200">
-      </div>
+      <figure class="sobre__quadro">
+        <img
+          class="sobre__foto"
+          src="./img/jonas-sobre.webp?v=20261218"
+          alt="Jonas Felicio, Personal Trainer em retrato de estúdio na academia"
+          width="960"
+          height="1200"
+          loading="lazy"
+        >
+        <figcaption class="sobre__selo-foto">
+          <span class="sobre__selo-txt">Bacharel em Ed. Física · Uninter</span>
+          <svg class="rubrica sobre__rubrica" viewBox="0 0 200 170" aria-hidden="true">
+            <use href="#rubrica"/>
+          </svg>
+        </figcaption>
+      </figure>
 
-      <div class="sobre__curta">
-        <p class="sobre__curta-titulo">Jonas Felicio · Personal Trainer</p>
-        <p class="sobre__curta-txt">Formado em Educação Física (Uninter), personal há 5 anos e +10 anos treinando. Saí dos 60 kg para 72 kg de massa muscular e hoje levo essa direção para meus alunos — presencial ou online. <strong>0,1% melhor todo santo dia.</strong></p>
+      <div class="sobre__evolucao" aria-label="Evolução pessoal de 60 para 72 quilos de massa muscular">
+        <div class="sobre__evolucao-topo">
+          <span class="sobre__evolucao-rotulo">Virada pessoal</span>
+          <strong class="sobre__evolucao-delta">+12 kg massa magra</strong>
+        </div>
+        <div class="sobre__evolucao-barra" aria-hidden="true">
+          <span class="sobre__evolucao-enche"></span>
+        </div>
+        <div class="sobre__evolucao-pontos">
+          <span>60 kg · início</span>
+          <span>72 kg · hoje</span>
+        </div>
       </div>
 
       <dl class="sobre__numeros">
@@ -23,7 +48,7 @@
         </div>
         <div>
           <dt class="titulo">60→72<small>kg</small></dt>
-          <dd>Massa muscular</dd>
+          <dd>Evolução própria</dd>
         </div>
       </dl>
     </aside>
@@ -34,27 +59,87 @@
 
       <div class="sobre__historia">
         <p class="sobre__lead">Resultado não vem de ficha copiada — vem de direção, técnica limpa e constância.</p>
-        <p>Comecei antes mesmo da faculdade: vivi na própria pele a virada dos <strong>60 kg para 72 kg</strong> com treino sério e paciência. Hoje, bacharel em Educação Física pela <strong>Faculdade Uninter</strong>, atendo presencialmente e online com foco em treino feminino, gestantes, hipertrofia e fortalecimento para corredores.</p>
-        <p>Se você treina e não vê evolução, o problema raramente é esforço — é falta de acompanhamento. Cada exercício é ajustado ao seu corpo para você evoluir sem dores.</p>
+        <p>Antes da faculdade, vivi na própria pele o caminho de quem treina sem método até conquistar constância de verdade. Hoje, bacharel em Educação Física pela <strong>Faculdade Uninter</strong>, atendo presencialmente e online com foco em <strong>treino feminino, gestantes, corrida e hipertrofia</strong>.</p>
+        <p>Se você se esforça e o corpo não responde, o problema raramente é falta de vontade — é falta de ajuste fino. Cada carga, amplitude e progressão é pensada para você evoluir sem dores.</p>
       </div>
 
-      <p class="sobre__lema titulo">0,1% melhor todo santo dia.</p>
+      <blockquote class="sobre__lema">
+        <span class="sobre__lema-tag">Filosofia de treino</span>
+        <p class="sobre__lema-frase titulo">0,1% melhor todo santo dia.</p>
+      </blockquote>
 
       <div class="sobre__formacao">
         <div class="sobre__formacao-topo">
-          <h3 class="sobre__subtitulo">Especializações</h3>
-          <span class="sobre__graduacao">Bacharelado em Educação Física · Uninter</span>
+          <div>
+            <h3 class="sobre__subtitulo">8 Especializações Técnicas</h3>
+            <span class="sobre__graduacao">Formação aplicada direto na sua ficha</span>
+          </div>
+
+          <div class="sobre__filtros" role="tablist" aria-label="Filtrar especializações por frente">
+            <button class="sobre__filtro is-ativo" type="button" role="tab" aria-selected="true" data-filtro="todas">Todas (08)</button>
+            <button class="sobre__filtro" type="button" role="tab" aria-selected="false" data-filtro="feminino">Feminino</button>
+            <button class="sobre__filtro" type="button" role="tab" aria-selected="false" data-filtro="tecnica">Biomecânica</button>
+            <button class="sobre__filtro" type="button" role="tab" aria-selected="false" data-filtro="lesoes">Prevenção</button>
+          </div>
         </div>
 
         <ol class="sobre__cursos">
-          <li><span>01</span>Treinamento Feminino</li>
-          <li><span>02</span>Treinamento para Gestantes</li>
-          <li><span>03</span>Execução Perfeita (Inferiores &amp; Superiores)</li>
-          <li><span>04</span>Métodos de Treinamento</li>
-          <li><span>05</span>Biomecânica e Cinesiologia</li>
-          <li><span>06</span>Anatomia Aplicada ao Exercício</li>
-          <li><span>07</span>Condromalácia Patelar</li>
-          <li><span>08</span>Lesões na Articulação do Ombro</li>
+          <li data-cat="feminino">
+            <span class="sobre__curso-num">01</span>
+            <div>
+              <strong>Treinamento Feminino</strong>
+              <p>Ênfase inteligente em glúteos, pernas e definição sem sobrecarregar a lombar.</p>
+            </div>
+          </li>
+          <li data-cat="feminino">
+            <span class="sobre__curso-num">02</span>
+            <div>
+              <strong>Treinamento para Gestantes</strong>
+              <p>Força, mobilidade e controle de esforço adaptados a cada trimestre com segurança.</p>
+            </div>
+          </li>
+          <li data-cat="tecnica">
+            <span class="sobre__curso-num">03</span>
+            <div>
+              <strong>Execução Perfeita (Inferiores &amp; Superiores)</strong>
+              <p>Ajuste fino de postura, cadência e amplitude para cada série render de verdade.</p>
+            </div>
+          </li>
+          <li data-cat="tecnica">
+            <span class="sobre__curso-num">04</span>
+            <div>
+              <strong>Métodos de Treinamento</strong>
+              <p>Periodização real que evita platô e encaixa o volume certo na sua rotina.</p>
+            </div>
+          </li>
+          <li data-cat="tecnica">
+            <span class="sobre__curso-num">05</span>
+            <div>
+              <strong>Biomecânica e Cinesiologia</strong>
+              <p>Escolha dos melhores ângulos e alavancas para o seu biotipo e proporções.</p>
+            </div>
+          </li>
+          <li data-cat="tecnica">
+            <span class="sobre__curso-num">06</span>
+            <div>
+              <strong>Anatomia Aplicada ao Exercício</strong>
+              <p>Ativação muscular precisa — sem desperdiçar esforço em movimento compensado.</p>
+            </div>
+          </li>
+          <li data-cat="lesoes">
+            <span class="sobre__curso-num">07</span>
+            <div>
+              <strong>Condromalácia Patelar</strong>
+              <p>Treino forte de pernas e glúteos respeitando a articulação do joelho, sem dor.</p>
+            </div>
+          </li>
+          <li data-cat="lesoes">
+            <span class="sobre__curso-num">08</span>
+            <div>
+              <strong>Lesões na Articulação do Ombro</strong>
+              <p>Estabilidade escapular e seleção segura de exercícios para superiores blindados.</p>
+            </div>
+          </li>
         </ol>
       </div>
 

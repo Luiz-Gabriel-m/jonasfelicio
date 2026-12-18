@@ -1,5 +1,5 @@
 /* SEÇÕES DEDICADAS: TREINO FEMININO (#treino-feminino) e CORRIDA & FORÇA (#corrida).
-   Estética editorial monumental sem cards genéricos — foto em destaque, tipografia gigante e pilares em linhas limpas. */
+   Estética editorial monumental sem cards genéricos — sequência animada em destaque, HUD biomecânico, tipografia gigante e pilares limpos. */
 .esp {
   position: relative;
   z-index: 2;
@@ -63,6 +63,7 @@
 .esp__quadro {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 3 / 4;
   background: #12161d;
   border: 1px solid var(--borda-sutil);
   clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
@@ -75,17 +76,253 @@
   box-shadow: 0 calc(26 * var(--u)) calc(68 * var(--u)) rgba(0, 0, 0, 0.65);
 }
 
+.esp__quadro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.14) 0%, rgba(8, 9, 11, 0) 24%, rgba(8, 9, 11, 0) 68%, rgba(8, 9, 11, 0.86) 100%);
+}
+
+.esp__quadro--escuro::after {
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.78) 0%, rgba(8, 9, 11, 0.24) 22%, rgba(8, 9, 11, 0) 45%, rgba(8, 9, 11, 0.45) 100%);
+}
+
+/* palco interno que recebe paralaxe no scroll + micro-impulso do movimento */
+.esp__camadas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
 .esp__foto {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.esp__frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  translate: var(--seq-x, 0px) var(--seq-y, 0px);
+  transition: opacity 0.07s linear, translate 0.26s var(--curva);
+  will-change: opacity, translate;
+}
+
+.esp__quadro[data-seq="corrida"] .esp__frame {
+  transition: opacity 0.035s linear, translate 0.22s var(--curva);
+}
+
+.esp__frame.is-visivel {
+  opacity: 1;
+}
+
+/* linhas cinéticas de velocidade na cena de corrida */
+.esp__velocidade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.72;
+  transition: opacity 0.3s ease;
+}
+
+.esp__quadro.is-pausado .esp__velocidade {
+  opacity: 0;
+}
+
+.esp__velocidade span {
+  position: absolute;
+  right: -35%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(56, 212, 255, 0.72), rgba(238, 242, 246, 0.9), transparent);
+  animation: espRisco 0.76s linear infinite;
+}
+
+.esp__velocidade span:nth-child(1) { top: 22%; width: 42%; animation-delay: 0s; }
+.esp__velocidade span:nth-child(2) { top: 44%; width: 58%; animation-delay: -0.22s; opacity: 0.55; }
+.esp__velocidade span:nth-child(3) { top: 62%; width: 34%; animation-delay: -0.46s; }
+.esp__velocidade span:nth-child(4) { top: 76%; width: 48%; animation-delay: -0.61s; opacity: 0.65; }
+
+.esp__quadro.is-pausado .esp__velocidade span {
+  animation-play-state: paused;
+}
+
+@keyframes espRisco {
+  from { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.7; }
+  to { transform: translate3d(-240%, 0, 0); opacity: 0; }
+}
+
+/* botão discreto para pausar / retomar o movimento */
+.esp__toggle {
+  position: absolute;
+  top: calc(14 * var(--u));
+  left: calc(14 * var(--u));
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 9, 11, 0.62);
+  color: var(--papel-claro);
+  border: 1px solid rgba(56, 212, 255, 0.32);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  letter-spacing: -0.05em;
+  transition: background 0.22s var(--curva), border-color 0.22s var(--curva), color 0.22s var(--curva);
+}
+
+@media (hover: hover) {
+  html:not(.rolando) .esp__toggle:hover {
+    background: var(--acento-no-escuro);
+    border-color: var(--acento-no-escuro);
+    color: var(--acento-tinta);
+  }
+}
+
+/* HUD biomecânico editorial na base do quadro */
+.esp__hud {
+  position: absolute;
+  left: calc(16 * var(--u));
+  right: calc(16 * var(--u));
+  bottom: calc(14 * var(--u));
+  z-index: 4;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.esp__hud--corrida {
+  top: calc(15 * var(--u));
+  left: calc(58 * var(--u));
+  right: calc(44 * var(--u));
+  bottom: auto;
+}
+
+.esp__hud-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: max(9.5px, calc(10.5 * var(--u)));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(238, 242, 246, 0.92);
+}
+
+.esp__hud-fase {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.esp__hud-fase strong {
+  font-weight: 700;
+  color: var(--papel-claro);
+}
+
+.esp__hud-ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acento-no-escuro);
+  box-shadow: 0 0 10px var(--acento-no-escuro);
+  animation: espPulso 1.1s ease-in-out infinite;
+}
+
+.esp__quadro.is-pausado .esp__hud-ponto {
+  animation: none;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+@keyframes espPulso {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.38); opacity: 0.55; }
+}
+
+.esp__hud-dado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(226, 231, 238, 0.78);
+}
+
+.esp__hud-dado b {
+  color: var(--acento-no-escuro);
+  font-weight: 700;
+}
+
+.esp__cadencia {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.esp__cadencia i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  background: var(--acento-no-escuro);
+  transform-origin: bottom center;
+  animation: espCadencia 0.68s ease-in-out infinite alternate;
+}
+
+.esp__cadencia i:nth-child(1) { animation-delay: 0s; }
+.esp__cadencia i:nth-child(2) { animation-delay: 0.14s; }
+.esp__cadencia i:nth-child(3) { animation-delay: 0.28s; }
+.esp__cadencia i:nth-child(4) { animation-delay: 0.1s; }
+.esp__cadencia i:nth-child(5) { animation-delay: 0.22s; }
+
+.esp__quadro.is-pausado .esp__cadencia i {
+  animation-play-state: paused;
+}
+
+@keyframes espCadencia {
+  from { transform: scaleY(0.28); opacity: 0.45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.esp__hud-trilha {
+  height: 3px;
+  background: rgba(238, 242, 246, 0.16);
+  overflow: hidden;
+}
+
+.esp__hud-progresso {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--acento-logo), var(--acento-no-escuro));
+  box-shadow: 0 0 10px rgba(56, 212, 255, 0.7);
+  transform-origin: left center;
+  transform: scaleX(0.18);
+  transition: transform 0.28s var(--curva);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esp__velocidade,
+  .esp__toggle { display: none; }
+  .esp__hud-ponto,
+  .esp__cadencia i { animation: none; }
 }
 
 .esp__tenis {
   position: absolute;
   left: calc(-58 * var(--u));
   bottom: calc(22 * var(--u));
+  z-index: 5;
   width: calc(270 * var(--u));
   height: auto;
   transform: rotate(-10deg);
