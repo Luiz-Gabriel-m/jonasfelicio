@@ -14,24 +14,6 @@ export function revelar() {
 
   const mob = CELULAR();
 
-  /* 00. BARRA LASER CIANO DE PROGRESSO DA ROLAGEM NO TOPO */
-  if (!document.querySelector('.scroll-luz')) {
-    const luz = document.createElement('div');
-    luz.className = 'scroll-luz';
-    luz.setAttribute('aria-hidden', 'true');
-    document.body.append(luz);
-    gsap.to(luz, {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.15,
-      },
-    });
-  }
-
   /* Helper de entrada limpa: desliga CSS transition durante o tween e devolve controle ao CSS no fim */
   const entra = (els, vars = {}, trigger) => {
     const lista = gsap.utils.toArray(els);

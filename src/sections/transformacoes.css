@@ -139,25 +139,6 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
-.carrossel-ad__pontos {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.carrossel-ad__ponto {
-  width: 9px;
-  height: 9px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.28);
-  transition: width 0.35s var(--curva), background-color 0.35s var(--curva);
-}
-
-.carrossel-ad__ponto.is-ativo {
-  width: 30px;
-  background: var(--brilho);
-}
-
 /* componente comparador com barra deslizante */
 .comparador {
   --pos: 50%;

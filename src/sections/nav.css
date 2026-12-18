@@ -1,36 +1,155 @@
-/* Nav fixa. As cores de cada ponta trocam quando o fundo embaixo delas escurece (classes postas pelo motion/nav.js). */
-.nav { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 0; pointer-events: none; --nav-cor: var(--papel-claro); }
-.nav > * { position: absolute; pointer-events: auto; }
-.nav__marca { left: calc(var(--m) - 4 * var(--u)); top: calc(18 * var(--u)); width: calc(44 * var(--u)); height: calc(44 * var(--u)); min-width: 38px; min-height: 38px; color: var(--papel-claro); transition: color 0.35s var(--curva), transform 0.5s var(--curva); }
-.nav__marca svg { width: 100%; height: 100%; fill: currentColor; overflow: visible; }
-.nav__marca polygon { transition: transform 0.5s var(--curva); transform-box: fill-box; }
-.nav__ponto { fill: var(--acento-no-escuro); transition: transform 0.5s var(--curva); transform-box: fill-box; transform-origin: 50% 50%; }
-.nav--esq-clara .nav__marca { color: var(--papel-claro); }
-.nav__nome { left: 50%; top: calc(29 * var(--u)); transform: translateX(-50%); font-size: max(15px, calc(19 * var(--u))); font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; color: var(--papel-claro); transition: opacity 0.4s var(--curva); }
-.nav--sem-nome .nav__nome { opacity: 0; pointer-events: none; }
-.nav__menu { right: calc(var(--m) - 10 * var(--u)); top: calc(18 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); min-width: 44px; min-height: 44px; display: grid; place-content: center; justify-items: end; gap: calc(4.5 * var(--u)); color: var(--papel-claro); border-radius: 50%; transition: color 0.35s var(--curva), background-color 0.35s var(--curva); }
-.nav--dir-clara .nav__menu { color: var(--papel-claro); }
-/* os dois traços inclinados: o de baixo é mais curto e fica para trás */
-.nav__traco { display: block; width: calc(25 * var(--u)); min-width: 22px; height: max(3px, calc(3.4 * var(--u))); background: currentColor; transform: skewX(-34deg); transition: transform 0.45s var(--curva), width 0.45s var(--curva); }
-.nav__traco:nth-child(2) { width: calc(18 * var(--u)); min-width: 16px; transform: skewX(-34deg) translateX(calc(-4 * var(--u))); }
-
-@media (hover: hover) {
-  html:not(.rolando) .nav__menu:hover .nav__traco:nth-child(1) { transform: skewX(-34deg) translateX(calc(-4 * var(--u))); width: calc(18 * var(--u)); }
-  html:not(.rolando) .nav__menu:hover .nav__traco:nth-child(2) { transform: skewX(-34deg) translateX(0); width: calc(25 * var(--u)); }
-  html:not(.rolando) .nav__marca:hover .nav__ponto { transform: scale(1.5); }
-  html:not(.rolando) .nav__marca:hover polygon:nth-of-type(2) { transform: translate(2px, -2px); }
-  html:not(.rolando) .nav__marca:hover polygon:nth-of-type(3) { transform: translate(2px, 2px); }
+/* Topo limpo sobre fundo preto: logo oficial do Jonas à esquerda e ícones rápidos (Instagram, WhatsApp e Menu) à direita. */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16 * var(--u)) var(--m);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.88) 0%, rgba(8, 9, 11, 0.42) 64%, rgba(8, 9, 11, 0) 100%);
+  transition: background-color 0.35s var(--curva), backdrop-filter 0.35s var(--curva);
 }
-.nav__menu:active { transform: scale(0.92); }
-.nav__marca:active { transform: scale(0.94); }
 
-/* menu aberto: a marca e o botão ficam claros, o nome some e os traços viram um X */
-.menu-aberto .nav__marca, .menu-aberto .nav__menu { color: var(--papel-claro); }
-.menu-aberto .nav__nome { opacity: 0; pointer-events: none; }
-.menu-aberto .nav__traco:nth-child(1) { width: calc(25 * var(--u)); transform: translateY(calc(4 * var(--u))) rotate(45deg); }
-.menu-aberto .nav__traco:nth-child(2) { width: calc(25 * var(--u)); transform: translateY(calc(-4 * var(--u))) rotate(-45deg); }
+.nav.nav--rolou {
+  background: rgba(8, 9, 11, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav > * {
+  pointer-events: auto;
+}
+
+.nav__marca {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.35s var(--curva), filter 0.35s var(--curva);
+}
+
+.nav__logo {
+  height: clamp(46px, calc(60 * var(--u)), 66px);
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 16px rgba(9, 133, 192, 0.28));
+}
+
+.nav__acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+.nav__ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--papel-claro);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: color 0.3s var(--curva), background-color 0.3s var(--curva), border-color 0.3s var(--curva), transform 0.3s var(--curva);
+}
+
+.nav__ico svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.nav__menu {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-content: center;
+  justify-items: end;
+  gap: 5px;
+  color: var(--papel-claro);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: color 0.35s var(--curva), background-color 0.35s var(--curva), border-color 0.35s var(--curva), transform 0.25s var(--curva);
+}
+
+/* os dois traços inclinados da marca */
+.nav__traco {
+  display: block;
+  width: 22px;
+  height: 2.8px;
+  background: currentColor;
+  transform: skewX(-34deg);
+  transition: transform 0.45s var(--curva), width 0.45s var(--curva);
+}
+
+.nav__traco:nth-child(2) {
+  width: 15px;
+  transform: skewX(-34deg) translateX(-3px);
+}
+
 @media (hover: hover) {
-  .menu-aberto .nav__menu:hover { background: rgba(255, 255, 255, 0.12); }
-  html.menu-aberto:not(.rolando) .nav__menu:hover .nav__traco:nth-child(1) { width: calc(25 * var(--u)); transform: translateY(calc(4 * var(--u))) rotate(135deg); }
-  html.menu-aberto:not(.rolando) .nav__menu:hover .nav__traco:nth-child(2) { width: calc(25 * var(--u)); transform: translateY(calc(-4 * var(--u))) rotate(45deg); }
+  html:not(.rolando) .nav__marca:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  html:not(.rolando) .nav__ico:hover {
+    color: var(--brilho-tinta);
+    background: var(--brilho);
+    border-color: var(--brilho);
+    transform: translateY(-2px);
+  }
+  html:not(.rolando) .nav__menu:hover {
+    border-color: var(--brilho);
+    color: var(--brilho);
+  }
+  html:not(.rolando) .nav__menu:hover .nav__traco:nth-child(1) {
+    transform: skewX(-34deg) translateX(-3px);
+    width: 15px;
+  }
+  html:not(.rolando) .nav__menu:hover .nav__traco:nth-child(2) {
+    transform: skewX(-34deg) translateX(0);
+    width: 22px;
+  }
+}
+
+.nav__ico:active,
+.nav__menu:active {
+  transform: scale(0.92);
+}
+
+.nav__marca:active {
+  transform: scale(0.96);
+}
+
+/* menu aberto: oculta ícones secundários e transforma os traços em X */
+.menu-aberto .nav {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.menu-aberto .nav__ico {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-aberto .nav__menu {
+  color: var(--papel-claro);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.menu-aberto .nav__traco:nth-child(1) {
+  width: 20px;
+  transform: translateY(3.8px) rotate(45deg);
+}
+
+.menu-aberto .nav__traco:nth-child(2) {
+  width: 20px;
+  transform: translateY(-3.8px) rotate(-45deg);
 }
