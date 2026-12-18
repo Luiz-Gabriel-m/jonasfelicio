@@ -1,62 +1,72 @@
-/* HERO DIRETA: abertura imediata all-black com autoridade clara do Jonas, contraste alto e foco nos planos. */
+/* HERO DIRETA FULL-BLEED: foto definitiva de estúdio sobre fundo preto total, chamada à esquerda e Jonas à direita. */
 .hero-direta {
   position: relative;
   min-height: 100svh;
   display: grid;
-  align-items: stretch;
+  align-items: center;
   overflow: hidden;
-  background: var(--noite);
+  background: #050608;
   color: var(--tinta);
+}
+
+.hero-direta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
+}
+
+.hero-direta__busto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  display: block;
+  will-change: transform;
+}
+
+.hero-direta__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 6, 8, 0.96) 0%, rgba(5, 6, 8, 0.82) 34%, rgba(5, 6, 8, 0.25) 54%, rgba(5, 6, 8, 0) 70%),
+    linear-gradient(180deg, rgba(5, 6, 8, 0.55) 0%, rgba(5, 6, 8, 0) 20%, rgba(5, 6, 8, 0) 80%, rgba(8, 9, 11, 0.92) 100%);
 }
 
 .hero-direta__luz {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(50% 60% at 72% 46%, rgba(9, 133, 192, 0.24), transparent 70%),
-    radial-gradient(42% 46% at 18% 72%, rgba(56, 212, 255, 0.08), transparent 72%);
+    radial-gradient(46% 56% at 74% 46%, rgba(9, 133, 192, 0.2), transparent 68%),
+    radial-gradient(38% 44% at 14% 72%, rgba(56, 212, 255, 0.08), transparent 72%);
 }
 
-.hero-direta__letras {
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  display: grid;
-  justify-items: center;
-  font-weight: 900;
-  font-size: calc(460 * var(--u));
-  line-height: 0.78;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  color: var(--papel-letra);
-  opacity: 0.78;
-  pointer-events: none;
-  transform: translate(-50%, -50%) translate3d(var(--lx, 0px), var(--ly, 0px), 0);
+.hero-direta .grao {
+  z-index: 2;
+  opacity: 0.12;
 }
-
-.hero-direta__letras span:first-child { transform: translateX(-16%); }
-.hero-direta__letras span:last-child { transform: translateX(18%); }
 
 .hero-direta__dentro {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   max-width: 1720px;
   margin-inline: auto;
-  padding: calc(104 * var(--u)) var(--m) 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: calc(36 * var(--u));
-  align-items: center;
+  padding: calc(108 * var(--u)) var(--m) calc(64 * var(--u));
 }
 
 .hero-direta__conteudo {
-  align-self: center;
+  max-width: min(100%, calc(720 * var(--u)));
   display: grid;
   justify-items: start;
-  gap: calc(24 * var(--u));
-  padding-bottom: calc(44 * var(--u));
+  gap: calc(22 * var(--u));
 }
 
 .hero-direta__tag {
@@ -83,8 +93,8 @@
 .hero-direta__titulo {
   display: grid;
   font-weight: 900;
-  font-size: clamp(54px, calc(88 * var(--u)), 98px);
-  line-height: 0.88;
+  font-size: clamp(54px, calc(84 * var(--u)), 96px);
+  line-height: 0.87;
   letter-spacing: 0.005em;
   color: var(--papel-claro);
   white-space: nowrap;
@@ -141,67 +151,12 @@
   }
 }
 
-/* coluna direita: retrato real do Jonas em moldura chanfrada escura + assinatura elétrica */
-.hero-direta__retrato {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-items: center;
-  padding-bottom: calc(44 * var(--u));
-  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
-}
-
-.hero-direta__halo {
-  position: absolute;
-  inset: -4% 2% 4%;
-  pointer-events: none;
-  background: radial-gradient(56% 52% at 50% 48%, rgba(26, 163, 232, 0.28), transparent 72%);
-}
-
-.hero-direta__quadro {
-  position: relative;
-  z-index: 1;
-  width: min(100%, calc(440 * var(--u)));
-  aspect-ratio: 3 / 4;
-  margin: 0;
-  overflow: hidden;
-  background: #10141c;
-  border: 1px solid rgba(56, 212, 255, 0.34);
-  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 0 42px rgba(9, 133, 192, 0.18);
-}
-
-.hero-direta__quadro::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(85% 65% at 88% 12%, rgba(56, 212, 255, 0.16), transparent 60%);
-}
-
-.hero-direta__quadro::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 9, 11, 0) 50%, rgba(8, 9, 11, 0.88) 100%);
-}
-
-.hero-direta__busto {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 14%;
-  display: block;
-}
-
 .hero-direta__rubrica {
   position: absolute;
-  right: calc(-8 * var(--u));
-  bottom: calc(20 * var(--u));
+  right: var(--m);
+  bottom: calc(34 * var(--u));
   z-index: 3;
-  width: calc(154 * var(--u));
+  width: calc(146 * var(--u));
   height: auto;
   color: var(--acento-no-escuro);
   filter: drop-shadow(0 0 14px rgba(56, 212, 255, 0.45));

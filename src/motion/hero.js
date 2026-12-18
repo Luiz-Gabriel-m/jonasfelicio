@@ -1,4 +1,4 @@
-// Hero direta: entrada coreografada pós pré-loader, assinatura elétrica, paralaxe de cursor e profundidade real na rolagem.
+// Hero full-bleed: entrada coreografada pós pré-loader, assinatura elétrica, paralaxe sutil e profundidade na rolagem.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { REDUZIDO, TOQUE, u, clamp } from './ease.js';
@@ -7,10 +7,8 @@ export function criarHero() {
   const hero = document.querySelector('.hero-direta');
   if (!hero) return null;
 
-  const letras = hero.querySelector('.hero-direta__letras');
+  const bg = hero.querySelector('.hero-direta__bg');
   const conteudo = hero.querySelector('.hero-direta__conteudo');
-  const retrato = hero.querySelector('.hero-direta__retrato');
-  const quadro = hero.querySelector('.hero-direta__quadro');
   const busto = hero.querySelector('.hero-direta__busto');
   const rubrica = hero.querySelector('.hero-direta__rubrica');
   const itensConteudo = [
@@ -23,7 +21,7 @@ export function criarHero() {
   const temAbre = document.documentElement.classList.contains('abertura');
   if (temAbre && !REDUZIDO) {
     gsap.set(itensConteudo, { autoAlpha: 0, y: 34 });
-    if (quadro) gsap.set(quadro, { autoAlpha: 0, y: 38, scale: 1.07 });
+    if (busto) gsap.set(busto, { scale: 1.07 });
     if (rubrica) gsap.set(rubrica, { '--t1': 1.02, '--t2': 1.02 });
   }
 
@@ -34,7 +32,7 @@ export function criarHero() {
 
     if (imediato || REDUZIDO) {
       gsap.set(itensConteudo, { autoAlpha: 1, y: 0, clearProps: 'transform,opacity,visibility' });
-      if (quadro) gsap.set(quadro, { autoAlpha: 1, y: 0, scale: 1, clearProps: 'transform,opacity,visibility' });
+      if (busto) gsap.set(busto, { scale: 1, clearProps: 'transform' });
       if (rubrica) gsap.set(rubrica, { '--t1': 0, '--t2': 0 });
       return;
     }
@@ -49,15 +47,13 @@ export function criarHero() {
         ease: 'kr-out',
         clearProps: 'transform,opacity,visibility',
       }, 0);
-      if (quadro) {
-        tl.to(quadro, {
-          autoAlpha: 1,
-          y: 0,
+      if (busto) {
+        tl.to(busto, {
           scale: 1,
-          duration: 0.98,
+          duration: 1.15,
           ease: 'kr-out',
-          clearProps: 'transform,opacity,visibility',
-        }, 0.08);
+          clearProps: 'transform',
+        }, 0);
       }
     }
     if (rubrica) {
@@ -66,31 +62,23 @@ export function criarHero() {
     }
   }
 
-  // profundidade cinematográfica ligada à rolagem (parallax de saída da Hero)
+  // profundidade cinematográfica ligada à rolagem
   if (!REDUZIDO) {
-    if (letras) {
-      gsap.to(letras, {
-        yPercent: 26,
-        scale: 1.06,
-        ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.35 },
-      });
-    }
     if (conteudo && !TOQUE) {
       gsap.to(conteudo, {
         y: -52,
-        opacity: 0.35,
+        opacity: 0.32,
         ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.35 },
       });
     }
-    if (busto) {
+    if (busto && !TOQUE) {
       gsap.fromTo(
         busto,
-        { scale: 1.09, yPercent: -3 },
+        { scale: 1.02, yPercent: 0 },
         {
-          scale: 1,
-          yPercent: 8,
+          scale: 1.08,
+          yPercent: 7,
           ease: 'none',
           scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.35 },
         },
@@ -98,18 +86,16 @@ export function criarHero() {
     }
   }
 
-  // paralaxe sutil do mouse somente enquanto a Hero está na tela
-  if (!REDUZIDO && !TOQUE && letras && retrato) {
+  // paralaxe sutil do mouse no retrato de fundo
+  if (!REDUZIDO && !TOQUE && bg) {
     let ax = 0, ay = 0, x = 0, y = 0, vista = true, rodando = false;
     function segue() {
-      x += (ax - x) * 0.07;
-      y += (ay - y) * 0.07;
+      x += (ax - x) * 0.06;
+      y += (ay - y) * 0.06;
       if (Math.abs(ax - x) < 0.0005 && Math.abs(ay - y) < 0.0005) return;
       const U = u();
-      letras.style.setProperty('--lx', `${(-x * 18 * U).toFixed(2)}px`);
-      letras.style.setProperty('--ly', `${(-y * 10 * U).toFixed(2)}px`);
-      retrato.style.setProperty('--bx', `${(x * 10 * U).toFixed(2)}px`);
-      retrato.style.setProperty('--by', `${(y * 5 * U).toFixed(2)}px`);
+      bg.style.setProperty('--bx', `${(x * 8 * U).toFixed(2)}px`);
+      bg.style.setProperty('--by', `${(y * 4 * U).toFixed(2)}px`);
     }
     const liga = (v) => {
       if (v === rodando) return;

@@ -1,8 +1,19 @@
-<!-- HERO DIRETA E IMEDIATA: all-black, paleta da logo, autoridade clara e foco nos planos -->
+<!-- HERO DIRETA FULL-BLEED: foto definitiva em fundo preto total, chamada de impacto à esquerda e CTA direto -->
 <section class="hero-direta" id="inicio" data-cena>
+  <picture class="hero-direta__bg">
+    <source media="(max-width: 760px)" srcset="./img/jonas-hero-mobile.webp">
+    <img
+      class="hero-direta__busto"
+      src="./img/jonas-hero-definitivo.webp"
+      width="1344"
+      height="756"
+      fetchpriority="high"
+      alt="Jonas Felicio, Personal Trainer em retrato de estúdio sobre fundo preto"
+    >
+  </picture>
+  <div class="hero-direta__scrim" aria-hidden="true"></div>
   <div class="hero-direta__luz" aria-hidden="true"></div>
-  <div class="hero-direta__letras titulo" aria-hidden="true"><span>Jonas</span><span>Felicio</span></div>
-  <div class="grao"></div>
+  <div class="grao grao--escuro"></div>
 
   <div class="hero-direta__dentro">
     <div class="hero-direta__conteudo">
@@ -22,24 +33,11 @@
         <a class="hero-direta__link-wa" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20conhecer%20os%20planos%20de%20treino%20e%20come%C3%A7ar." target="_blank" rel="noopener noreferrer">Falar no WhatsApp →</a>
       </div>
     </div>
-
-    <div class="hero-direta__retrato">
-      <div class="hero-direta__halo" aria-hidden="true"></div>
-      <figure class="hero-direta__quadro">
-        <img
-          class="hero-direta__busto"
-          src="./img/jonas-hero.webp?v=20261217e"
-          width="960"
-          height="1200"
-          fetchpriority="high"
-          alt="Jonas Felicio, Personal Trainer na academia"
-        >
-      </figure>
-      <svg class="rubrica hero-direta__rubrica" viewBox="0 0 200 170" role="img" aria-label="Assinatura de Jonas Felicio">
-        <use href="#rubrica"/>
-      </svg>
-    </div>
   </div>
+
+  <svg class="rubrica hero-direta__rubrica" viewBox="0 0 200 170" role="img" aria-label="Assinatura de Jonas Felicio">
+    <use href="#rubrica"/>
+  </svg>
 </section>
 
 <!-- RESULTADOS REAIS: seção direta (sem trava de scroll, sem régua e sem bolinhas de paginação) -->
@@ -59,9 +57,9 @@
       <div class="carrossel-ad__palco">
         <article class="carrossel-ad__item is-ativo" data-ad="0">
           <div class="comparador" style="--pos: 50%">
-            <img class="comparador__img comparador__img--depois" src="./img/depois-1.webp?v=20261217" alt="Resultado depois do treino feminino focado em definição e recomposição corporal" width="700" height="900">
+            <img class="comparador__img comparador__img--depois" src="./img/depois-1.webp?v=20261218" alt="Resultado depois do treino feminino focado em definição e recomposição corporal" width="700" height="900">
             <div class="comparador__recorte">
-              <img class="comparador__img comparador__img--antes" src="./img/antes-1.webp?v=20261217" alt="Registro inicial antes do treino feminino personalizado" width="700" height="900">
+              <img class="comparador__img comparador__img--antes" src="./img/antes-1.webp?v=20261218" alt="Registro inicial antes do treino feminino personalizado" width="700" height="900">
             </div>
             <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
             <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
@@ -81,9 +79,9 @@
 
         <article class="carrossel-ad__item" data-ad="1" hidden>
           <div class="comparador" style="--pos: 50%">
-            <img class="comparador__img comparador__img--depois" src="./img/depois-2.webp?v=20261217" alt="Resultado depois da periodização de força, hipertrofia e corrida" width="700" height="900">
+            <img class="comparador__img comparador__img--depois" src="./img/depois-2.webp?v=20261218" alt="Resultado depois da periodização de força, hipertrofia e corrida" width="700" height="900">
             <div class="comparador__recorte">
-              <img class="comparador__img comparador__img--antes" src="./img/antes-2.webp?v=20261217" alt="Registro inicial antes do acompanhamento de força e condicionamento" width="700" height="900">
+              <img class="comparador__img comparador__img--antes" src="./img/antes-2.webp?v=20261218" alt="Registro inicial antes do acompanhamento de força e condicionamento" width="700" height="900">
             </div>
             <span class="comparador__selo comparador__selo--antes" aria-hidden="true">Antes</span>
             <span class="comparador__selo comparador__selo--depois" aria-hidden="true">Depois</span>
