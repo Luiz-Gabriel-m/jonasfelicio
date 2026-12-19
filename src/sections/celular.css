@@ -136,7 +136,6 @@
   .esp--corrida .esp__dentro { grid-template-columns: 1fr; gap: 28px; padding: 72px var(--m) 68px; }
   .esp__dentro--invertido .esp__midia { order: -1; }
   .esp__titulo { font-size: clamp(52px, 15.5vw, 66px); }
-  .esp__tenis { left: auto; right: -8px; bottom: 52px; width: 126px; }
   .esp__hud { left: 12px; right: 12px; bottom: 12px; }
   .esp__hud--corrida { top: 11px; left: 50px; right: 32px; bottom: auto; }
   .esp__hud-linha { font-size: 9px; letter-spacing: 0.08em; }
@@ -227,7 +226,6 @@
   .esp__dentro--invertido { gap: clamp(28px, 4vw, 48px); padding: 84px var(--m); }
   .esp--corrida .esp__dentro { padding: 112px var(--m) 88px; }
   .esp__titulo { font-size: clamp(64px, 8.2vw, 96px); }
-  .esp__tenis { left: -24px; bottom: 48px; width: clamp(140px, 19vw, 196px); }
   .planos__dentro { padding: 96px var(--m) 104px; }
   .planos__titulo { font-size: clamp(64px, 8.5vw, 96px); }
   .modalidades { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }

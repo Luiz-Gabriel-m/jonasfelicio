@@ -339,13 +339,12 @@ export function revelar() {
     }
   }
 
-  /* 04. CORRIDA & FORÇA — arrancada cinética (skewX) + arco do tênis 3D + cortina pela direita */
+  /* 04. CORRIDA & FORÇA — arrancada cinética (skewX) + entrada lateral + vídeo com paralaxe */
   const corrida = document.querySelector('#corrida');
   if (corrida) {
     bordaViva(corrida, 20, 72);
     const quadro = corrida.querySelector('.esp__quadro');
     const camadas = corrida.querySelector('.esp__camadas') || corrida.querySelector('.esp__foto');
-    const tenis = corrida.querySelector('.esp__tenis');
     const titulo = corrida.querySelector('.esp__titulo');
     const pilares = [...corrida.querySelectorAll('.esp__pilares li')];
 
@@ -397,20 +396,6 @@ export function revelar() {
           yPercent: 6,
           ease: 'none',
           scrollTrigger: { trigger: quadro, start: 'top bottom', end: 'bottom top', scrub: 0.45 },
-        },
-      );
-    }
-    if (tenis) {
-      gsap.fromTo(
-        tenis,
-        { y: 84, x: -28, rotation: -18, scale: 0.88 },
-        {
-          y: -74,
-          x: 22,
-          rotation: 14,
-          scale: 1.1,
-          ease: 'none',
-          scrollTrigger: { trigger: corrida, start: 'top bottom', end: 'bottom top', scrub: 0.45 },
         },
       );
     }

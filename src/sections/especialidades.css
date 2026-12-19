@@ -262,18 +262,6 @@
   .esp__cadencia i { animation: none; }
 }
 
-.esp__tenis {
-  position: absolute;
-  left: calc(-58 * var(--u));
-  bottom: calc(22 * var(--u));
-  z-index: 5;
-  width: calc(270 * var(--u));
-  height: auto;
-  transform: rotate(-10deg);
-  filter: drop-shadow(0 calc(24 * var(--u)) calc(34 * var(--u)) rgba(0, 0, 0, 0.62));
-  pointer-events: none;
-}
-
 .esp__selo {
   font-family: var(--mono);
   font-size: max(10.5px, calc(11 * var(--u)));
