@@ -1,6 +1,5 @@
-// Seletor direto de foco/modalidade (Personal, Treino Feminino, Corrida, Emagrecimento)
-// + abas de ciclo (Bronze, Prata, Ouro). Ao trocar a modalidade, todos os planos atualizam
-// seus links e foco automaticamente para levar o aluno direto para a opção escolhida.
+// Seletor pílula com indicador deslizante (estilo PricingSwitch) para o foco do plano:
+// Personal, Feminino, Corrida e Emagrecimento. Atualiza os textos e links de Bronze, Prata e Gold.
 const MODOS = {
   personal: {
     rotulo: 'Personal',
@@ -40,23 +39,35 @@ export function planos() {
   const secao = document.querySelector('.planos');
   if (!secao) return;
 
+  const switchBox = secao.querySelector('[data-switch]');
+  const indicador = secao.querySelector('[data-switch-ind]');
   const modosBtns = [...secao.querySelectorAll('.planos__modo')];
   const resumoEl = secao.querySelector('[data-modo-resumo]');
-  const abas = [...secao.querySelectorAll('.planos__aba')];
-  const cards = [...secao.querySelectorAll('.plano')];
   const notas = [...secao.querySelectorAll('[data-plano-nota]')];
   const ctas = [...secao.querySelectorAll('[data-plano-cta]')];
+
+  function posicionaIndicador(btn) {
+    if (!switchBox || !indicador || !btn) return;
+    const x = btn.offsetLeft;
+    const w = btn.offsetWidth;
+    if (!w) return;
+    indicador.style.width = `${w}px`;
+    indicador.style.transform = `translate3d(${x}px, 0, 0)`;
+  }
 
   function aplicaModo(chave) {
     const id = MODOS[chave] ? chave : 'personal';
     const m = MODOS[id];
+    let btnAtivo = modosBtns[0];
 
     modosBtns.forEach((btn) => {
       const ativo = btn.dataset.modo === id;
       btn.classList.toggle('is-ativo', ativo);
       btn.setAttribute('aria-checked', String(ativo));
+      if (ativo) btnAtivo = btn;
     });
 
+    posicionaIndicador(btnAtivo);
     if (resumoEl) resumoEl.textContent = m.resumo;
 
     for (const ciclo of ['bronze', 'prata', 'ouro']) {
@@ -86,39 +97,15 @@ export function planos() {
     });
   });
 
-  // Se vier ?modo=corrida (ou feminino / emagrecimento) na URL, já pré-seleciona
   const modoUrl = new URLSearchParams(location.search).get('modo')?.toLowerCase();
   aplicaModo(modoUrl || 'personal');
 
-  if (!abas.length || !cards.length) return;
-
-  function seleciona(id) {
-    abas.forEach((btn) => {
-      const ativo = btn.dataset.plano === id;
-      btn.classList.toggle('is-ativa', ativo);
-      btn.setAttribute('aria-selected', String(ativo));
-    });
-    cards.forEach((card) => {
-      card.classList.toggle('is-ativo', card.dataset.plano === id);
-    });
-  }
-
-  abas.forEach((btn, idx) => {
-    btn.addEventListener('click', () => seleciona(btn.dataset.plano));
-    btn.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      const prox = abas[(idx + d + abas.length) % abas.length];
-      prox.focus();
-      seleciona(prox.dataset.plano);
-    });
-  });
-
-  cards.forEach((card) => {
-    card.addEventListener('click', (e) => {
-      if (e.target instanceof Element && e.target.closest('a')) return;
-      seleciona(card.dataset.plano);
-    });
-  });
+  // Reposiciona o indicador após carregamento de fontes e redimensionamento
+  const reposiciona = () => {
+    const ativo = secao.querySelector('.planos__modo.is-ativo');
+    if (ativo) posicionaIndicador(ativo);
+  };
+  requestAnimationFrame(reposiciona);
+  document.fonts?.ready?.then(reposiciona);
+  addEventListener('resize', reposiciona, { passive: true });
 }

@@ -14,6 +14,7 @@ import { abertura } from './motion/abertura.js';
 import { criarFrase } from './motion/frase.js';
 import { criarHaltere } from './motion/haltere.js';
 import { iniciarEspecialidades } from './motion/especialidades.js';
+import { iniciarCorredor } from './motion/corredor.js';
 import { iniciarAppSim } from './motion/appSim.js';
 import { revelar } from './motion/revela.js';
 import { projeto } from './motion/projeto.js';
@@ -46,6 +47,7 @@ function iniciaResto() {
   iniciouCena = true;
   justa();
   criarFrase();
+  iniciarCorredor();
   iniciarAppSim();
   criarHaltere();
   iniciarEspecialidades();

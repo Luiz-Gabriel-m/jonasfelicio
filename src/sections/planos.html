@@ -3,106 +3,163 @@
   <div class="grao grao--escuro"></div>
   <div class="planos__dentro">
     <header class="planos__topo">
-      <div>
-        <span class="secao-tag secao-tag--clara">Presencial &amp; Consultoria Online · App próprio</span>
-        <h2 class="planos__titulo titulo">Planos</h2>
+      <div class="planos__topo-txt">
+        <span class="secao-tag secao-tag--clara">Presencial &amp; Consultoria Online · App exclusivo</span>
+        <h2 class="planos__titulo titulo" data-vcut>
+          <span class="vcut"><span>Planos</span></span>
+          <span class="vcut"><span>&amp;</span></span>
+          <span class="vcut"><span>Ciclos</span></span>
+        </h2>
+        <p class="planos__sub" data-modo-resumo>Periodização individual (presencial ou online) com biomecânica aplicada e foco em hipertrofia e força.</p>
       </div>
-      <p class="planos__sub">Selecione o foco do seu treino e escolha o ciclo. Ao clicar no plano, sua ficha já vai configurada para a modalidade escolhida.</p>
+
+      <!-- SWITCH PÍLULA COM INDICADOR DESLIZANTE (estilo PricingSwitch) -->
+      <div class="planos__switch-wrap">
+        <span class="planos__modo-label">Foco do treino</span>
+        <div class="planos__switch" role="radiogroup" aria-label="Escolher foco do plano" data-switch>
+          <span class="planos__switch-indicador" aria-hidden="true" data-switch-ind></span>
+          <button class="planos__modo is-ativo" type="button" role="radio" aria-checked="true" data-modo="personal">Personal</button>
+          <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="feminino">Feminino</button>
+          <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="corrida">Corrida</button>
+          <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="emagrecimento">Emagrecer</button>
+        </div>
+      </div>
     </header>
 
-    <!-- SELETOR DIRETO DE MODALIDADE: ao trocar (ex.: Corrida), todos os planos abaixo passam a mandar direto para ela -->
-    <div class="planos__barra-modo">
-      <span class="planos__modo-label">Foco do treino:</span>
-      <div class="planos__modos" role="radiogroup" aria-label="Escolher modalidade do plano">
-        <button class="planos__modo is-ativo" type="button" role="radio" aria-checked="true" data-modo="personal">Personal</button>
-        <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="feminino">Treino Feminino</button>
-        <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="corrida">Corrida</button>
-        <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="emagrecimento">Emagrecimento</button>
-      </div>
-      <p class="planos__modo-resumo" data-modo-resumo>Periodização individual (presencial ou online) com biomecânica aplicada e foco em hipertrofia e força.</p>
-    </div>
-
-    <div class="planos__abas" role="tablist" aria-label="Selecionar ciclo do plano">
-      <button class="planos__aba planos__aba--bronze" type="button" role="tab" id="tab-bronze" aria-controls="painel-bronze" aria-selected="false" data-plano="bronze">
-        <span class="planos__aba-nome">Bronze</span>
-        <span class="planos__aba-ciclo">Trimestral</span>
-      </button>
-      <button class="planos__aba planos__aba--prata is-ativa" type="button" role="tab" id="tab-prata" aria-controls="painel-prata" aria-selected="true" data-plano="prata">
-        <span class="planos__aba-nome">Prata</span>
-        <span class="planos__aba-ciclo">Semestral</span>
-      </button>
-      <button class="planos__aba planos__aba--ouro" type="button" role="tab" id="tab-ouro" aria-controls="painel-ouro" aria-selected="false" data-plano="ouro">
-        <span class="planos__aba-nome">Ouro</span>
-        <span class="planos__aba-ciclo">Anual</span>
-      </button>
-    </div>
-
-    <div class="planos__grade">
-      <article class="plano plano--bronze" role="tabpanel" id="painel-bronze" aria-labelledby="tab-bronze" data-plano="bronze">
-        <div class="plano__glow" aria-hidden="true"></div>
-        <div class="plano__cabeca">
-          <div class="plano__topo-linha">
-            <span class="plano__num">01</span>
-            <span class="plano__selo">Trimestral · 3 meses</span>
+    <!-- BANDEJA UNIFICADA DE 3 COLUNAS COM CARD CENTRAL ELEVADO (estilo pricing-section-3) -->
+    <div class="planos__bandeja">
+      <!-- BRONZE -->
+      <article class="plano plano--bronze" data-plano="bronze">
+        <div class="plano__corpo">
+          <div class="plano__ciclo-box">
+            <div class="plano__numero-linha">
+              <strong class="plano__numero titulo" data-plano-num="3">03</strong>
+              <span class="plano__unidade">/meses · Trimestral</span>
+            </div>
+            <span class="plano__nota-mini" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
           </div>
-          <h3 class="plano__nome titulo">Plano Bronze</h3>
-          <p class="plano__ciclo-destaque" data-plano-destaque="bronze">90 dias de direção e técnica limpa</p>
+
+          <h3 class="plano__nome titulo">Bronze</h3>
+          <p class="plano__desc" data-plano-destaque="bronze">90 dias de direção, técnica limpa e base sólida para engrenar de vez nos treinos.</p>
+
+          <div class="plano__inclui">
+            <h4 class="plano__inclui-titulo">O que inclui:</h4>
+            <ul class="plano__lista">
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span data-plano-foco="bronze">Treino sob medida de Personal no aplicativo próprio</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Avaliação física e anamnese individual</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Vídeos demonstrativos de cada exercício</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Ajuste mensal de cargas e suporte no WhatsApp</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <ul class="plano__lista">
-          <li data-plano-foco="bronze">Treino sob medida de Personal no aplicativo próprio</li>
-          <li>Avaliação física e anamnese individual</li>
-          <li>Vídeos demonstrativos de cada exercício</li>
-          <li>Ajuste mensal de cargas e suporte no WhatsApp</li>
-        </ul>
+
         <div class="plano__pe">
-          <span class="plano__valor-nota" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
           <a class="botao plano__botao plano__botao--bronze" data-plano-cta="bronze" href="./avaliacao.html?plano=bronze&amp;modalidade=personal">Escolher Bronze</a>
         </div>
       </article>
 
-      <article class="plano plano--prata is-ativo" role="tabpanel" id="painel-prata" aria-labelledby="tab-prata" data-plano="prata">
+      <!-- PRATA (DESTAQUE CENTRAL ELEVADO) -->
+      <article class="plano plano--prata is-destaque" data-plano="prata">
         <div class="plano__glow" aria-hidden="true"></div>
-        <span class="plano__faixa">Mais escolhido</span>
-        <div class="plano__cabeca">
-          <div class="plano__topo-linha">
-            <span class="plano__num">02</span>
-            <span class="plano__selo">Semestral · 6 meses</span>
+        <div class="plano__corpo">
+          <div class="plano__topo-badge">
+            <span class="plano__badge">Mais escolhido</span>
           </div>
-          <h3 class="plano__nome titulo">Plano Prata</h3>
-          <p class="plano__ciclo-destaque" data-plano-destaque="prata">6 meses para transformar seu corpo</p>
+
+          <div class="plano__ciclo-box">
+            <div class="plano__numero-linha">
+              <strong class="plano__numero titulo" data-plano-num="6">06</strong>
+              <span class="plano__unidade">/meses · Semestral</span>
+            </div>
+            <span class="plano__nota-mini" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
+          </div>
+
+          <h3 class="plano__nome titulo">Prata</h3>
+          <p class="plano__desc" data-plano-destaque="prata">6 meses de evolução visível com periodização por fases e correção biomecânica por vídeo.</p>
+
+          <div class="plano__inclui">
+            <h4 class="plano__inclui-titulo">Tudo do Bronze, mais:</h4>
+            <ul class="plano__lista">
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span data-plano-foco="prata">Periodização semestral de Personal dividida por fases</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Análise e correção biomecânica por vídeo</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Ajustes quinzenais de volume, cargas e intensidade</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Acesso completo ao app + suporte próximo</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <ul class="plano__lista">
-          <li data-plano-foco="prata">Periodização semestral de Personal dividida por fases</li>
-          <li>Tudo incluído no Plano Bronze</li>
-          <li>Correção biomecânica por vídeo</li>
-          <li>Ajustes quinzenais de volume e cargas</li>
-        </ul>
+
         <div class="plano__pe">
-          <span class="plano__valor-nota" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
           <a class="botao botao--brilho plano__botao plano__botao--prata" data-plano-cta="prata" href="./avaliacao.html?plano=prata&amp;modalidade=personal">Escolher Prata</a>
         </div>
       </article>
 
-      <article class="plano plano--ouro" role="tabpanel" id="painel-ouro" aria-labelledby="tab-ouro" data-plano="ouro">
-        <div class="plano__glow" aria-hidden="true"></div>
-        <span class="plano__faixa plano__faixa--ouro">Melhor condição</span>
-        <div class="plano__cabeca">
-          <div class="plano__topo-linha">
-            <span class="plano__num">03</span>
-            <span class="plano__selo">Anual · 12 meses</span>
+      <!-- GOLD (OURO) -->
+      <article class="plano plano--ouro" data-plano="ouro">
+        <div class="plano__corpo">
+          <div class="plano__topo-badge">
+            <span class="plano__badge plano__badge--ouro">Melhor condição</span>
           </div>
-          <h3 class="plano__nome titulo">Plano Ouro</h3>
-          <p class="plano__ciclo-destaque" data-plano-destaque="ouro">12 meses de acompanhamento VIP</p>
+
+          <div class="plano__ciclo-box">
+            <div class="plano__numero-linha">
+              <strong class="plano__numero titulo" data-plano-num="12">12</strong>
+              <span class="plano__unidade">/meses · Anual</span>
+            </div>
+            <span class="plano__nota-mini" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
+          </div>
+
+          <h3 class="plano__nome titulo">Gold</h3>
+          <p class="plano__desc" data-plano-destaque="ouro">12 meses de acompanhamento VIP com macrociclo completo e prioridade máxima.</p>
+
+          <div class="plano__inclui">
+            <h4 class="plano__inclui-titulo">Tudo do Prata, mais:</h4>
+            <ul class="plano__lista">
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span data-plano-foco="ouro">Macrociclo anual de Personal com semanas de deload</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Prioridade máxima no atendimento pelo WhatsApp</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Revisões contínuas de postura, mobilidade e prevenção</span>
+              </li>
+              <li>
+                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
+                <span>Melhor custo-benefício mensal do acompanhamento</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <ul class="plano__lista">
-          <li data-plano-foco="ouro">Macrociclo anual de Personal com semanas de deload</li>
-          <li>Tudo incluído no Plano Prata</li>
-          <li>Prioridade máxima no WhatsApp</li>
-          <li>Melhor custo-benefício mensal</li>
-        </ul>
+
         <div class="plano__pe">
-          <span class="plano__valor-nota" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
-          <a class="botao plano__botao plano__botao--ouro" data-plano-cta="ouro" href="./avaliacao.html?plano=ouro&amp;modalidade=personal">Escolher Ouro</a>
+          <a class="botao plano__botao plano__botao--ouro" data-plano-cta="ouro" href="./avaliacao.html?plano=ouro&amp;modalidade=personal">Escolher Gold</a>
         </div>
       </article>
     </div>

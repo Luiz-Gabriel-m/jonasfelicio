@@ -401,63 +401,47 @@ export function revelar() {
     }
   }
 
-  /* 04B. CONSULTORIA & PLANILHA ONLINE — borda viva + degraus progressivos + planilha semanal + grade do app */
+  /* 04B. CONSULTORIA & PLANILHA ONLINE — borda viva + corredor 3D + passos lineares + split clean */
   const consultoria = document.querySelector('#consultoria');
   if (consultoria) {
     bordaViva(consultoria, 18, 66);
     const passos = [...consultoria.querySelectorAll('.consultoria__passo')];
-    const sheet = consultoria.querySelector('.consultoria__sheet');
-    const sheetDias = [...consultoria.querySelectorAll('.consultoria__sheet-dia')];
-    const appItens = [...consultoria.querySelectorAll('.consultoria__app-item')];
+    const paineis = [...consultoria.querySelectorAll('.consultoria__painel')];
+    const cta = consultoria.querySelector('.consultoria__cta');
 
     if (passos.length) {
       gsap.from(passos, {
-        y: 36,
+        y: 28,
         opacity: 0,
-        duration: 0.78,
-        stagger: 0.12,
-        ease: 'kr-out',
-        onStart: () => semTransicao(passos),
-        clearProps: 'transform,opacity,transition',
-        scrollTrigger: { trigger: consultoria.querySelector('.consultoria__passos'), start: 'top 86%', once: true },
-      });
-    }
-
-    if (sheet) {
-      gsap.from(sheet, {
-        x: mob ? 0 : 42,
-        y: mob ? 28 : 0,
-        opacity: 0,
-        duration: 0.85,
+        duration: 0.72,
+        stagger: 0.1,
         ease: 'kr-out',
         clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: sheet, start: 'top 86%', once: true },
+        scrollTrigger: { trigger: consultoria.querySelector('.consultoria__passos'), start: 'top 88%', once: true },
       });
     }
 
-    if (sheetDias.length) {
-      gsap.from(sheetDias, {
-        x: -18,
+    if (paineis.length) {
+      gsap.from(paineis, {
+        y: 34,
         opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        delay: 0.14,
+        duration: 0.8,
+        stagger: 0.14,
+        ease: 'kr-out',
+        onStart: () => semTransicao(paineis),
+        clearProps: 'transform,opacity,transition',
+        scrollTrigger: { trigger: consultoria.querySelector('.consultoria__split'), start: 'top 86%', once: true },
+      });
+    }
+
+    if (cta) {
+      gsap.from(cta, {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
         ease: 'kr-out',
         clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: sheet || consultoria, start: 'top 84%', once: true },
-      });
-    }
-
-    if (appItens.length) {
-      gsap.from(appItens, {
-        y: 26,
-        opacity: 0,
-        duration: 0.68,
-        stagger: 0.08,
-        ease: 'kr-out',
-        onStart: () => semTransicao(appItens),
-        clearProps: 'transform,opacity,transition',
-        scrollTrigger: { trigger: consultoria.querySelector('.consultoria__app-grade'), start: 'top 88%', once: true },
+        scrollTrigger: { trigger: cta, start: 'top 92%', once: true },
       });
     }
   }
@@ -543,49 +527,96 @@ export function revelar() {
     }
   }
 
-  /* 06. PLANOS — barra de modalidade + abertura em LEQUE de cartas a partir do centro */
+  /* 06. PLANOS — VerticalCutReveal no título + TimelineContent (blur-to-sharp) + count-in dos ciclos (03/06/12) */
   const planos = document.querySelector('#planos');
   if (planos) {
-    const barraModo = planos.querySelector('.planos__barra-modo');
-    if (barraModo) {
-      gsap.from(barraModo, {
-        y: 34,
+    const palavras = [...planos.querySelectorAll('.vcut > span')];
+    const sub = planos.querySelector('.planos__sub');
+    const sw = planos.querySelector('.planos__switch-wrap');
+    const bandeja = planos.querySelector('.planos__bandeja');
+    const cardsPlano = [...planos.querySelectorAll('.plano')];
+    const nums = [...planos.querySelectorAll('[data-plano-num]')];
+
+    if (palavras.length) {
+      gsap.from(palavras, {
+        yPercent: -108,
         opacity: 0,
-        duration: 0.78,
+        duration: 0.72,
+        stagger: 0.11,
         ease: 'kr-out',
         clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: barraModo, start: 'top 88%', once: true },
+        scrollTrigger: { trigger: planos, start: 'top 84%', once: true },
       });
     }
 
-    const cardsPlano = mob
-      ? [...planos.querySelectorAll('.plano.is-ativo')]
-      : [...planos.querySelectorAll('.plano')];
-
-    // abertura em leque: Bronze sai do centro para a esquerda, Prata cresce no eixo, Ouro sai do centro para a direita
-    cardsPlano.forEach((card, idx) => {
-      const fromX = mob ? 0 : (idx === 0 ? 78 : idx === 2 ? -78 : 0);
-      const fromRot = mob ? 0 : (idx === 0 ? 3.5 : idx === 2 ? -3.5 : 0);
-      gsap.from(card, {
-        x: fromX,
-        y: 52,
-        rotation: fromRot,
-        scale: 0.9,
+    const cabecaItens = [sub, sw].filter(Boolean);
+    if (cabecaItens.length) {
+      gsap.from(cabecaItens, {
+        y: -16,
         opacity: 0,
-        duration: 0.92,
-        delay: idx === 1 ? 0 : 0.14,
+        filter: 'blur(8px)',
+        duration: 0.65,
+        stagger: 0.14,
         ease: 'kr-out',
-        onStart: () => semTransicao([card]),
-        clearProps: 'transform,opacity,transition',
-        scrollTrigger: { trigger: planos.querySelector('.planos__grade'), start: 'top 86%', once: true },
+        clearProps: 'transform,opacity,filter',
+        scrollTrigger: { trigger: planos, start: 'top 82%', once: true },
       });
-    });
+    }
+
+    if (bandeja) {
+      gsap.from(bandeja, {
+        y: -14,
+        opacity: 0,
+        filter: 'blur(8px)',
+        duration: 0.7,
+        ease: 'kr-out',
+        clearProps: 'transform,opacity,filter',
+        scrollTrigger: { trigger: bandeja, start: 'top 86%', once: true },
+      });
+    }
+
+    if (cardsPlano.length) {
+      gsap.from(cardsPlano, {
+        y: -18,
+        opacity: 0,
+        filter: 'blur(8px)',
+        duration: 0.68,
+        stagger: 0.14,
+        delay: 0.1,
+        ease: 'kr-out',
+        onStart: () => semTransicao(cardsPlano),
+        clearProps: 'transform,opacity,filter,transition',
+        scrollTrigger: { trigger: bandeja || planos, start: 'top 84%', once: true },
+      });
+    }
+
+    if (nums.length) {
+      ScrollTrigger.create({
+        trigger: bandeja || planos,
+        start: 'top 82%',
+        once: true,
+        onEnter: () => {
+          nums.forEach((el) => {
+            const alvo = Number(el.dataset.planoNum) || 0;
+            const obj = { v: 1 };
+            gsap.to(obj, {
+              v: alvo,
+              duration: 0.9,
+              ease: 'power2.out',
+              onUpdate: () => {
+                el.textContent = String(Math.round(obj.v)).padStart(2, '0');
+              },
+            });
+          });
+        },
+      });
+    }
   }
 
   /* 07. MICRO-EFEITOS DE LUZ & MAGNETISMO (somente mouse/desktop) */
   if (!TOQUE) {
     // Spotlight ciano seguindo o cursor dentro dos cards escuros
-    document.querySelectorAll('.plano, .app-card, .sobre__cursos li, .consultoria__passo, .consultoria__sheet, .consultoria__app-item').forEach((card) => {
+    document.querySelectorAll('.plano, .app-card, .sobre__cursos li, .consultoria__painel').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         const r = card.getBoundingClientRect();

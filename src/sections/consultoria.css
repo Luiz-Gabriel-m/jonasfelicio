@@ -1,5 +1,5 @@
-/* CONSULTORIA & TREINAMENTO ONLINE + PLANILHA ONLINE (#consultoria):
-   Seção escura editorial (var(--noite-2)) que sobe em diagonal sobre #projeto e entrega suavemente para #app. */
+/* CONSULTORIA & PLANILHA ONLINE (#consultoria):
+   Abertura clean com Corredor 3D em perspectiva (cqw) + 3 passos lineares + split minimalista Planilha & App. */
 .consultoria {
   position: relative;
   z-index: 2;
@@ -11,45 +11,88 @@
   margin-top: calc(-24 * var(--u));
 }
 
-.consultoria__luz {
+/* CORREDOR 3D (ImageStreamHero adaptado nativamente em cqw) */
+.consultoria__corredor {
+  position: relative;
+  width: 100%;
+  height: clamp(480px, calc(590 * var(--u)), 660px);
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(54% 58% at 50% 56%, rgba(9, 133, 192, 0.2), transparent 72%);
+}
+
+.corredor__palco {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
+}
+
+.corredor__mundo {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.corredor__card {
+  position: absolute;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #0c121b;
+  border: 1px solid rgba(56, 212, 255, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+
+.corredor__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+  filter: saturate(0.92) contrast(1.06);
+}
+
+.consultoria__corredor.is-pausado .corredor__card {
+  animation-play-state: paused !important;
+}
+
+/* Véu sutil: deixa o centro 100% legível e funde topo/base sem emenda */
+.consultoria__corredor-veu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
   background:
-    radial-gradient(48% 36% at 16% 18%, rgba(26, 163, 232, 0.2), transparent 70%),
-    radial-gradient(44% 38% at 86% 52%, rgba(56, 212, 255, 0.12), transparent 72%),
-    radial-gradient(46% 34% at 50% 92%, rgba(9, 133, 192, 0.16), transparent 70%);
+    radial-gradient(46% 54% at 50% 56%, rgba(5, 19, 34, 0.84) 0%, rgba(5, 19, 34, 0.48) 54%, rgba(5, 19, 34, 0.04) 100%),
+    linear-gradient(180deg, rgba(5, 19, 34, 0.72) 0%, rgba(5, 19, 34, 0.08) 26%, rgba(5, 19, 34, 0.08) 72%, var(--noite-2) 100%);
 }
 
-.consultoria__dentro {
+.consultoria__corredor-conteudo {
   position: relative;
-  z-index: 1;
-  max-width: 1720px;
+  z-index: 3;
+  height: 100%;
+  max-width: 960px;
   margin-inline: auto;
-  padding: calc(104 * var(--u)) var(--m) calc(96 * var(--u));
-  display: grid;
-  gap: calc(52 * var(--u));
-}
-
-/* CABEÇALHO */
-.consultoria__topo {
+  padding: calc(92 * var(--u)) var(--m) calc(44 * var(--u));
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  gap: calc(32 * var(--u));
-  flex-wrap: wrap;
+  text-align: center;
 }
 
-.consultoria__topo-esq {
+.consultoria__corredor-topo {
   display: grid;
-  gap: calc(12 * var(--u));
+  justify-items: center;
+  gap: calc(14 * var(--u));
 }
 
 .consultoria__titulo {
   font-weight: 900;
-  font-size: clamp(54px, calc(108 * var(--u)), 118px);
-  line-height: 0.87;
+  font-size: clamp(54px, calc(106 * var(--u)), 118px);
+  line-height: 0.86;
   color: var(--papel-claro);
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
 }
 
 .consultoria__titulo span {
@@ -58,125 +101,85 @@
 }
 
 .consultoria__lead {
-  max-width: calc(490 * var(--u));
-  font-size: max(15px, calc(16.5 * var(--u)));
+  max-width: 54ch;
+  font-size: max(14.5px, calc(16 * var(--u)));
   line-height: 1.56;
-  color: var(--giz-2);
+  color: var(--tinta);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
 }
 
-/* BLOCOS INTERNOS */
-.consultoria__bloco {
-  display: grid;
-  gap: calc(24 * var(--u));
-}
-
-.consultoria__bloco-topo {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(16 * var(--u));
-}
-
-.consultoria__indice {
-  flex: none;
-  display: grid;
-  place-items: center;
-  min-width: calc(42 * var(--u));
-  height: calc(42 * var(--u));
-  min-height: 36px;
-  padding: 0 8px;
-  font-family: var(--mono);
-  font-size: max(12px, calc(13 * var(--u)));
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--acento-tinta);
-  background: var(--acento-no-escuro);
-  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-}
-
-.consultoria__subtitulo {
-  font-size: clamp(32px, calc(48 * var(--u)), 54px);
-  line-height: 0.94;
-  color: var(--papel-claro);
-}
-
-.consultoria__sublead {
-  margin-top: 6px;
-  max-width: 64ch;
-  font-size: max(14px, calc(15 * var(--u)));
-  line-height: 1.52;
-  color: var(--giz-2);
-}
-
-.consultoria__sublead strong {
-  color: var(--papel-claro);
-  font-weight: 800;
-}
-
-/* 01. PASSO A PASSO DA CONSULTORIA ONLINE */
-.consultoria__passos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(22 * var(--u));
-}
-
-.consultoria__passo {
+/* CONTEÚDO ABAIXO DO CORREDOR — LIMPO, AREJADO E EDITORIAL */
+.consultoria__dentro {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: calc(14 * var(--u));
-  padding: calc(28 * var(--u)) calc(26 * var(--u));
-  background:
-    radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(56, 212, 255, 0.16), transparent 70%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 15, 24, 0.95) 68%);
-  border: 1px solid var(--borda-sutil);
-  border-top: 3px solid var(--acento);
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
-  transition: transform 0.35s var(--curva), border-color 0.35s var(--curva);
+  z-index: 3;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: calc(44 * var(--u)) var(--m) calc(96 * var(--u));
+  display: grid;
+  gap: calc(56 * var(--u));
 }
 
-@media (hover: hover) {
-  html:not(.rolando) .consultoria__passo:hover {
-    transform: translateY(-5px);
-    border-color: rgba(56, 212, 255, 0.45);
-    border-top-color: var(--brilho);
-  }
+.consultoria__secao-cabeca {
+  display: grid;
+  gap: 6px;
 }
 
-.consultoria__passo-topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.consultoria__passo-tag {
+.consultoria__kicker {
   font-family: var(--mono);
   font-size: max(10.5px, calc(11 * var(--u)));
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--acento-no-escuro);
 }
 
-.consultoria__passo-ico {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  background: rgba(26, 163, 232, 0.14);
-  border: 1px solid rgba(56, 212, 255, 0.34);
-  color: var(--acento-no-escuro);
+.consultoria__subtitulo {
+  font-size: clamp(32px, calc(46 * var(--u)), 52px);
+  line-height: 0.94;
+  color: var(--papel-claro);
 }
 
-.consultoria__passo-ico svg {
-  width: 20px;
-  height: 20px;
+/* 01. 3 PASSOS MINIMALISTAS EM LINHA (SEM CAIXAS PESADAS) */
+.consultoria__etapas-wrap {
+  display: grid;
+  gap: calc(28 * var(--u));
+}
+
+.consultoria__passos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(36 * var(--u));
+  padding-top: calc(26 * var(--u));
+  border-top: 1px solid var(--borda-sutil);
+}
+
+.consultoria__passo {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-left: calc(18 * var(--u));
+  border-left: 2px solid rgba(56, 212, 255, 0.34);
+  transition: border-color 0.3s var(--curva);
+}
+
+@media (hover: hover) {
+  html:not(.rolando) .consultoria__passo:hover {
+    border-left-color: var(--brilho);
+  }
+}
+
+.consultoria__passo-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--acento-no-escuro);
 }
 
 .consultoria__passo-titulo {
   margin: 0;
-  font-size: max(18px, calc(20 * var(--u)));
+  font-size: max(17.5px, calc(19.5 * var(--u)));
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -185,414 +188,207 @@
 
 .consultoria__passo-txt {
   font-size: max(14px, calc(14.8 * var(--u)));
-  line-height: 1.54;
+  line-height: 1.56;
   color: var(--giz-2);
 }
 
-.consultoria__passo-tags {
-  margin-top: auto;
-  padding-top: calc(14 * var(--u));
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.consultoria__passo-tags li {
-  padding: 4px 10px;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* 02. PLANILHA ONLINE (CORRIDA / PERIODIZAÇÃO) */
-.consultoria__planilha {
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: calc(44 * var(--u));
-  align-items: center;
-  padding-top: calc(42 * var(--u));
-  border-top: 1px solid var(--borda-sutil);
-}
-
-.consultoria__planilha-info {
+/* 02 & 03. SPLIT LIMPO: PLANILHA ONLINE + ACESSO AO APP */
+.consultoria__split {
   display: grid;
-  gap: calc(22 * var(--u));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(28 * var(--u));
+  align-items: stretch;
 }
 
-.consultoria__lista-editorial {
-  display: grid;
-  border-top: 1px solid var(--borda-sutil);
-}
-
-.consultoria__lista-editorial li {
-  display: grid;
-  grid-template-columns: calc(38 * var(--u)) 1fr;
-  gap: calc(14 * var(--u));
-  align-items: baseline;
-  padding: calc(16 * var(--u)) 0;
-  border-bottom: 1px solid var(--borda-sutil);
-}
-
-.consultoria__item-num {
-  font-family: var(--mono);
-  font-size: max(11.5px, calc(12.5 * var(--u)));
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--brilho);
-}
-
-.consultoria__lista-editorial h4 {
-  margin: 0;
-  font-size: max(16px, calc(17.5 * var(--u)));
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--papel-claro);
-}
-
-.consultoria__lista-editorial p {
-  margin-top: 5px;
-  font-size: max(13.5px, calc(14.5 * var(--u)));
-  line-height: 1.5;
-  color: var(--giz-2);
-}
-
-.consultoria__lista-editorial strong {
-  color: var(--papel-claro);
-  font-weight: 700;
-}
-
-.consultoria__integracoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.consultoria__chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 12px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--papel-claro);
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(56, 212, 255, 0.28);
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
-
-.consultoria__chip--destaque {
-  background: rgba(26, 163, 232, 0.2);
-  border-color: var(--brilho);
-  color: var(--brilho);
-}
-
-.consultoria__chip--futuro {
-  color: var(--giz-2);
-  border-color: rgba(211, 212, 214, 0.2);
-  border-style: dashed;
-}
-
-/* Preview editorial da Planilha Semanal */
-.consultoria__sheet {
+.consultoria__painel {
   position: relative;
-  display: grid;
-  gap: calc(18 * var(--u));
-  padding: calc(28 * var(--u)) calc(26 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(22 * var(--u));
+  padding: calc(34 * var(--u)) calc(32 * var(--u));
+  background:
+    radial-gradient(280px circle at var(--gx, 50%) var(--gy, 0%), rgba(56, 212, 255, 0.13), transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.04) 0%, rgba(8, 12, 19, 0.92) 100%);
+  border: 1px solid var(--borda-sutil);
+  border-top: 2px solid rgba(56, 212, 255, 0.42);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  transition: border-color 0.35s var(--curva), transform 0.35s var(--curva);
+}
+
+.consultoria__painel--app {
+  border-top-color: var(--brilho);
   background:
     radial-gradient(280px circle at var(--gx, 50%) var(--gy, 0%), rgba(56, 212, 255, 0.16), transparent 72%),
-    linear-gradient(160deg, rgba(14, 24, 38, 0.96) 0%, rgba(8, 11, 17, 0.98) 100%);
-  border: 1px solid rgba(56, 212, 255, 0.34);
-  border-left: 3px solid var(--brilho);
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62);
+    linear-gradient(165deg, rgba(26, 163, 232, 0.09) 0%, rgba(8, 12, 19, 0.94) 100%);
 }
 
-.consultoria__sheet-topo {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding-bottom: calc(14 * var(--u));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+@media (hover: hover) {
+  html:not(.rolando) .consultoria__painel:hover {
+    border-color: rgba(56, 212, 255, 0.42);
+    transform: translateY(-3px);
+  }
 }
 
-.consultoria__sheet-tag {
-  display: block;
+.consultoria__painel-lead {
+  font-size: max(14px, calc(15 * var(--u)));
+  line-height: 1.56;
+  color: var(--giz-2);
+}
+
+.consultoria__painel-lead strong {
+  color: var(--papel-claro);
+  font-weight: 800;
+}
+
+/* Mini resumo semanal ultra-limpo da planilha */
+.consultoria__semana {
+  display: grid;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.consultoria__semana li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.consultoria__dia {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--acento-no-escuro);
+}
+
+.consultoria__semana strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--papel-claro);
+}
+
+.consultoria__semana em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--giz-2);
+  white-space: nowrap;
+}
+
+.consultoria__metricas {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.consultoria__metricas-rotulo {
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--acento-no-escuro);
-}
-
-.consultoria__sheet-titulo {
-  display: block;
-  margin-top: 5px;
-  font-size: max(26px, calc(34 * var(--u)));
-  line-height: 0.95;
-  color: var(--papel-claro);
-}
-
-.consultoria__sheet-badge {
-  flex: none;
-  padding: 5px 11px;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brilho-tinta);
-  background: var(--brilho);
-  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-}
-
-.consultoria__sheet-dias {
-  display: grid;
-  gap: 9px;
-}
-
-.consultoria__sheet-dia {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 12px;
-  background: rgba(255, 255, 255, 0.032);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.consultoria__sheet-dia.is-atual {
-  background: rgba(26, 163, 232, 0.14);
-  border-color: rgba(56, 212, 255, 0.45);
-}
-
-.consultoria__dia-sigla {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--acento-no-escuro);
-}
-
-.consultoria__dia-info strong {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--papel-claro);
-  line-height: 1.25;
-}
-
-.consultoria__dia-info span {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
   color: var(--giz-2);
 }
 
-.consultoria__dia-status {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--giz-2);
-  white-space: nowrap;
-}
-
-.consultoria__sheet-dia.is-feito .consultoria__dia-status {
-  color: var(--brilho);
-}
-
-.consultoria__sheet-dia.is-atual .consultoria__dia-status {
-  padding: 3px 8px;
-  background: var(--brilho);
-  color: var(--brilho-tinta);
-}
-
-.consultoria__sheet-feedback {
-  padding: 13px 14px;
-  background: rgba(5, 19, 34, 0.92);
-  border: 1px solid rgba(56, 212, 255, 0.24);
-  display: grid;
-  gap: 6px;
-}
-
-.consultoria__sheet-fb-topo {
+.consultoria__chips {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   flex-wrap: wrap;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--giz-2);
+  gap: 7px;
 }
 
-.consultoria__sheet-fb-topo strong {
-  color: var(--brilho);
-  font-weight: 700;
-}
-
-.consultoria__sheet-feedback p {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--tinta);
-}
-
-/* 03. ACESSO EXCLUSIVO AO APLICATIVO + CTA */
-.consultoria__app-acesso {
-  padding: calc(36 * var(--u)) calc(34 * var(--u));
-  background: linear-gradient(155deg, rgba(26, 163, 232, 0.12) 0%, rgba(10, 15, 24, 0.96) 54%, rgba(8, 10, 14, 0.99) 100%);
-  border: 1px solid rgba(56, 212, 255, 0.34);
-  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
-  box-shadow: 0 26px 68px rgba(0, 0, 0, 0.56);
-}
-
-.consultoria__app-topo {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: calc(24 * var(--u));
-  flex-wrap: wrap;
-}
-
-.consultoria__login-selo {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 15px;
+.consultoria__chips span {
+  padding: 5px 10px;
   font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--tinta);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.consultoria__chips span.is-destaque {
   color: var(--brilho);
-  background: rgba(56, 212, 255, 0.1);
-  border: 1px solid rgba(56, 212, 255, 0.38);
-  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  border-color: rgba(56, 212, 255, 0.5);
+  background: rgba(56, 212, 255, 0.12);
 }
 
-.consultoria__login-selo svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
+.consultoria__chips span.is-futuro {
+  color: var(--giz-2);
+  border-style: dashed;
 }
 
-.consultoria__app-grade {
+/* Lista limpa do que o aluno encontra dentro do App */
+.consultoria__app-lista {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-  gap: calc(14 * var(--u));
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-.consultoria__app-item {
+.consultoria__app-lista li {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: 9px;
-  padding: calc(20 * var(--u)) calc(18 * var(--u));
-  background:
-    radial-gradient(200px circle at var(--gx, 50%) var(--gy, 0%), rgba(56, 212, 255, 0.16), transparent 72%),
-    rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-left: 2px solid var(--acento);
-  transition: transform 0.3s var(--curva), border-color 0.3s var(--curva);
+  gap: 2px;
+  padding: 11px 0 11px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-@media (hover: hover) {
-  html:not(.rolando) .consultoria__app-item:hover {
-    transform: translateY(-3px);
-    border-color: rgba(56, 212, 255, 0.42);
-    border-left-color: var(--brilho);
-  }
+.consultoria__app-lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 9px;
+  height: 3.5px;
+  background: var(--brilho);
+  transform: skewX(-28deg);
 }
 
-.consultoria__app-ico {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  background: rgba(26, 163, 232, 0.14);
-  border: 1px solid rgba(56, 212, 255, 0.3);
-  color: var(--acento-no-escuro);
-}
-
-.consultoria__app-ico svg {
-  width: 17px;
-  height: 17px;
-}
-
-.consultoria__app-item h4 {
-  margin: 0;
-  font-size: max(14.5px, calc(15.5 * var(--u)));
+.consultoria__app-lista strong {
+  font-size: 14.5px;
   font-weight: 800;
-  line-height: 1.22;
   color: var(--papel-claro);
 }
 
-.consultoria__app-item p {
-  font-size: max(12.5px, calc(13.2 * var(--u)));
-  line-height: 1.46;
+.consultoria__app-lista span {
+  font-size: 13px;
+  line-height: 1.44;
   color: var(--giz-2);
 }
 
-/* CTA FINAL DA SEÇÃO */
-.consultoria__cta-barra {
+/* CTA FINAL CENTRALIZADO */
+.consultoria__cta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: calc(24 * var(--u));
-  flex-wrap: wrap;
-  padding-top: calc(24 * var(--u));
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.consultoria__cta-texto strong {
-  display: block;
-  font-size: max(28px, calc(36 * var(--u)));
-  line-height: 0.95;
-  color: var(--papel-claro);
-}
-
-.consultoria__cta-texto p {
-  margin-top: 6px;
-  max-width: 54ch;
-  font-size: max(13.5px, calc(14.5 * var(--u)));
-  line-height: 1.48;
-  color: var(--giz-2);
-}
-
-.consultoria__cta-acoes {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
 .consultoria__cta-prim {
   height: 54px;
-  padding: 0 30px;
+  padding: 0 34px;
   font-size: 13.5px;
   letter-spacing: 0.05em;
 }
 
-.consultoria__cta-sec {
-  height: 54px;
-  padding: 0 24px;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  --b-fundo: rgba(255, 255, 255, 0.06);
-  --b-cor: var(--papel-claro);
-  --b-enche: var(--papel-claro);
-  --b-cor-2: #08090b;
-  border: 1px solid rgba(56, 212, 255, 0.42);
+.consultoria__cta-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acento-no-escuro);
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(56, 212, 255, 0.35);
+  transition: color 0.25s var(--curva), border-color 0.25s var(--curva);
+}
+
+@media (hover: hover) {
+  html:not(.rolando) .consultoria__cta-link:hover {
+    color: var(--papel-claro);
+    border-bottom-color: var(--papel-claro);
+  }
 }
