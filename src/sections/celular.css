@@ -156,6 +156,26 @@
   .projeto__texto { min-width: 0; max-width: none; }
   .projeto__botao { justify-self: start; margin-top: 6px; }
 
+  /* CONSULTORIA & PLANILHA ONLINE NO CELULAR */
+  .consultoria { clip-path: polygon(0 26px, 100% 0, 100% 100%, 0 100%); margin-top: -12px; }
+  .consultoria__dentro { padding: 78px var(--m) 72px; gap: 36px; }
+  .consultoria__titulo { font-size: clamp(46px, 13.5vw, 60px); }
+  .consultoria__subtitulo { font-size: clamp(28px, 8.6vw, 38px); }
+  .consultoria__indice { min-width: 34px; height: 34px; font-size: 11px; }
+  .consultoria__passos { grid-template-columns: 1fr; gap: 14px; }
+  .consultoria__passo { padding: 22px 18px; gap: 12px; }
+  .consultoria__planilha { grid-template-columns: 1fr; gap: 26px; padding-top: 28px; }
+  .consultoria__lista-editorial li { grid-template-columns: 30px 1fr; gap: 10px; padding: 14px 0; }
+  .consultoria__sheet { padding: 20px 16px; gap: 14px; }
+  .consultoria__sheet-dia { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 9px; padding: 10px; }
+  .consultoria__app-acesso { padding: 24px 18px; gap: 20px; }
+  .consultoria__app-grade { grid-template-columns: 1fr; gap: 10px; }
+  .consultoria__app-item { padding: 16px 15px; }
+  .consultoria__cta-barra { flex-direction: column; align-items: stretch; gap: 16px; padding-top: 20px; }
+  .consultoria__cta-acoes { flex-direction: column; align-items: stretch; width: 100%; }
+  .consultoria__cta-prim,
+  .consultoria__cta-sec { width: 100%; height: 50px; padding: 0 18px; font-size: 12.5px; white-space: normal; text-align: center; line-height: 1.2; }
+
   /* APLICATIVO EXCLUSIVO NO CELULAR */
   .app-sec { clip-path: polygon(0 26px, 100% 0, 100% 100%, 0 100%); margin-top: -12px; }
   .app-sec__dentro { padding: 80px var(--m) 72px; gap: 32px; }
@@ -235,6 +255,12 @@
   .plano__nome { font-size: clamp(40px, 5vw, 52px); }
   .projeto__pe { grid-template-columns: 1fr auto; gap: 14px 24px; }
   .projeto__nome { grid-column: 1 / -1; }
+  /* CONSULTORIA & PLANILHA NO TABLET */
+  .consultoria__dentro { padding: 88px var(--m) 82px; gap: 42px; }
+  .consultoria__titulo { font-size: clamp(58px, 8vw, 84px); }
+  .consultoria__passos { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .consultoria__planilha { grid-template-columns: 1fr; gap: 32px; }
+  .consultoria__app-grade { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   /* APLICATIVO NO TABLET (761px a 1080px): mockup central em cima e 4 cards em grade 2x2 abaixo */
   .app-sec__dentro { padding: 92px var(--m) 84px; gap: 36px; }
   .app-sec__titulo { font-size: clamp(56px, 8vw, 82px); }
@@ -248,4 +274,6 @@
   .planos__aba-nome { font-size: 17px; }
   .planos__aba-ciclo { font-size: 8.5px; letter-spacing: 0.04em; }
   .esp__titulo { font-size: clamp(48px, 15vw, 58px); }
+  .consultoria__titulo { font-size: clamp(40px, 13vw, 48px); }
+  .consultoria__sheet-topo { flex-direction: column; gap: 10px; }
 }

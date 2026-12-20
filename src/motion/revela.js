@@ -401,6 +401,67 @@ export function revelar() {
     }
   }
 
+  /* 04B. CONSULTORIA & PLANILHA ONLINE — borda viva + degraus progressivos + planilha semanal + grade do app */
+  const consultoria = document.querySelector('#consultoria');
+  if (consultoria) {
+    bordaViva(consultoria, 18, 66);
+    const passos = [...consultoria.querySelectorAll('.consultoria__passo')];
+    const sheet = consultoria.querySelector('.consultoria__sheet');
+    const sheetDias = [...consultoria.querySelectorAll('.consultoria__sheet-dia')];
+    const appItens = [...consultoria.querySelectorAll('.consultoria__app-item')];
+
+    if (passos.length) {
+      gsap.from(passos, {
+        y: 36,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.12,
+        ease: 'kr-out',
+        onStart: () => semTransicao(passos),
+        clearProps: 'transform,opacity,transition',
+        scrollTrigger: { trigger: consultoria.querySelector('.consultoria__passos'), start: 'top 86%', once: true },
+      });
+    }
+
+    if (sheet) {
+      gsap.from(sheet, {
+        x: mob ? 0 : 42,
+        y: mob ? 28 : 0,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'kr-out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: sheet, start: 'top 86%', once: true },
+      });
+    }
+
+    if (sheetDias.length) {
+      gsap.from(sheetDias, {
+        x: -18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        delay: 0.14,
+        ease: 'kr-out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: sheet || consultoria, start: 'top 84%', once: true },
+      });
+    }
+
+    if (appItens.length) {
+      gsap.from(appItens, {
+        y: 26,
+        opacity: 0,
+        duration: 0.68,
+        stagger: 0.08,
+        ease: 'kr-out',
+        onStart: () => semTransicao(appItens),
+        clearProps: 'transform,opacity,transition',
+        scrollTrigger: { trigger: consultoria.querySelector('.consultoria__app-grade'), start: 'top 88%', once: true },
+      });
+    }
+  }
+
   /* 05. APLICATIVO EXCLUSIVO — celular levitando em 3D + cards EXPANDINDO de dentro do smartphone */
   const app = document.querySelector('#app');
   if (app) {
@@ -524,7 +585,7 @@ export function revelar() {
   /* 07. MICRO-EFEITOS DE LUZ & MAGNETISMO (somente mouse/desktop) */
   if (!TOQUE) {
     // Spotlight ciano seguindo o cursor dentro dos cards escuros
-    document.querySelectorAll('.plano, .app-card, .sobre__cursos li').forEach((card) => {
+    document.querySelectorAll('.plano, .app-card, .sobre__cursos li, .consultoria__passo, .consultoria__sheet, .consultoria__app-item').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         const r = card.getBoundingClientRect();

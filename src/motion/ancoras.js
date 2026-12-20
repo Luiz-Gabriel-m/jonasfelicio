@@ -1,7 +1,7 @@
 // Links internos (#secao) com rolagem direta e fluida para todas as seções da página.
 import { alturaTela, CELULAR } from './ease.js';
 
-const ORDEM = ['assinadas', 'sobre', 'treino-feminino', 'corrida', 'projeto', 'app', 'planos', 'contato'];
+const ORDEM = ['assinadas', 'sobre', 'treino-feminino', 'corrida', 'projeto', 'consultoria', 'app', 'planos', 'contato'];
 
 export function ancoras({ lenis }) {
   function destino(id) {
