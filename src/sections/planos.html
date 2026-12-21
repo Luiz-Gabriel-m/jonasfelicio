@@ -1,167 +1,554 @@
 <section class="planos" id="planos" data-cena>
   <div class="planos__luz" aria-hidden="true"></div>
   <div class="grao grao--escuro"></div>
+
   <div class="planos__dentro">
     <header class="planos__topo">
       <div class="planos__topo-txt">
-        <span class="secao-tag secao-tag--clara">Presencial &amp; Consultoria Online · App exclusivo</span>
+        <span class="secao-tag secao-tag--clara">Presencial &amp; Online · Valores oficiais</span>
         <h2 class="planos__titulo titulo" data-vcut>
           <span class="vcut"><span>Planos</span></span>
           <span class="vcut"><span>&amp;</span></span>
-          <span class="vcut"><span>Ciclos</span></span>
+          <span class="vcut"><span>Valores</span></span>
         </h2>
-        <p class="planos__sub" data-modo-resumo>Periodização individual (presencial ou online) com biomecânica aplicada e foco em hipertrofia e força.</p>
+        <p class="planos__sub" data-cat-resumo>Acompanhamento presencial individual com frequência semanal flexível. Escolha quantas vezes por semana quer treinar.</p>
       </div>
 
-      <!-- SWITCH PÍLULA COM INDICADOR DESLIZANTE (estilo PricingSwitch) -->
+      <!-- SELETOR DAS 4 CATEGORIAS COM INDICADOR DESLIZANTE (DESKTOP) E GRADE 2x2 (MOBILE) -->
       <div class="planos__switch-wrap">
-        <span class="planos__modo-label">Foco do treino</span>
-        <div class="planos__switch" role="radiogroup" aria-label="Escolher foco do plano" data-switch>
+        <span class="planos__modo-label">Escolha a categoria</span>
+        <div class="planos__switch" role="tablist" aria-label="Categorias de planos Jonas Felicio" data-switch>
           <span class="planos__switch-indicador" aria-hidden="true" data-switch-ind></span>
-          <button class="planos__modo is-ativo" type="button" role="radio" aria-checked="true" data-modo="personal">Personal</button>
-          <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="feminino">Feminino</button>
-          <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="corrida">Corrida</button>
-          <button class="planos__modo" type="button" role="radio" aria-checked="false" data-modo="emagrecimento">Emagrecer</button>
+          <button class="planos__modo is-ativo" type="button" role="tab" id="tab-personal-mensal" aria-controls="cat-personal-mensal" aria-selected="true" data-cat="personal-mensal">Personal Mensal</button>
+          <button class="planos__modo" type="button" role="tab" id="tab-personal-trimestral" aria-controls="cat-personal-trimestral" aria-selected="false" data-cat="personal-trimestral">Personal Trimestral</button>
+          <button class="planos__modo" type="button" role="tab" id="tab-consultoria-musculacao" aria-controls="cat-consultoria-musculacao" aria-selected="false" data-cat="consultoria-musculacao">Consultoria Musculação</button>
+          <button class="planos__modo" type="button" role="tab" id="tab-consultoria-planilha" aria-controls="cat-consultoria-planilha" aria-selected="false" data-cat="consultoria-planilha">Planilha de Treino</button>
         </div>
       </div>
     </header>
 
-    <!-- BANDEJA UNIFICADA DE 3 COLUNAS COM CARD CENTRAL ELEVADO (estilo pricing-section-3) -->
-    <div class="planos__bandeja">
-      <!-- BRONZE -->
-      <article class="plano plano--bronze" data-plano="bronze">
-        <div class="plano__corpo">
-          <div class="plano__ciclo-box">
-            <div class="plano__numero-linha">
-              <strong class="plano__numero titulo" data-plano-num="3">03</strong>
-              <span class="plano__unidade">/meses · Trimestral</span>
+    <!-- 1. PERSONAL (MENSAL) -->
+    <div class="planos__painel is-ativo" role="tabpanel" id="cat-personal-mensal" aria-labelledby="tab-personal-mensal" data-painel="personal-mensal">
+      <div class="planos__cat-cabeca">
+        <span class="planos__cat-num">01</span>
+        <h3 class="planos__cat-titulo titulo">Personal · Mensal</h3>
+        <span class="planos__cat-meta">Atendimento presencial · 2x a 5x por semana</span>
+      </div>
+
+      <div class="planos__bandeja planos__bandeja--4">
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">8 aulas/mês</span>
+            <h4 class="plano__nome titulo">2x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">240</strong>
+              <span class="plano__periodo">/mês</span>
             </div>
-            <span class="plano__nota-mini" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
-          </div>
-
-          <h3 class="plano__nome titulo">Bronze</h3>
-          <p class="plano__desc" data-plano-destaque="bronze">90 dias de direção, técnica limpa e base sólida para engrenar de vez nos treinos.</p>
-
-          <div class="plano__inclui">
-            <h4 class="plano__inclui-titulo">O que inclui:</h4>
+            <p class="plano__desc">Ideal para criar constância com técnica limpa e progressão segura.</p>
             <ul class="plano__lista">
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span data-plano-foco="bronze">Treino sob medida de Personal no aplicativo próprio</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Avaliação física e anamnese individual</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Vídeos demonstrativos de cada exercício</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Ajuste mensal de cargas e suporte no WhatsApp</span>
-              </li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>8 aulas presenciais no mês</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Treino individualizado e ajustes técnicos</span></li>
             </ul>
           </div>
-        </div>
-
-        <div class="plano__pe">
-          <a class="botao plano__botao plano__botao--bronze" data-plano-cta="bronze" href="./avaliacao.html?plano=bronze&amp;modalidade=personal">Escolher Bronze</a>
-        </div>
-      </article>
-
-      <!-- PRATA (DESTAQUE CENTRAL ELEVADO) -->
-      <article class="plano plano--prata is-destaque" data-plano="prata">
-        <div class="plano__glow" aria-hidden="true"></div>
-        <div class="plano__corpo">
-          <div class="plano__topo-badge">
-            <span class="plano__badge">Mais escolhido</span>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20plano%20Personal%20(mensal)%20%E2%80%94%202x%2Fsemana%20(8%20aulas%2Fm%C3%AAs)%20%E2%80%94%20R%24%20240." target="_blank" rel="noopener noreferrer">Escolher 2x/semana</a>
           </div>
+        </article>
 
-          <div class="plano__ciclo-box">
-            <div class="plano__numero-linha">
-              <strong class="plano__numero titulo" data-plano-num="6">06</strong>
-              <span class="plano__unidade">/meses · Semestral</span>
+        <article class="plano is-destaque">
+          <div class="plano__glow" aria-hidden="true"></div>
+          <div class="plano__corpo">
+            <div class="plano__topo-badge">
+              <span class="plano__badge">Mais escolhido</span>
             </div>
-            <span class="plano__nota-mini" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
-          </div>
-
-          <h3 class="plano__nome titulo">Prata</h3>
-          <p class="plano__desc" data-plano-destaque="prata">6 meses de evolução visível com periodização por fases e correção biomecânica por vídeo.</p>
-
-          <div class="plano__inclui">
-            <h4 class="plano__inclui-titulo">Tudo do Bronze, mais:</h4>
+            <span class="plano__etiqueta">12 aulas/mês</span>
+            <h4 class="plano__nome titulo">3x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">360</strong>
+              <span class="plano__periodo">/mês</span>
+            </div>
+            <p class="plano__desc">Equilíbrio perfeito entre estímulo semanal, recuperação e evolução visível.</p>
             <ul class="plano__lista">
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span data-plano-foco="prata">Periodização semestral de Personal dividida por fases</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Análise e correção biomecânica por vídeo</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Ajustes quinzenais de volume, cargas e intensidade</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Acesso completo ao app + suporte próximo</span>
-              </li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>12 aulas presenciais no mês</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Acompanhamento de cargas e biomecânica</span></li>
             </ul>
           </div>
-        </div>
-
-        <div class="plano__pe">
-          <a class="botao botao--brilho plano__botao plano__botao--prata" data-plano-cta="prata" href="./avaliacao.html?plano=prata&amp;modalidade=personal">Escolher Prata</a>
-        </div>
-      </article>
-
-      <!-- GOLD (OURO) -->
-      <article class="plano plano--ouro" data-plano="ouro">
-        <div class="plano__corpo">
-          <div class="plano__topo-badge">
-            <span class="plano__badge plano__badge--ouro">Melhor condição</span>
+          <div class="plano__pe">
+            <a class="botao botao--brilho plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20plano%20Personal%20(mensal)%20%E2%80%94%203x%2Fsemana%20(12%20aulas%2Fm%C3%AAs)%20%E2%80%94%20R%24%20360." target="_blank" rel="noopener noreferrer">Escolher 3x/semana</a>
           </div>
+        </article>
 
-          <div class="plano__ciclo-box">
-            <div class="plano__numero-linha">
-              <strong class="plano__numero titulo" data-plano-num="12">12</strong>
-              <span class="plano__unidade">/meses · Anual</span>
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">16 aulas/mês</span>
+            <h4 class="plano__nome titulo">4x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">400</strong>
+              <span class="plano__periodo">/mês</span>
             </div>
-            <span class="plano__nota-mini" data-plano-nota>Foco: Personal · Valores no WhatsApp</span>
-          </div>
-
-          <h3 class="plano__nome titulo">Gold</h3>
-          <p class="plano__desc" data-plano-destaque="ouro">12 meses de acompanhamento VIP com macrociclo completo e prioridade máxima.</p>
-
-          <div class="plano__inclui">
-            <h4 class="plano__inclui-titulo">Tudo do Prata, mais:</h4>
+            <p class="plano__desc">Ritmo acelerado para ganho de força, definição e recomposição corporal.</p>
             <ul class="plano__lista">
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span data-plano-foco="ouro">Macrociclo anual de Personal com semanas de deload</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Prioridade máxima no atendimento pelo WhatsApp</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Revisões contínuas de postura, mobilidade e prevenção</span>
-              </li>
-              <li>
-                <span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span>
-                <span>Melhor custo-benefício mensal do acompanhamento</span>
-              </li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>16 aulas presenciais no mês</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Divisão estratégica por grupos musculares</span></li>
             </ul>
           </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20plano%20Personal%20(mensal)%20%E2%80%94%204x%2Fsemana%20(16%20aulas%2Fm%C3%AAs)%20%E2%80%94%20R%24%20400." target="_blank" rel="noopener noreferrer">Escolher 4x/semana</a>
+          </div>
+        </article>
+
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">20 aulas/mês</span>
+            <h4 class="plano__nome titulo">5x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">460</strong>
+              <span class="plano__periodo">/mês</span>
+            </div>
+            <p class="plano__desc">Frequência máxima para quem busca acompanhamento diário de perto.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>20 aulas presenciais no mês</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Controle fino de volume e intensidade</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20plano%20Personal%20(mensal)%20%E2%80%94%205x%2Fsemana%20(20%20aulas%2Fm%C3%AAs)%20%E2%80%94%20R%24%20460." target="_blank" rel="noopener noreferrer">Escolher 5x/semana</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="planos__obs">Observação: o plano mensal é alinhado conforme os dias e horários disponíveis na agenda.</p>
+    </div>
+
+    <!-- 2. PERSONAL (PACOTE TRIMESTRAL / 3 MESES) -->
+    <div class="planos__painel" role="tabpanel" id="cat-personal-trimestral" aria-labelledby="tab-personal-trimestral" data-painel="personal-trimestral" hidden>
+      <div class="planos__cat-cabeca">
+        <span class="planos__cat-num">02</span>
+        <h3 class="planos__cat-titulo titulo">Personal · Pacote Trimestral</h3>
+        <span class="planos__cat-meta">Ciclo de 3 meses · Condições com 10% e 15% off</span>
+      </div>
+
+      <div class="planos__bandeja planos__bandeja--4">
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">24 aulas · 3 meses</span>
+            <h4 class="plano__nome titulo">2x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">600</strong>
+              <span class="plano__periodo">/3 meses</span>
+            </div>
+            <div class="plano__descontos" aria-label="Opções com desconto">
+              <div><span>10% off</span><strong>R$ 540</strong></div>
+              <div><span>15% off</span><strong>R$ 510</strong></div>
+            </div>
+            <p class="plano__desc">90 dias de acompanhamento presencial com base estruturada e regularidade.</p>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20Pacote%20Trimestral%20de%20Personal%20(3%20meses)%20%E2%80%94%202x%2Fsemana%20(24%20aulas)%20%E2%80%94%20R%24%20600%20(10%25%20off%3A%20R%24%20540%20%7C%2015%25%20off%3A%20R%24%20510)." target="_blank" rel="noopener noreferrer">Escolher 2x Trimestral</a>
+          </div>
+        </article>
+
+        <article class="plano is-destaque">
+          <div class="plano__glow" aria-hidden="true"></div>
+          <div class="plano__corpo">
+            <div class="plano__topo-badge">
+              <span class="plano__badge">Mais escolhido</span>
+            </div>
+            <span class="plano__etiqueta">36 aulas · 3 meses</span>
+            <h4 class="plano__nome titulo">3x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">900</strong>
+              <span class="plano__periodo">/3 meses</span>
+            </div>
+            <div class="plano__descontos" aria-label="Opções com desconto">
+              <div><span>10% off</span><strong>R$ 810</strong></div>
+              <div><span>15% off</span><strong>R$ 765</strong></div>
+            </div>
+            <p class="plano__desc">Ciclo completo de 3 meses para consolidar força, técnica e resultados reais.</p>
+          </div>
+          <div class="plano__pe">
+            <a class="botao botao--brilho plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20Pacote%20Trimestral%20de%20Personal%20(3%20meses)%20%E2%80%94%203x%2Fsemana%20(36%20aulas)%20%E2%80%94%20R%24%20900%20(10%25%20off%3A%20R%24%20810%20%7C%2015%25%20off%3A%20R%24%20765)." target="_blank" rel="noopener noreferrer">Escolher 3x Trimestral</a>
+          </div>
+        </article>
+
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">48 aulas · 3 meses</span>
+            <h4 class="plano__nome titulo">4x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">1.200</strong>
+              <span class="plano__periodo">/3 meses</span>
+            </div>
+            <div class="plano__descontos" aria-label="Opções com desconto">
+              <div><span>10% off</span><strong>R$ 1.080</strong></div>
+              <div><span>15% off</span><strong>R$ 1.020</strong></div>
+            </div>
+            <p class="plano__desc">Volume consistente por 12 semanas para hipertrofia e definição acelerada.</p>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20Pacote%20Trimestral%20de%20Personal%20(3%20meses)%20%E2%80%94%204x%2Fsemana%20(48%20aulas)%20%E2%80%94%20R%24%201.200%20(10%25%20off%3A%20R%24%201.080%20%7C%2015%25%20off%3A%20R%24%201.020)." target="_blank" rel="noopener noreferrer">Escolher 4x Trimestral</a>
+          </div>
+        </article>
+
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">60 aulas · 3 meses</span>
+            <h4 class="plano__nome titulo">5x/semana</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">1.500</strong>
+              <span class="plano__periodo">/3 meses</span>
+            </div>
+            <div class="plano__descontos" aria-label="Opções com desconto">
+              <div><span>10% off</span><strong>R$ 1.350</strong></div>
+              <div><span>15% off</span><strong>R$ 1.275</strong></div>
+            </div>
+            <p class="plano__desc">Imersão presencial de 60 aulas em 3 meses para transformação de alto nível.</p>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20saber%20sobre%20o%20Pacote%20Trimestral%20de%20Personal%20(3%20meses)%20%E2%80%94%205x%2Fsemana%20(60%20aulas)%20%E2%80%94%20R%24%201.500%20(10%25%20off%3A%20R%24%201.350%20%7C%2015%25%20off%3A%20R%24%201.275)." target="_blank" rel="noopener noreferrer">Escolher 5x Trimestral</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 3. CONSULTORIA — MUSCULAÇÃO -->
+    <div class="planos__painel" role="tabpanel" id="cat-consultoria-musculacao" aria-labelledby="tab-consultoria-musculacao" data-painel="consultoria-musculacao" hidden>
+      <div class="planos__cat-cabeca">
+        <span class="planos__cat-num">03</span>
+        <h3 class="planos__cat-titulo titulo">Consultoria · Musculação</h3>
+        <span class="planos__cat-meta">Online no aplicativo exclusivo · Ciclos de 3, 6 e 12 meses</span>
+      </div>
+
+      <div class="planos__bandeja planos__bandeja--3">
+        <article class="plano plano--bronze">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">Bronze · Trimestral</span>
+            <h4 class="plano__nome titulo">3 meses</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">160</strong>
+              <span class="plano__periodo">/total</span>
+            </div>
+            <p class="plano__desc">90 dias de direção e treino personalizado de musculação direto no aplicativo.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Avaliação inicial e prescrição sob medida</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Acesso ao app com vídeos e histórico de cargas</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Ajustes e suporte direto no WhatsApp</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao plano__botao--bronze" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20fechar%20a%20Consultoria%20%E2%80%94%20Muscula%C3%A7%C3%A3o%20%E2%80%94%203%20meses%20(R%24%20160)." target="_blank" rel="noopener noreferrer">Escolher 3 meses</a>
+          </div>
+        </article>
+
+        <article class="plano plano--prata is-destaque">
+          <div class="plano__glow" aria-hidden="true"></div>
+          <div class="plano__corpo">
+            <div class="plano__topo-badge">
+              <span class="plano__badge">Mais escolhido</span>
+            </div>
+            <span class="plano__etiqueta">Prata · Semestral</span>
+            <h4 class="plano__nome titulo">6 meses</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">320</strong>
+              <span class="plano__periodo">/total</span>
+            </div>
+            <p class="plano__desc">6 meses de evolução contínua com periodização por fases e análise técnica.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Tudo do ciclo de 3 meses incluso</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Periodização semestral + correção por vídeo</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Ajustes contínuos conforme seu feedback</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao botao--brilho plano__botao plano__botao--prata" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20fechar%20a%20Consultoria%20%E2%80%94%20Muscula%C3%A7%C3%A3o%20%E2%80%94%206%20meses%20(R%24%20320)." target="_blank" rel="noopener noreferrer">Escolher 6 meses</a>
+          </div>
+        </article>
+
+        <article class="plano plano--ouro">
+          <div class="plano__corpo">
+            <div class="plano__topo-badge">
+              <span class="plano__badge plano__badge--ouro">Ciclo anual</span>
+            </div>
+            <span class="plano__etiqueta">Gold · Anual</span>
+            <h4 class="plano__nome titulo">12 meses</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">640</strong>
+              <span class="plano__periodo">/total</span>
+            </div>
+            <p class="plano__desc">Planejamento completo o ano todo para construir resultado definitivo sem platô.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Macrociclo anual completo com deloads</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Revisões contínuas de biomecânica e mobilidade</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Prioridade no suporte via WhatsApp</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao plano__botao--ouro" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20fechar%20a%20Consultoria%20%E2%80%94%20Muscula%C3%A7%C3%A3o%20%E2%80%94%2012%20meses%20(R%24%20640)." target="_blank" rel="noopener noreferrer">Escolher 12 meses</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 4. CONSULTORIA — PLANILHA DE TREINO (CORRIDA + FORTALECIMENTO) -->
+    <div class="planos__painel" role="tabpanel" id="cat-consultoria-planilha" aria-labelledby="tab-consultoria-planilha" data-painel="consultoria-planilha" hidden>
+      <div class="planos__cat-cabeca">
+        <span class="planos__cat-num">04</span>
+        <h3 class="planos__cat-titulo titulo">Consultoria · Planilha de Treino</h3>
+        <span class="planos__cat-meta">Corrida + Fortalecimento · Até 20% de desconto nos ciclos longos</span>
+      </div>
+
+      <div class="planos__bandeja planos__bandeja--4">
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">Mensal</span>
+            <h4 class="plano__nome titulo">1 mês</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">50</strong>
+              <span class="plano__periodo">/mês</span>
+            </div>
+            <p class="plano__subpreco">R$ 50/mês · Sem fidelidade</p>
+            <p class="plano__desc">Planilha semanal de corrida e fortalecimento preventivo para testar o método.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Corrida + fortalecimento organizados</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Zonas, volumes e feedback pós-treino</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20fechar%20a%20Consultoria%20%E2%80%94%20Planilha%20de%20Treino%20(Corrida%20%2B%20Fortalecimento)%20%E2%80%94%201%20m%C3%AAs%20%E2%80%94%20R%24%2050." target="_blank" rel="noopener noreferrer">Escolher 1 mês</a>
+          </div>
+        </article>
+
+        <article class="plano">
+          <div class="plano__corpo">
+            <span class="plano__etiqueta">Trimestral</span>
+            <h4 class="plano__nome titulo">3 meses</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">150</strong>
+              <span class="plano__periodo">/total</span>
+            </div>
+            <p class="plano__subpreco">R$ 50/mês · Ciclo de 12 semanas</p>
+            <p class="plano__desc">Ciclo ideal para evoluir base aeróbica, baixar pace e preparar sua próxima prova.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Progressão semanal de volume e ritmo</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Integração com Strava, .FIT, .GPX e .TCX</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20fechar%20a%20Consultoria%20%E2%80%94%20Planilha%20de%20Treino%20(Corrida%20%2B%20Fortalecimento)%20%E2%80%94%203%20meses%20%E2%80%94%20R%24%20150%20(R%24%2050%2Fm%C3%AAs)." target="_blank" rel="noopener noreferrer">Escolher 3 meses</a>
+          </div>
+        </article>
+
+        <article class="plano is-destaque">
+          <div class="plano__glow" aria-hidden="true"></div>
+          <div class="plano__corpo">
+            <div class="plano__topo-badge">
+              <span class="plano__badge">10% de desconto</span>
+            </div>
+            <span class="plano__etiqueta">Semestral</span>
+            <h4 class="plano__nome titulo">6 meses</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">270</strong>
+              <span class="plano__periodo">/total</span>
+            </div>
+            <p class="plano__subpreco is-destaque">R$ 45/mês · 10% de desconto</p>
+            <p class="plano__desc">Periodização semestral completa unindo corrida e fortalecimento sem lesões.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>2 ciclos completos + ajustes de pace</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Acesso ao app + acompanhamento contínuo</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao botao--brilho plano__botao" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20fechar%20a%20Consultoria%20%E2%80%94%20Planilha%20de%20Treino%20(Corrida%20%2B%20Fortalecimento)%20%E2%80%94%206%20meses%20%E2%80%94%20R%24%20270%20(R%24%2045%2Fm%C3%AAs%20%E2%80%94%2010%25%20de%20desconto)." target="_blank" rel="noopener noreferrer">Escolher 6 meses</a>
+          </div>
+        </article>
+
+        <article class="plano plano--ouro">
+          <div class="plano__corpo">
+            <div class="plano__topo-badge">
+              <span class="plano__badge plano__badge--ouro">20% de desconto</span>
+            </div>
+            <span class="plano__etiqueta">Anual</span>
+            <h4 class="plano__nome titulo">12 meses</h4>
+            <div class="plano__preco-box">
+              <span class="plano__moeda">R$</span>
+              <strong class="plano__valor titulo">480</strong>
+              <span class="plano__periodo">/total</span>
+            </div>
+            <p class="plano__subpreco is-ouro">R$ 40/mês · 20% de desconto</p>
+            <p class="plano__desc">Temporada completa com melhor valor mensal dos 5 km às provas longas.</p>
+            <ul class="plano__lista">
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Macrociclo anual de corrida e força</span></li>
+              <li><span class="plano__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg></span><span>Máxima economia: apenas R$ 40/mês</span></li>
+            </ul>
+          </div>
+          <div class="plano__pe">
+            <a class="botao plano__botao plano__botao--ouro" href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Quero%20fechar%20a%20Consultoria%20%E2%80%94%20Planilha%20de%20Treino%20(Corrida%20%2B%20Fortalecimento)%20%E2%80%94%2012%20meses%20%E2%80%94%20R%24%20480%20(R%24%2040%2Fm%C3%AAs%20%E2%80%94%2020%25%20de%20desconto)." target="_blank" rel="noopener noreferrer">Escolher 12 meses</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- SIMULADOR INTERATIVO DE AULAS E PLANOS -->
+    <div class="simulador" id="simulador-aulas" data-simulador>
+      <div class="simulador__cabeca">
+        <div>
+          <span class="secao-tag secao-tag--clara">Calculadora rápida · Frequência &amp; duração</span>
+          <h3 class="simulador__titulo titulo">Simule suas aulas e o valor do pacote</h3>
+        </div>
+        <p class="simulador__lead">Escolha a modalidade, a frequência semanal ou a duração do ciclo para ver o total de aulas, a média por aula e já enviar tudo pronto no WhatsApp.</p>
+      </div>
+
+      <div class="simulador__corpo">
+        <!-- CONTROLES -->
+        <div class="simulador__controles">
+          <div class="simulador__grupo">
+            <span class="simulador__label">1. Formato / modalidade</span>
+            <div class="simulador__opcoes simulador__opcoes--2" role="radiogroup" aria-label="Formato ou modalidade">
+              <button class="simulador__btn is-ativo" type="button" role="radio" aria-checked="true" data-sim-formato="personal-mensal">
+                <strong>Personal · Mensal</strong>
+                <span>4 semanas</span>
+              </button>
+              <button class="simulador__btn" type="button" role="radio" aria-checked="false" data-sim-formato="personal-trimestral">
+                <strong>Personal · Trimestral</strong>
+                <span>3 meses · 12 semanas</span>
+              </button>
+              <button class="simulador__btn" type="button" role="radio" aria-checked="false" data-sim-formato="consultoria-musculacao">
+                <strong>Consultoria · Musculação</strong>
+                <span>Treino no app</span>
+              </button>
+              <button class="simulador__btn" type="button" role="radio" aria-checked="false" data-sim-formato="consultoria-planilha">
+                <strong>Consultoria · Corrida</strong>
+                <span>Corrida + fortalecimento</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- FREQUÊNCIA SEMANAL (visível em Personal Mensal e Trimestral) -->
+          <div class="simulador__grupo" data-sim-bloco-freq>
+            <span class="simulador__label">2. Frequência semanal</span>
+            <div class="simulador__opcoes simulador__opcoes--4" role="radiogroup" aria-label="Frequência semanal de aulas">
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-freq="2">
+                <strong>2x</strong><span>/sem</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto is-ativo" type="button" role="radio" aria-checked="true" data-sim-freq="3">
+                <strong>3x</strong><span>/sem</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-freq="4">
+                <strong>4x</strong><span>/sem</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-freq="5">
+                <strong>5x</strong><span>/sem</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CONDIÇÃO DE DESCONTO (visível em Personal Trimestral) -->
+          <div class="simulador__grupo" data-sim-bloco-desc hidden>
+            <span class="simulador__label">3. Condição do pacote trimestral (base R$ 25/aula)</span>
+            <div class="simulador__opcoes simulador__opcoes--3" role="radiogroup" aria-label="Faixa de desconto trimestral">
+              <button class="simulador__btn simulador__btn--compacto is-ativo" type="button" role="radio" aria-checked="true" data-sim-desc="0">
+                <strong>Base</strong><span>R$ 25/aula</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-desc="10">
+                <strong>10% off</strong><span>R$ 22,50/aula</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-desc="15">
+                <strong>15% off</strong><span>R$ 21,25/aula</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DURAÇÃO CONSULTORIA MUSCULAÇÃO -->
+          <div class="simulador__grupo" data-sim-bloco-musc hidden>
+            <span class="simulador__label">2. Duração do ciclo (Musculação)</span>
+            <div class="simulador__opcoes simulador__opcoes--3" role="radiogroup" aria-label="Duração consultoria musculação">
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-musc="3">
+                <strong>3 meses</strong><span>Bronze</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto is-ativo" type="button" role="radio" aria-checked="true" data-sim-musc="6">
+                <strong>6 meses</strong><span>Prata</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-musc="12">
+                <strong>12 meses</strong><span>Gold</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DURAÇÃO CONSULTORIA CORRIDA + FORTALECIMENTO -->
+          <div class="simulador__grupo" data-sim-bloco-planilha hidden>
+            <span class="simulador__label">2. Duração do ciclo (Corrida + Fortalecimento)</span>
+            <div class="simulador__opcoes simulador__opcoes--4" role="radiogroup" aria-label="Duração planilha de corrida">
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-planilha="1">
+                <strong>1 mês</strong><span>R$ 50/mês</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-planilha="3">
+                <strong>3 meses</strong><span>R$ 50/mês</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto is-ativo" type="button" role="radio" aria-checked="true" data-sim-planilha="6">
+                <strong>6 meses</strong><span>10% off</span>
+              </button>
+              <button class="simulador__btn simulador__btn--compacto" type="button" role="radio" aria-checked="false" data-sim-planilha="12">
+                <strong>12 meses</strong><span>20% off</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="plano__pe">
-          <a class="botao plano__botao plano__botao--ouro" data-plano-cta="ouro" href="./avaliacao.html?plano=ouro&amp;modalidade=personal">Escolher Gold</a>
-        </div>
-      </article>
+        <!-- RESUMO AO VIVO -->
+        <aside class="simulador__resumo" aria-live="polite">
+          <div class="simulador__resumo-topo">
+            <span class="simulador__resumo-tag" data-sim-tag>Personal · Mensal (4 semanas)</span>
+            <span class="simulador__resumo-badge" data-sim-badge>3x/semana</span>
+          </div>
+
+          <div class="simulador__preco-destaque">
+            <span class="simulador__moeda">R$</span>
+            <strong class="simulador__valor titulo" data-sim-valor>360</strong>
+            <span class="simulador__periodo" data-sim-periodo>/mês</span>
+          </div>
+
+          <dl class="simulador__kpis">
+            <div>
+              <dt data-sim-kpi1-label>Total no período</dt>
+              <dd data-sim-kpi1-val>12 aulas</dd>
+            </div>
+            <div>
+              <dt data-sim-kpi2-label>Valor médio / aula</dt>
+              <dd data-sim-kpi2-val>R$ 30,00</dd>
+            </div>
+          </dl>
+
+          <div class="simulador__faixas" data-sim-faixas hidden>
+            <span class="simulador__faixas-titulo">Base trimestral de R$ 25/aula · Faixas promocionais:</span>
+            <div class="simulador__faixas-grade">
+              <div><span>10% off</span><strong data-sim-off10>R$ 810</strong><small>R$ 22,50/aula</small></div>
+              <div><span>15% off</span><strong data-sim-off15>R$ 765</strong><small>R$ 21,25/aula</small></div>
+            </div>
+          </div>
+
+          <p class="simulador__detalhe" data-sim-detalhe>3x/semana × 4 semanas = 12 aulas presenciais no mês.</p>
+
+          <a class="botao botao--brilho simulador__cta" data-sim-cta href="https://wa.me/5511956086851?text=Ol%C3%A1%2C%20Jonas!%20Fiz%20a%20simula%C3%A7%C3%A3o%20no%20site%3A%20Personal%20Mensal%20%E2%80%94%203x%2Fsemana%20(12%20aulas)%20%E2%80%94%20R%24%20360%20(m%C3%A9dia%20R%24%2030%2C00%2Faula)." target="_blank" rel="noopener noreferrer">
+            Simular e fechar no WhatsApp
+          </a>
+
+          <p class="simulador__aviso">Valores promocionais, descontos e dias exatos são confirmados diretamente no WhatsApp com o Jonas.</p>
+        </aside>
+      </div>
     </div>
   </div>
 </section>

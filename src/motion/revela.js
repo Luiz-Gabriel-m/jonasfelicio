@@ -527,15 +527,14 @@ export function revelar() {
     }
   }
 
-  /* 06. PLANOS — VerticalCutReveal no título + TimelineContent (blur-to-sharp) + count-in dos ciclos (03/06/12) */
+  /* 06. PLANOS — VerticalCutReveal no título + TimelineContent (blur-to-sharp) no painel ativo */
   const planos = document.querySelector('#planos');
   if (planos) {
     const palavras = [...planos.querySelectorAll('.vcut > span')];
     const sub = planos.querySelector('.planos__sub');
     const sw = planos.querySelector('.planos__switch-wrap');
-    const bandeja = planos.querySelector('.planos__bandeja');
-    const cardsPlano = [...planos.querySelectorAll('.plano')];
-    const nums = [...planos.querySelectorAll('[data-plano-num]')];
+    const painelAtivo = planos.querySelector('.planos__painel.is-ativo');
+    const cardsAtivos = painelAtivo ? [...painelAtivo.querySelectorAll('.plano')] : [];
 
     if (palavras.length) {
       gsap.from(palavras, {
@@ -563,52 +562,30 @@ export function revelar() {
       });
     }
 
-    if (bandeja) {
-      gsap.from(bandeja, {
-        y: -14,
-        opacity: 0,
-        filter: 'blur(8px)',
-        duration: 0.7,
-        ease: 'kr-out',
-        clearProps: 'transform,opacity,filter',
-        scrollTrigger: { trigger: bandeja, start: 'top 86%', once: true },
-      });
-    }
-
-    if (cardsPlano.length) {
-      gsap.from(cardsPlano, {
+    if (cardsAtivos.length) {
+      gsap.from(cardsAtivos, {
         y: -18,
         opacity: 0,
         filter: 'blur(8px)',
         duration: 0.68,
-        stagger: 0.14,
-        delay: 0.1,
+        stagger: 0.1,
+        delay: 0.08,
         ease: 'kr-out',
-        onStart: () => semTransicao(cardsPlano),
+        onStart: () => semTransicao(cardsAtivos),
         clearProps: 'transform,opacity,filter,transition',
-        scrollTrigger: { trigger: bandeja || planos, start: 'top 84%', once: true },
+        scrollTrigger: { trigger: painelAtivo || planos, start: 'top 84%', once: true },
       });
     }
 
-    if (nums.length) {
-      ScrollTrigger.create({
-        trigger: bandeja || planos,
-        start: 'top 82%',
-        once: true,
-        onEnter: () => {
-          nums.forEach((el) => {
-            const alvo = Number(el.dataset.planoNum) || 0;
-            const obj = { v: 1 };
-            gsap.to(obj, {
-              v: alvo,
-              duration: 0.9,
-              ease: 'power2.out',
-              onUpdate: () => {
-                el.textContent = String(Math.round(obj.v)).padStart(2, '0');
-              },
-            });
-          });
-        },
+    const sim = planos.querySelector('.simulador');
+    if (sim) {
+      gsap.from(sim, {
+        y: 28,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'kr-out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: sim, start: 'top 88%', once: true },
       });
     }
   }
@@ -616,7 +593,7 @@ export function revelar() {
   /* 07. MICRO-EFEITOS DE LUZ & MAGNETISMO (somente mouse/desktop) */
   if (!TOQUE) {
     // Spotlight ciano seguindo o cursor dentro dos cards escuros
-    document.querySelectorAll('.plano, .app-card, .sobre__cursos li, .consultoria__painel').forEach((card) => {
+    document.querySelectorAll('.plano, .app-card, .sobre__cursos li, .consultoria__painel, .simulador__resumo').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         const r = card.getBoundingClientRect();

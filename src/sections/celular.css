@@ -191,19 +191,39 @@
   .app-sec__acoes { width: 100%; }
   .app-sec__cta { width: 100%; max-width: 360px; height: 52px; padding: 0 20px; font-size: 13px; }
 
-  /* PLANOS NO CELULAR (BANDEJA CLEAN + SWITCH PÍLULA DESLIZANTE) */
+  /* PLANOS NO CELULAR (4 CATEGORIAS + SWITCH 2x2 LIMPO + CARDS COM CTA WHATSAPP) */
   .planos { margin: -1px 0 -1px; }
   .planos__dentro { padding: 76px var(--m) 78px; }
-  .planos__titulo { font-size: clamp(46px, 13.5vw, 56px); }
+  .planos__titulo { font-size: clamp(44px, 13vw, 56px); flex-wrap: wrap; }
   .planos__switch-wrap { width: 100%; justify-items: start; }
-  .planos__switch { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; }
-  .planos__switch-indicador { top: 4px; height: calc(100% - 8px); }
-  .planos__modo { height: 36px; padding: 0 4px; font-size: 9.5px; letter-spacing: 0.03em; text-align: center; }
-  .planos__bandeja { grid-template-columns: 1fr; margin-top: 28px; padding: 10px; gap: 14px; border-radius: 18px; }
-  .plano { padding: 24px 20px 22px; }
+  .planos__switch { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 16px; }
+  .planos__switch-indicador { display: none; }
+  .planos__modo { height: 40px; padding: 0 8px; border-radius: 11px; font-size: 9.5px; letter-spacing: 0.04em; text-align: center; white-space: normal; line-height: 1.15; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .planos__modo.is-ativo { background: linear-gradient(180deg, #56deff 0%, #0985c0 100%); border-color: transparent; color: #041320; box-shadow: 0 4px 14px rgba(56, 212, 255, 0.3); }
+  .planos__painel { margin-top: 28px; gap: 16px; }
+  .planos__cat-meta { margin-left: 0; width: 100%; font-size: 10px; }
+  .planos__bandeja,
+  .planos__bandeja--4,
+  .planos__bandeja--3 { grid-template-columns: 1fr; padding: 10px; gap: 14px; border-radius: 18px; }
+  .plano { padding: 22px 18px 20px; }
   .plano.is-destaque { transform: none; }
-  .plano__numero { font-size: 46px; }
-  .plano__nome { font-size: 34px; }
+  .plano__valor { font-size: 46px; }
+  .plano__nome { font-size: 32px; }
+  .planos__obs { text-align: left; font-size: 10.5px; line-height: 1.5; }
+  /* SIMULADOR DE AULAS NO CELULAR */
+  .simulador { margin-top: 48px; padding-top: 40px; gap: 22px; }
+  .simulador__titulo { font-size: clamp(32px, 10vw, 42px); }
+  .simulador__corpo { grid-template-columns: 1fr; gap: 16px; }
+  .simulador__controles { padding: 18px 16px; gap: 18px; }
+  .simulador__opcoes--2 { grid-template-columns: 1fr; gap: 8px; }
+  .simulador__opcoes--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .simulador__opcoes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .simulador__btn { padding: 11px 12px; }
+  .simulador__btn--compacto strong { font-size: 20px; }
+  .simulador__resumo { padding: 20px 18px; gap: 14px; }
+  .simulador__valor { font-size: 52px; }
+  .simulador__kpis dd { font-size: 14.5px; }
+  .simulador__cta { height: 50px; font-size: 12.5px; white-space: normal; text-align: center; line-height: 1.2; }
 
   /* CONTATO E RODAPÉ NO CELULAR */
   .contato { height: auto; min-height: 0; display: flex; flex-direction: column; }
@@ -242,10 +262,12 @@
   .esp--corrida .esp__dentro { padding: 112px var(--m) 88px; }
   .esp__titulo { font-size: clamp(64px, 8.2vw, 96px); }
   .planos__dentro { padding: 92px var(--m) 100px; }
-  .planos__titulo { font-size: clamp(60px, 8vw, 90px); }
+  .planos__titulo { font-size: clamp(58px, 7.6vw, 84px); }
   .planos__switch-wrap { justify-items: start; }
-  .planos__bandeja { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
+  .planos__bandeja--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 14px; }
+  .planos__bandeja--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 14px; }
   .plano.is-destaque { transform: none; }
+  .simulador__corpo { grid-template-columns: 1fr; gap: 20px; }
   .projeto__pe { grid-template-columns: 1fr auto; gap: 14px 24px; }
   .projeto__nome { grid-column: 1 / -1; }
   /* CONSULTORIA & PLANILHA NO TABLET */
